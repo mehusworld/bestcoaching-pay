@@ -77,12 +77,21 @@ async function go(){
 
   $("b").disabled=true;$("b").textContent="তৈরি হচ্ছে...";
 
-  const su=await SB.auth.signUp({email,password:pass});
-  if(su.error){form(su.error.message.includes("already")?"এই ইমেইল দিয়ে আগে থেকেই অ্যাকাউন্ট আছে, লগইন করুন":su.error.message);return}
+  // ১) আগে লগইন চেষ্টা (ইমেইল আগেই ভেরিফাই হয়ে থাকলে সরাসরি কোচিং তৈরি হবে)
+  const si=await SB.auth.signInWithPassword({email,password:pass});
+  if(!si.error&&si.data.session){await finish(name,slug,color);return}
+  if(si.error&&/not confirmed/i.test(si.error.message)){
+    form("আপনার ইমেইল এখনো যাচাই হয়নি। ইনবক্স (ও স্প্যাম) চেক করে লিংকে ক্লিক করুন, তারপর এখানে এসে আবার চেষ্টা করুন।");return}
+
+  // ২) লগইন না হলে নতুন অ্যাকাউন্ট খোলা
+  const su=await SB.auth.signUp({email,password:pass,options:{emailRedirectTo:location.origin+location.pathname}});
+  if(su.error){form(/already/i.test(su.error.message)?"এই ইমেইল দিয়ে আগে থেকেই অ্যাকাউন্ট আছে, পাসওয়ার্ড ঠিক দিন":su.error.message);return}
+  if(su.data.user&&su.data.user.identities&&su.data.user.identities.length===0){
+    form("এই ইমেইল দিয়ে আগে থেকেই অ্যাকাউন্ট আছে। পাসওয়ার্ড ঠিকভাবে দিন।");return}
 
   if(!su.data.session){
-    $("app").innerHTML=`<div class="ok"><h2>📧 ইমেইল চেক করুন</h2><p>আমরা একটি লিংক পাঠিয়েছি <b>${esc(email)}</b>-এ। লিংকে ক্লিক করে ইমেইল যাচাই করার পর আবার এই পেজে এসে ইমেইল-পাসওয়ার্ড দিয়ে লগইন করুন — তখন আপনার কোচিং তৈরি হয়ে যাবে।</p>
-    <button onclick="form()">আবার চেষ্টা করুন</button></div>`;
+    $("app").innerHTML=`<div class="ok"><h2>📧 ইমেইল চেক করুন</h2><p>আমরা একটি লিংক পাঠিয়েছি <b>${esc(email)}</b>-এ (স্প্যাম ফোল্ডারও দেখুন)। লিংকে ক্লিক করে ইমেইল যাচাই করার পর আবার এই পেজে এসে <b>একই তথ্য দিয়ে</b> বাটন চাপুন — তখন আপনার কোচিং তৈরি হয়ে যাবে।</p>
+    <button onclick="form()">ইমেইল যাচাই হয়েছে, আবার চেষ্টা করুন</button></div>`;
     return;
   }
 

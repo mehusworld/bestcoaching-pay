@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>কোচিং</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--pr:#0f766e;--tx:#102a2d;--mu:#5f7478;--bd:#dfe7e8;--bg:#f2f6f6}
+*{box-sizing:border-box}
+body{font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;background:var(--bg);margin:0;color:var(--tx)}
+.top{background:linear-gradient(135deg,color-mix(in srgb,var(--pr) 70%,#000),var(--pr));color:#fff;padding:34px 18px 80px;text-align:center}
+.top img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#fff;margin-bottom:8px}
+.top h1{margin:6px 0 2px;font-size:28px}.top p{margin:0;opacity:.9;font-size:14px}
+.g{max-width:520px;margin:-52px auto 30px;padding:0 16px;display:grid;gap:12px}
+a.cd{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--bd);border-radius:16px;padding:18px;text-decoration:none;color:var(--tx);box-shadow:0 8px 22px color-mix(in srgb,var(--pr) 14%,transparent)}
+a.cd:active{transform:scale(.99)}
+.ic{width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--pr) 14%,#fff);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.cd b{display:block;font-size:17px}.cd span{font-size:13px;color:var(--mu)}
+.msg{max-width:520px;margin:60px auto;padding:0 18px;text-align:center;color:var(--mu)}
+</style></head><body>
+<div id="app"><div class="msg">লোড হচ্ছে...</div></div>
+<script>
+const SB=supabase.createClient("https://rfopkndpxafctfkqvmqj.supabase.co","sb_publishable_EH_BnOXjZ3EtUJ3wl9-8CA_2_Glbkyi");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slug=(new URLSearchParams(location.search).get("c")||"").toLowerCase().trim();
+(async()=>{
+  if(!slug){$("app").innerHTML=`<div class="msg">কোচিং খুঁজে পাওয়া যায়নি। লিংকে <b>?c=আপনার-স্লাগ</b> থাকতে হবে।</div>`;return}
+  const r=await SB.rpc("coaching_public",{p_slug:slug});
+  const c=r.data;
+  if(!c){$("app").innerHTML=`<div class="msg">এই কোচিং খুঁজে পাওয়া যায়নি বা বন্ধ আছে।</div>`;return}
+  if(/^#[0-9a-f]{6}$/i.test(c.color||""))document.documentElement.style.setProperty("--pr",c.color);
+  document.title=c.name;
+  const q="?c="+encodeURIComponent(slug);
+  $("app").innerHTML=`
+  <div class="top">${c.logo_url?`<img src="${esc(c.logo_url)}" alt="">`:""}<h1>${esc(c.name)}</h1><p>স্বাগতম! নিচ থেকে বেছে নিন</p></div>
+  <div class="g">
+    <a class="cd" href="admission.html${q}"><div class="ic">📝</div><div><b>ভর্তি ফর্ম</b><span>নতুন ছাত্র ভর্তি হতে এখানে চাপুন</span></div></a>
+    <a class="cd" href="student.html${q}"><div class="ic">🎓</div><div><b>ছাত্র পোর্টাল</b><span>নিজের তথ্য, রেজাল্ট ও উপস্থিতি দেখুন</span></div></a>
+    <a class="cd" href="pay.html${q}"><div class="ic">💳</div><div><b>বেতন পরিশোধ</b><span>অনলাইনে বকেয়া বেতন দিন</span></div></a>
+    <a class="cd" href="portal.html${q}"><div class="ic">🔐</div><div><b>অ্যাডমিন পোর্টাল</b><span>মালিক ও শিক্ষকদের জন্য লগইন</span></div></a>
+  </div>`;
+})();
+function $(id){return document.getElementById(id)}
+</script></body></html>

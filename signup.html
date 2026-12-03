@@ -103,8 +103,9 @@ async function finish(name,slug,color){
   if(r.error){form(r.error.message||"কোচিং তৈরি করা যায়নি");return}
   $("app").innerHTML=`<div class="ok"><h2>✅ কোচিং তৈরি হয়ে গেছে!</h2>
   <p>আপনার পোর্টাল ঠিকানা:<br><b>?c=${esc(slug)}</b></p>
-  <p style="margin-top:10px">নিচের বাটনে গিয়ে একই ইমেইল-পাসওয়ার্ড দিয়ে লগইন করুন।</p>
-  <a href="portal.html?c=${encodeURIComponent(slug)}"><button>পোর্টালে যান</button></a></div>`;
+  <p style="margin-top:10px">আপনার কোচিংয়ের হোমপেজে নিয়ে যাওয়া হচ্ছে...</p>
+  <a href="home.html?c=${encodeURIComponent(slug)}"><button>হোমপেজে যান</button></a></div>`;
+  setTimeout(()=>{location.href="home.html?c="+encodeURIComponent(slug)},2000);
 }
 
 // ইমেইল ভেরিফাই করার পর ফিরে এসে লগইন করলে, যদি এখনো coaching তৈরি না হয়ে থাকে — signup পেজ থেকে না এসে সরাসরি portal.html এ গিয়ে লগইন করবে, সেখানে my_coaching_id() ফাঁকা থাকবে।

@@ -16,7 +16,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 @keyframes shim{from{background-position:200% 0}to{background-position:-200% 0}}
 .rise{opacity:0;animation:up .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
 /* login */
-.lg{min-height:100vh;display:grid;place-items:center;padding:24px 18px;position:relative;overflow:hidden;background:linear-gradient(135deg,#083f3b,var(--prd) 45%,var(--pr))}
+.lg{min-height:100vh;display:grid;place-items:center;padding:24px 18px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--prdd),var(--prd) 45%,var(--pr))}
 .bl{position:absolute;border-radius:50%;opacity:.35;animation:float 9s ease-in-out infinite}
 .b1{width:200px;height:200px;right:-60px;top:-50px;background:radial-gradient(circle at 30% 30%,#fcd34d,var(--ac))}
 .b2{width:130px;height:130px;left:-30px;bottom:60px;background:radial-gradient(circle at 30% 30%,#5eead4,#0d9488);animation-delay:-3s}
@@ -34,7 +34,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .hn{margin-top:14px;padding:10px 12px;border-radius:12px;background:#fff7e6;color:var(--acd);font-size:13px;text-align:center}
 .bk{display:block;text-align:center;margin-top:14px;color:var(--mu);font-size:13px;text-decoration:none}
 /* app shell */
-.hd{position:relative;overflow:hidden;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 56px;background:linear-gradient(135deg,#083f3b,var(--prd) 50%,var(--pr))}
+.hd{position:relative;overflow:hidden;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 56px;background:linear-gradient(135deg,var(--prdd),var(--prd) 50%,var(--pr))}
 .hd::after{content:"";position:absolute;inset:auto -10% -1px;height:34px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
 .hi{position:relative;z-index:2;max-width:640px;margin:auto;display:flex;align-items:center;gap:13px}
 .av{width:56px;height:56px;border-radius:50%;border:3px solid rgba(255,255,255,.7);object-fit:cover;background:#e6f4f2;flex:none}
@@ -467,5 +467,9 @@ ls("bc_paying",null);
 window.addEventListener("pagehide",()=>{if(ls("bc_paying")!="1")sst(null)});
 function resumeBack(){const id=findO();if(!id||!D||PAY.st=="wait"||PAY.busy&&!document.hidden&&false)return;PAY.busy=false;PAY.OID=id;PAY.tries=0;chk()}
 setInterval(tick,5000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();resumeBack()}});window.addEventListener("pageshow",e=>{if(e.persisted)resumeBack()});
-(async()=>{if(TK)await load();if(!D)showLogin()})();
+(async()=>{const q=new URLSearchParams(location.search).get("c");
+if(q){try{const r=await SBc.rpc("coaching_public",{p_slug:q});const c=r.data;if(c){applyBrand(c);if(c.name)$("lsb").textContent=c.name;
+if(/^https:\/\//i.test(c.logo_url||"")){const lo=document.querySelector(".lc .lo");if(lo)lo.innerHTML='<img class="idlg" src="'+esc(c.logo_url)+'" alt="">'}
+const bk=document.querySelector(".lc .bk");if(bk)bk.href="home.html?c="+encodeURIComponent(q)}}catch(e){}}
+if(TK)await load();if(!D)showLogin()})();
 </script></body></html>

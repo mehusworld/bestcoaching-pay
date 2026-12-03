@@ -48,7 +48,7 @@ button.lite{background:var(--prl);color:var(--prd);margin-top:12px}
 .sm b{color:var(--prd)}
 .url{direction:ltr;text-align:left;word-break:break-all;font-size:13px;color:var(--prd)}
 </style></head><body>
-<div class="top"><div class="in"><h1>নতুন কোচিং খুলুন</h1><p>নিজের মতো সাজিয়ে ১৪ দিনের ফ্রি ট্রায়াল শুরু করুন</p></div></div>
+<div class="top"><div class="in"><h1>নতুন কোচিং খুলুন</h1><p>নিজের মতো সাজিয়ে ৩ দিনের ফ্রি ট্রায়াল শুরু করুন</p></div></div>
 <div class="c" id="app"></div>
 
 <script>
@@ -122,7 +122,7 @@ function render(){
     <label>আপনার ইমেইল</label><input id="em" type="email" autocomplete="username" value="${esc(S.email)}" placeholder="owner@example.com" oninput="S.email=this.value">
     <label>পাসওয়ার্ড</label><input id="pw" type="password" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষর">
     ${e}<div class="nav"><button class="sec" onclick="back()">← পেছনে</button><button id="b" onclick="go()">ফ্রি ট্রায়াল শুরু করুন</button></div>
-    <div class="note">১৪ দিন সম্পূর্ণ ফ্রি। কোনো কার্ড এখনই লাগবে না। এখানকার সব তথ্য পরে পোর্টাল থেকে বদলানো যাবে।</div>`;
+    <div class="note">৩ দিন সম্পূর্ণ ফ্রি। কোনো কার্ড এখনই লাগবে না। এখানকার সব তথ্য পরে পোর্টাল থেকে বদলানো যাবে।</div>`;
   }
   $("app").innerHTML=h;
   if(S.step===1)chk();
@@ -215,18 +215,25 @@ async function again(email){
   await attempt(email,PW,false);
 }
 async function mySlug(){
-  try{const r=await SB.from("coachings").select("slug").limit(1).maybeSingle();return r.data&&r.data.slug||""}catch(e){return ""}
+  try{const r=await SB.rpc("my_coaching_slug");return typeof r.data==="string"?r.data:""}catch(e){return ""}
 }
 async function finish(){
   $("app").innerHTML=`<div class="ok"><h2>⏳ কোচিং তৈরি হচ্ছে...</h2><p>একটু অপেক্ষা করুন।</p></div>`;
   const r=await SB.rpc("signup_coaching",{p_name:S.name.trim(),p_slug:S.slug,p_color:S.color,p_opts:buildOpts()});
   if(r.error){
     const m=r.error.message||"কোচিং তৈরি করা যায়নি";
-    if(/ইতিমধ্যে একটি কোচিং খোলা/.test(m)){const sl=await mySlug();return done(sl||S.slug,true)}
+    if(/ইতিমধ্যে একটি কোচিং খোলা/.test(m)){return existing(await mySlug(),S.email)}
     ERR=m;S.step=/স্লাগ|প্রিফিক্স|লোগো/.test(m)?1:/ভর্তি ফি/.test(m)?2:/বেতন/.test(m)?3:4;
     return render();
   }
   clearDraft();done(S.slug,false);
+}
+function existing(slug,email){
+  const hm=slug?"home.html?c="+encodeURIComponent(slug):"portal.html";
+  $("app").innerHTML=`<div class="ok"><h2>এই ইমেইলে আগেই একটি কোচিং খোলা আছে</h2>
+  <p>${email?"<b>"+esc(email)+"</b> দিয়ে":"এই অ্যাকাউন্টে"} আগেই কোচিং তৈরি করা হয়েছে, তাই নতুন তথ্য সেভ হয়নি। <b>প্রতিটি কোচিংয়ের জন্য আলাদা ইমেইল লাগে।</b> নতুন কোচিং খুলতে অন্য ইমেইল দিয়ে সাইনআপ করুন।</p>
+  <a href="${hm}"><button>আমার কোচিংয়ের হোমপেজে যান</button></a>
+  <button class="sec" onclick="SB.auth.signOut().then(()=>{S.step=4;S.email='';PW='';render()})">অন্য ইমেইল দিয়ে নতুন কোচিং খুলুন</button></div>`;
 }
 function done(slug,existed){
   const u="home.html?c="+encodeURIComponent(slug);
@@ -243,7 +250,7 @@ function done(slug,existed){
   const {data:{session}}=await SB.auth.getSession();
   if(session){
     const cid=await SB.rpc("my_coaching_id");
-    if(cid.data){const sl=await mySlug();return done(sl||S.slug,true)}
+    if(cid.data){return existing(await mySlug(),"")}
     if(had&&S.name&&S.slug){return finish()}
     ERR="আপনার ইমেইল যাচাই হয়েছে। এখন কোচিংয়ের তথ্য দিন।";
   }

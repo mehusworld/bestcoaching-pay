@@ -5,7 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-:root{--pr:#0f766e;--prd:#0b5a54;--prl:#e6f4f2;--tx:#102a2d;--mu:#5f7478;--bd:#dfe7e8;--bg:#f2f6f6;--ok:#15803d;--er:#dc2626}
+:root{--pr:#1d4ed8;--prd:#1a3fb0;--prl:#e8eefc;--tx:#16202e;--mu:#5d6b7d;--bd:#dbe1ea;--bg:#eceff4;--ok:#166534;--er:#b91c1c}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--tx);background:var(--bg)}
 button,input,select{font:inherit;color:inherit}
@@ -16,7 +16,7 @@ button,input,select{font:inherit;color:inherit}
 .btn.sm{padding:5px 11px;font-size:14px;border-radius:8px}
 .fld{display:block;margin-bottom:12px}.fld span{display:block;font-size:14px;font-weight:500;color:var(--mu);margin-bottom:3px}
 .fld input,.fld select{width:100%;padding:9px 11px;border:1px solid var(--bd);border-radius:10px;background:#fff}
-.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--pr);box-shadow:0 0 0 3px #ccebe7}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--pr);box-shadow:0 0 0 3px #c7d6f8}
 .fld textarea{width:100%;padding:9px 11px;border:1px solid var(--bd);border-radius:10px;background:#fff;resize:vertical}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .chips button{border:1px solid var(--bd);background:#fff;border-radius:20px;padding:4px 12px;cursor:pointer;font-size:14px}
@@ -34,7 +34,7 @@ main{max-width:1100px;margin:0 auto;padding:20px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .bar input,.bar select{padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:#fff}
 .bar input{flex:1;min-width:220px}
-.bar input:focus,.bar select:focus{outline:0;border-color:var(--pr);box-shadow:0 0 0 3px #ccebe7}
+.bar input:focus,.bar select:focus{outline:0;border-color:var(--pr);box-shadow:0 0 0 3px #c7d6f8}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .card{background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden}
 .card .top{padding:12px 16px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -46,14 +46,34 @@ main{max-width:1100px;margin:0 auto;padding:20px}
 .warn{color:var(--er)}
 .acts{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 14px}
 .lk{padding:0 16px 12px;font-size:13px;color:var(--mu);word-break:break-all}.lk a{color:var(--pr)}
-#md{position:fixed;inset:0;background:rgba(16,42,45,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;z-index:50}
+#md{position:fixed;inset:0;background:rgba(22,32,46,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;z-index:50}
 #md .in{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:620px;margin:4vh 0}
 #md h2{margin:0 0 14px;font-size:20px}
 .chk{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
 .msg{padding:9px 12px;border-radius:10px;margin-bottom:12px;font-size:15px}.msg.e{background:#fef2f2;color:var(--er)}.msg.o{background:#ecfdf5;color:var(--ok)}
 .al{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#102a2d;color:#fff;padding:9px 18px;border-radius:10px;display:none;z-index:60}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#16202e;color:#fff;padding:9px 18px;border-radius:10px;display:none;z-index:60}
+
+main{max-width:980px}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:14px;margin-bottom:16px;overflow:hidden}
+.panel>h2{margin:0;padding:12px 16px;font-size:17px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;gap:8px}
+.panel>h2 small{font-weight:500;color:var(--mu);font-size:14px}
+.ti{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--bd);background:#fffbeb}
+.ti:last-child{border:0}.ok0{padding:14px 16px;color:var(--ok)}
+.sum{gap:0;margin:0;border-top:0}.sum div{flex:1;min-width:150px;border:0;border-radius:0;border-right:1px solid var(--bd);padding:14px 16px}
+.sum div:last-child{border:0}.sum small{display:block}.sum b{font-size:26px}.sum .red b{color:var(--er)}
+#pool{border:0;border-top:1px solid var(--bd);border-radius:0;margin:0;padding:10px 16px;font-size:14px;color:var(--mu)}
+.rw{border-bottom:1px solid var(--bd)}.rw:last-child{border:0}
+.hd{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;flex-wrap:wrap}
+.hd:hover,.rw.open .hd{background:#f6f8fb}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}.nm{flex:1 1 170px;font-size:17px}
+.mt{flex:0 0 112px;font-size:14px;color:var(--mu)}.mt.warn{color:var(--er);font-weight:600}.ar{width:18px;text-align:center;color:var(--mu);font-size:20px}
+.chip{font-size:12px;font-weight:600;padding:2px 10px;border-radius:20px;flex:0 0 auto}
+.chip.ok{background:#dcfce7;color:#166534}.chip.tri{background:#fef3c7;color:#92400e}.chip.bad{background:#fee2e2;color:#b91c1c}.chip.off{background:#e5e7eb;color:#4b5563}.chip.own{background:var(--prl);color:var(--pr)}
+.dt{padding:4px 16px 16px 40px;font-size:15px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}
+.grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}.grp small{width:52px;color:var(--mu)}
+@media(max-width:640px){.mt{flex:1 1 40%}.dt{padding-left:16px}.ar{display:none}.sum div{border-right:0;border-bottom:1px solid var(--bd)}}
 </style></head><body>
 
 <div id="login">
@@ -66,7 +86,7 @@ main{max-width:1100px;margin:0 auto;padding:20px}
 
 <div id="app" style="display:none">
   <header>
-    <h1>সব কোচিং</h1>
+    <h1>সুপার অ্যাডমিন</h1>
     <div><span id="who" style="color:var(--mu);font-size:14px"></span>
       <button class="btn" id="nb">+ নতুন কোচিং</button>
       <button class="btn sec" id="sb2" onclick="setSite()">সাইটের ঠিকানা</button>
@@ -75,19 +95,13 @@ main{max-width:1100px;margin:0 auto;padding:20px}
   </header>
   <main>
     <div id="nobase" style="display:none;background:#fef3c7;color:#92400e;border:1px solid #fde68a;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:15px"><b>লিংকগুলো এখন কাজ করবে না।</b> আপনি ফাইলটা নিজের কম্পিউটার থেকে খুলেছেন। যে ওয়েব ঠিকানায় আপনার portal.html, admission.html আপলোড করা আছে, উপরের "সাইটের ঠিকানা" বাটনে সেটা দিন। তারপর স্বাগত কার্ডের লিংক ঠিক হবে।</div>
-    <div id="pool" style="background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:15px">SMS ব্যালান্স আনা হচ্ছে...</div>
-    <div class="sum" id="sum"></div>
-    <div class="bar">
-      <input id="q_search" placeholder="কোচিংয়ের নাম, slug, প্রিফিক্স বা admin ইমেইল দিয়ে খুঁজুন..." oninput="draw()">
-      <select id="q_filter" onchange="draw()">
-        <option value="all">সব কোচিং</option>
-        <option value="active">শুধু চালু</option>
-        <option value="inactive">শুধু বন্ধ</option>
-        <option value="expiring">৭ দিনে মেয়াদ শেষ / মেয়াদোত্তীর্ণ</option>
-        <option value="noadmin">Admin নেই</option>
-      </select>
-    </div>
-    <div class="grid" id="grid"></div>
+    <div class="panel"><h2>আজকের কাজ <small id="tcnt"></small></h2><div id="todo"></div></div>
+    <div class="panel"><div class="sum" id="sum"></div><div id="pool">SMS ব্যালান্স আনা হচ্ছে...</div></div>
+    <div class="panel"><h2>সব কোচিং <small id="cnt"></small></h2>
+      <div class="bar" style="padding:12px 16px;margin:0;border-bottom:1px solid var(--bd)">
+        <input id="q_search" placeholder="নাম, slug, প্রিফিক্স বা admin ইমেইল দিয়ে খুঁজুন..." oninput="draw()">
+        <select id="q_filter" onchange="draw()"><option value="all">সব</option><option value="trial">ট্রায়ালে আছে</option><option value="paid">টাকা দিয়েছে</option><option value="expiring">৭ দিনে মেয়াদ শেষ</option><option value="noadmin">Admin নেই</option><option value="active">শুধু চালু</option><option value="inactive">শুধু বন্ধ</option></select>
+      </div><div id="grid"></div></div>
   </main>
 </div>
 
@@ -195,7 +209,9 @@ function setRate(){
   try{localStorage.setItem("sms_rate",String(v))}catch(e){}
   loadPool()
 }
-async function loadPool(){
+let POOLERR=false;
+async function loadPool(){await _loadPool();POOLERR=($("pool").textContent||"").indexOf("আনা যায়নি")>=0;draw()}
+async function _loadPool(){
   const el=$("pool");
   try{
     const tok=await getToken();if(!tok)return;
@@ -212,42 +228,61 @@ async function loadPool(){
   }catch(e){POOL=null;el.textContent="bulksmsdhaka ব্যালান্স আনা যায়নি"}
 }
 
+let EXP=new Set();
+function tg(id){EXP.has(id)?EXP.delete(id):EXP.add(id);draw()}
+const isOwn=c=>c.id===DEF_ID||(!c.valid_until&&!(c.plan_fee>0));
+function stat(c){
+  if(!c.active)return["বন্ধ","off"];
+  if(isOwn(c))return["নিজের","own"];
+  if(c.valid_until&&expC(c)<0)return["মেয়াদ শেষ","bad"];
+  if(c.paid_total>0)return["টাকা দিয়েছে","ok"];
+  return["ট্রায়াল","tri"];
+}
+function todo(){
+  const L=[];
+  if(POOLERR)L.push({p:-1,t:"<b>bulksmsdhaka</b>: ব্যালান্স আনা যায়নি, API key ঠিক নেই। এভাবে থাকলে কোনো SMS যাবে না",b:"আবার দেখুন",f:"loadPool()"});
+  else if(POOL&&POOL.taka<100)L.push({p:-1,t:`<b>bulksmsdhaka</b>-তে টাকা কমে গেছে (${bn(POOL.taka)}৳), রিচার্জ করুন`,b:"আবার দেখুন",f:"loadPool()"});
+  C.forEach(c=>{
+    if(!c.active)return;const cid=esc(c.id),nm=`<b>${esc(c.name)}</b>`;
+    if(c.valid_until){const d=expC(c);
+      if(d<0)L.push({p:0,t:`${nm}: মেয়াদ শেষ হয়ে গেছে`,b:"টাকা পেলাম",f:`payC('${cid}')`});
+      else if(d<=7)L.push({p:1,t:`${nm}: মেয়াদ শেষ হতে ${d===0?"আজই":bn(d)+" দিন"} বাকি`,b:"টাকা পেলাম",f:`payC('${cid}')`})}
+    if(!isOwn(c)&&!c.sms_unlimited&&c.sms_balance<10)L.push({p:2,t:`${nm}: SMS আছে ${bn(c.sms_balance)}টি`,b:"SMS যোগ",f:`smsC('${cid}')`});
+    if(!(c.admins&&c.admins.length))L.push({p:3,t:`${nm}: কোনো Admin নেই`,b:"Admin দিন",f:`admC('${cid}')`});
+    const o=OWED[c.id];if(o&&o.a>0)L.push({p:4,t:`${nm}: ছাত্রদের ${bn(o.a)}৳ আপনার অ্যাকাউন্টে জমেছে, ওদের দিতে হবে`,b:"হিসাব",f:`histC('${cid}')`})
+  });
+  return L.sort((a,b)=>a.p-b.p)
+}
+function row(c){
+  const col=/^#[0-9a-fA-F]{6}$/.test(c.color||"")?c.color:"#1d4ed8",cid=esc(c.id),open=EXP.has(c.id),[st,sc]=stat(c),o=OWED[c.id];
+  const vu=c.valid_until?(expC(c)<0?"শেষ":expC(c)===0?"আজ শেষ":bn(expC(c))+" দিন বাকি"):"মেয়াদ নেই";
+  const sms=c.sms_unlimited?"আনলিমিটেড":bn(c.sms_balance)+" SMS";
+  const kv=(a,b)=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`;
+  return`<div class="rw${open?" open":""}"><div class="hd" onclick="tg('${cid}')"><span class="dot" style="background:${col}"></span><b class="nm">${esc(c.name)}</b><span class="chip ${sc}">${st}</span><span class="mt${c.valid_until&&expC(c)<=7?" warn":""}">${vu}</span><span class="mt${!isOwn(c)&&!c.sms_unlimited&&c.sms_balance<10?" warn":""}">${sms}</span><span class="mt">${o&&o.a>0?`<b class="warn">জমা ${bn(o.a)}৳</b>`:"&nbsp;"}</span><span class="ar">${open?"−":"+"}</span></div>
+  ${open?`<div class="dt"><div class="cols"><div>
+    ${kv("slug / প্রিফিক্স",esc(c.slug)+" / "+esc(c.uid_prefix))}${kv("ছাত্র / শিক্ষক",bn(c.students)+" / "+bn(c.teachers))}${kv("সর্বশেষ ব্যবহার",ago(lastAct(c)))}${kv("Admin",c.admins.length?c.admins.map(esc).join("<br>"):'<span class="warn">কেউ নেই</span>')}${kv("তৈরি",fd(c.created_at))}
+  </div><div>
+    ${kv("মেয়াদ",c.valid_until?fd(c.valid_until):"নেই")}${kv("মাসিক ফি",bn(c.plan_fee||0)+"৳")}${kv("ভর্তি ফি (ছাত্রের)",bn(c.admission_fee!=null?c.admission_fee:1000)+"৳")}${kv("এ পর্যন্ত পেয়েছেন",bn(c.paid_total||0)+"৳"+(c.last_paid?" (শেষ: "+fd(c.last_paid)+")":""))}${c.sms_unlimited?"":kv("SMS ভাগ / খরচ",bn(c.sms_alloc)+" / "+bn(Math.max(0,c.sms_alloc-c.sms_balance)))+kv("SMS বিল (প্রতি "+bn(c.sms_rate)+"৳)",bn(+(+c.sms_bill).toFixed(2))+"৳")}${kv("পেমেন্ট অ্যাকাউন্ট",`<span class="${c.has_pay_key||c.id===DEF_ID?"":"warn"}">${c.id===DEF_ID?"এটাই ডিফল্ট":c.has_pay_key?"নিজস্ব আছে":"নেই, Best-এ যাচ্ছে"}</span>`)}
+  </div></div>
+  <div class="lk">ভর্তি: <a href="${BASE}admission.html?c=${esc(c.slug)}" target="_blank">admission.html?c=${esc(c.slug)}</a> &nbsp; পোর্টাল: <a href="${BASE}portal.html?c=${esc(c.slug)}" target="_blank">portal.html?c=${esc(c.slug)}</a></div>
+  <div class="grp"><small>টাকা</small><button class="btn sm" onclick="payC('${cid}')">টাকা পেলাম</button><button class="btn sec sm" onclick="histC('${cid}')">হিসাব</button><button class="btn sec sm" onclick="rateC('${cid}')">SMS দাম</button></div>
+  <div class="grp"><small>সেটআপ</small><button class="btn sec sm" onclick="editC('${cid}')">সম্পাদনা</button><button class="btn sec sm" onclick="admC('${cid}')">Admin</button><button class="btn sec sm" onclick="smsC('${cid}')">SMS যোগ</button><button class="btn sec sm" onclick="welC('${cid}')">স্বাগত কার্ড</button><button class="btn ${c.active?"dng":"sec"} sm" onclick="togC('${cid}')">${c.active?"বন্ধ করুন":"চালু করুন"}</button></div></div>`:""}</div>`
+}
 function draw(){
-  const nb=document.getElementById("nobase");if(nb)nb.style.display=BASE?"none":"block";
-  const tot=C.reduce((a,c)=>({s:a.s+c.students,t:a.t+c.teachers}),{s:0,t:0});
-  $("sum").innerHTML=`<div><b>${bn(C.length)}</b><small>মোট কোচিং</small></div><div><b>${bn(C.filter(c=>c.active).length)}</b><small>চালু</small></div><div><b>${bn(tot.s)}</b><small>মোট ছাত্র</small></div><div><b>${bn(tot.t)}</b><small>মোট শিক্ষক</small></div><div><b>${bn(C.filter(c=>c.valid_until&&expC(c)<=7).length)}</b><small>৭ দিনে মেয়াদ শেষ</small></div><div><b>${bn(C.reduce((a,c)=>a+(c.plan_fee||0),0))}৳</b><small>মাসিক ফি মোট</small></div><div><b>${bn(C.reduce((a,c)=>a+(c.paid_total||0),0))}৳</b><small>মোট পেয়েছেন</small></div><div><b style="color:#dc2626">${bn(Object.values(OWED).reduce((a,x)=>a+x.a,0))}৳</b><small>আপনার অ্যাকাউন্টে জমা, কোচিংদের প্রাপ্য</small></div>`;
-
-  const q=($("q_search")?$("q_search").value:"").trim().toLowerCase();
-  const flt=$("q_filter")?$("q_filter").value:"all";
+  const nb=$("nobase");if(nb)nb.style.display=BASE?"none":"block";
+  const T=todo(),owed=Object.values(OWED).reduce((a,x)=>a+x.a,0),st=C.reduce((a,c)=>({s:a.s+c.students,t:a.t+c.teachers,f:a.f+(c.plan_fee||0),p:a.p+(c.paid_total||0)}),{s:0,t:0,f:0,p:0});
+  $("todo").innerHTML=T.length?T.map(x=>`<div class="ti"><span>${x.t}</span><button class="btn sm" onclick="${x.f}">${x.b}</button></div>`).join(""):'<div class="ok0">সব ঠিক আছে, এখন কিছু করার নেই।</div>';
+  $("tcnt").textContent=T.length?bn(T.length)+"টি":"";
+  $("sum").innerHTML=`<div><small>এ পর্যন্ত পেয়েছেন</small><b>${bn(st.p)}৳</b></div><div><small>মাসিক ফি (সবার মোট)</small><b>${bn(st.f)}৳</b></div><div class="${owed>0?"red":""}"><small>ছাত্রদের টাকা জমা, ওদের দিতে হবে</small><b>${bn(owed)}৳</b></div>`;
+  $("cnt").textContent=bn(C.length)+" কোচিং, "+bn(C.filter(c=>c.active).length)+" চালু, "+bn(st.s)+" ছাত্র, "+bn(st.t)+" শিক্ষক";
+  const q=($("q_search")?$("q_search").value:"").trim().toLowerCase(),flt=$("q_filter")?$("q_filter").value:"all";
   const list=C.filter(c=>{
-    if(flt==="active"&&!c.active)return false;
-    if(flt==="inactive"&&c.active)return false;
+    if(flt==="active"&&!c.active)return false;if(flt==="inactive"&&c.active)return false;
+    if(flt==="trial"&&stat(c)[1]!=="tri")return false;if(flt==="paid"&&stat(c)[1]!=="ok")return false;
     if(flt==="expiring"&&!(c.valid_until&&expC(c)<=7))return false;
     if(flt==="noadmin"&&(c.admins&&c.admins.length>0))return false;
-    if(!q)return true;
-    const hay=[c.name,c.slug,c.uid_prefix,...(c.admins||[])].join(" ").toLowerCase();
-    return hay.includes(q);
-  });
-
-  $("grid").innerHTML=list.map(c=>{
-    const col=/^#[0-9a-fA-F]{6}$/.test(c.color||"")?c.color:"#0f766e",la=lastAct(c),cid=esc(c.id);
-    return`<div class="card"><div class="top" style="background:${col}"><span>${c.logo_url?`<img src="${esc(c.logo_url)}" alt="">`:""}<b>${esc(c.name)}</b></span><span class="badge ${c.active?"":"off"}">${c.active?"চালু":"বন্ধ"}</span></div>
-    <div class="bd">
-      <div class="kv"><span>slug / আইডি প্রিফিক্স</span><b>${esc(c.slug)} / ${esc(c.uid_prefix)}</b></div>
-      <div class="kv"><span>ছাত্র / শিক্ষক</span><b>${bn(c.students)} / ${bn(c.teachers)}</b></div>
-      <div class="kv"><span>সর্বশেষ ব্যবহার</span><b>${ago(la)}</b></div>
-      <div class="kv"><span>SMS ব্যালান্স</span><b>${c.sms_unlimited?"আনলিমিটেড":bn(c.sms_balance)}</b></div>${c.sms_unlimited?"":`<div class="kv"><span>ভাগ করা SMS (মোট) / খরচ</span><b>${bn(c.sms_alloc)} / ${bn(Math.max(0,c.sms_alloc-c.sms_balance))}</b></div><div class="kv"><span>SMS বিল (প্রতি SMS ${bn(c.sms_rate)}৳)</span><b>${bn(+(+c.sms_bill).toFixed(2))}৳</b></div>`}
-      <div class="kv"><span>পেমেন্ট অ্যাকাউন্ট</span><b class="${c.has_pay_key||c.id===DEF_ID?"":"warn"}">${c.id===DEF_ID?"এটাই ডিফল্ট (নিজের) অ্যাকাউন্ট":c.has_pay_key?"নিজস্ব আছে":"নেই (Best-এর অ্যাকাউন্টে যাচ্ছে)"}</b></div>
-      <div class="kv"><span>Admin</span><b>${c.admins.length?c.admins.map(esc).join("<br>"):'<span class="warn">কেউ নেই</span>'}</b></div>
-      <div class="kv"><span>মেয়াদ</span><b class="${expC(c)<=0?"warn":""}">${c.valid_until?fd(c.valid_until)+" ("+(expC(c)<0?"শেষ":expC(c)===0?"আজ শেষ":bn(expC(c))+" দিন বাকি")+")":"মেয়াদ নেই"}</b></div>
-      <div class="kv"><span>মাসিক ফি (আপনাকে দেয়)</span><b>${bn(c.plan_fee||0)}৳</b></div>
-      <div class="kv"><span>ভর্তি ফি (ছাত্রের জন্য)</span><b>${bn(c.admission_fee!=null?c.admission_fee:1000)}৳</b></div>
-      <div class="kv"><span>এ পর্যন্ত পেয়েছেন</span><b>${bn(c.paid_total||0)}৳${c.last_paid?" (শেষ: "+fd(c.last_paid)+")":""}</b></div>
-      ${(OWED[c.id]&&OWED[c.id].a>0)?`<div class="kv"><span>আপনার অ্যাকাউন্টে জমা (এই কোচিংয়ের ছাত্রদের টাকা, ${bn(OWED[c.id].n)}টি পেমেন্ট)</span><b class="warn">${bn(OWED[c.id].a)}৳ ওদের দিতে হবে</b></div>`:""}
-      <div class="kv"><span>তৈরি</span><b>${fd(c.created_at)}</b></div>
-    </div>
-    <div class="lk">ভর্তি: <a href="${BASE}admission.html?c=${esc(c.slug)}" target="_blank">admission.html?c=${esc(c.slug)}</a><br>পোর্টাল: <a href="${BASE}portal.html?c=${esc(c.slug)}" target="_blank">portal.html?c=${esc(c.slug)}</a><br>ছাত্র পোর্টাল: <a href="${BASE}student.html" target="_blank">student.html</a></div>
-    <div class="acts"><button class="btn sm" onclick="editC('${cid}')">সম্পাদনা</button><button class="btn sec sm" onclick="admC('${cid}')">Admin</button><button class="btn sec sm" onclick="smsC('${cid}')">SMS যোগ</button><button class="btn sec sm" onclick="rateC('${cid}')">দাম</button><button class="btn sm" onclick="payC('${cid}')">টাকা পেলাম</button><button class="btn sec sm" onclick="histC('${cid}')">হিসাব</button><button class="btn sec sm" onclick="welC('${cid}')">স্বাগত কার্ড</button><button class="btn ${c.active?"dng":"sec"} sm" onclick="togC('${cid}')">${c.active?"বন্ধ করুন":"চালু করুন"}</button></div></div>`}).join("")||(C.length?'<p style="color:var(--mu)">কোনো কোচিং পাওয়া যায়নি। সার্চ বা ফিল্টার বদলে দেখুন।</p>':'<p style="color:var(--mu)">কোনো কোচিং নেই। "+ নতুন কোচিং" চাপুন।</p>')
+    if(!q)return true;return[c.name,c.slug,c.uid_prefix,...(c.admins||[])].join(" ").toLowerCase().includes(q)});
+  $("grid").innerHTML=list.map(row).join("")||'<p style="color:var(--mu);padding:14px">'+(C.length?"কোনো কোচিং পাওয়া যায়নি।":'কোনো কোচিং নেই। "+ নতুন কোচিং" চাপুন।')+"</p>"
 }
 const openM=h=>{$("mdin").innerHTML=h;$("md").style.display="flex"},closeM=()=>{$("md").style.display="none"};
 $("md").onclick=e=>{if(e.target.id==="md")closeM()};

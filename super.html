@@ -182,7 +182,7 @@ async function load(){
   const r=await SB.rpc("super_list");
   if(r.error){toast("লোড হয়নি: "+r.error.message);return}
   C=r.data||[];
-  try{const o=await SB.rpc("super_owed");OWED={};if(!o.error)(o.data||[]).forEach(x=>{OWED[x.coaching_id]={n:+x.orders||0,a:+x.amount||0}})}catch(e){}
+  try{const o=await SB.rpc("super_owed");OWED={};if(!o.error)(o.data||[]).forEach(x=>{OWED[x.coaching_id]={n:+x.orders||0,a:+x.amount||0,po:+x.paid_out||0}})}catch(e){}
   draw();loadPool()
 }
 let OWED={};
@@ -249,7 +249,7 @@ function todo(){
       else if(d<=7)L.push({p:1,t:`${nm}: মেয়াদ শেষ হতে ${d===0?"আজই":bn(d)+" দিন"} বাকি`,b:"টাকা পেলাম",f:`payC('${cid}')`})}
     if(!isOwn(c)&&!c.sms_unlimited&&c.sms_balance<10)L.push({p:2,t:`${nm}: SMS আছে ${bn(c.sms_balance)}টি`,b:"SMS যোগ",f:`smsC('${cid}')`});
     if(!(c.admins&&c.admins.length))L.push({p:3,t:`${nm}: কোনো Admin নেই`,b:"Admin দিন",f:`admC('${cid}')`});
-    const o=OWED[c.id];if(o&&o.a>0)L.push({p:4,t:`${nm}: ছাত্রদের ${bn(o.a)}৳ আপনার অ্যাকাউন্টে জমেছে, ওদের দিতে হবে`,b:"হিসাব",f:`histC('${cid}')`})
+    const o=OWED[c.id];if(o&&o.a>0)L.push({p:4,t:`${nm}: ছাত্রদের ${bn(o.a)}৳ আপনার অ্যাকাউন্টে জমেছে, ওদের দিতে হবে`,b:"ওদের দিলাম",f:`payoutC('${cid}')`})
   });
   return L.sort((a,b)=>a.p-b.p)
 }
@@ -262,10 +262,10 @@ function row(c){
   ${open?`<div class="dt"><div class="cols"><div>
     ${kv("slug / প্রিফিক্স",esc(c.slug)+" / "+esc(c.uid_prefix))}${kv("ছাত্র / শিক্ষক",bn(c.students)+" / "+bn(c.teachers))}${kv("সর্বশেষ ব্যবহার",ago(lastAct(c)))}${kv("Admin",c.admins.length?c.admins.map(esc).join("<br>"):'<span class="warn">কেউ নেই</span>')}${kv("তৈরি",fd(c.created_at))}
   </div><div>
-    ${kv("মেয়াদ",c.valid_until?fd(c.valid_until):"নেই")}${kv("মাসিক ফি",bn(c.plan_fee||0)+"৳")}${kv("ভর্তি ফি (ছাত্রের)",bn(c.admission_fee!=null?c.admission_fee:1000)+"৳")}${kv("এ পর্যন্ত পেয়েছেন",bn(c.paid_total||0)+"৳"+(c.last_paid?" (শেষ: "+fd(c.last_paid)+")":""))}${c.sms_unlimited?"":kv("SMS ভাগ / খরচ",bn(c.sms_alloc)+" / "+bn(Math.max(0,c.sms_alloc-c.sms_balance)))+kv("SMS বিল (প্রতি "+bn(c.sms_rate)+"৳)",bn(+(+c.sms_bill).toFixed(2))+"৳")}${kv("পেমেন্ট অ্যাকাউন্ট",`<span class="${c.has_pay_key||c.id===DEF_ID?"":"warn"}">${c.id===DEF_ID?"এটাই ডিফল্ট":c.has_pay_key?"নিজস্ব আছে":"নেই, Best-এ যাচ্ছে"}</span>`)}
+    ${kv("মেয়াদ",c.valid_until?fd(c.valid_until):"নেই")}${kv("মাসিক ফি",bn(c.plan_fee||0)+"৳")}${kv("ভর্তি ফি (ছাত্রের)",bn(c.admission_fee!=null?c.admission_fee:1000)+"৳")}${kv("এ পর্যন্ত পেয়েছেন",bn(c.paid_total||0)+"৳"+(c.last_paid?" (শেষ: "+fd(c.last_paid)+")":""))}${c.sms_unlimited?"":kv("SMS ভাগ / খরচ",bn(c.sms_alloc)+" / "+bn(Math.max(0,c.sms_alloc-c.sms_balance)))+kv("SMS বিল (প্রতি "+bn(c.sms_rate)+"৳)",bn(+(+c.sms_bill).toFixed(2))+"৳")}${o&&o.po>0?kv("ছাত্রদের টাকা ওদের দিয়েছেন",bn(o.po)+"৳"):""}${kv("পেমেন্ট অ্যাকাউন্ট",`<span class="${c.has_pay_key||c.id===DEF_ID?"":"warn"}">${c.id===DEF_ID?"এটাই ডিফল্ট":c.has_pay_key?"নিজস্ব আছে":"নেই, Best-এ যাচ্ছে"}</span>`)}
   </div></div>
   <div class="lk">ভর্তি: <a href="${BASE}admission.html?c=${esc(c.slug)}" target="_blank">admission.html?c=${esc(c.slug)}</a> &nbsp; পোর্টাল: <a href="${BASE}portal.html?c=${esc(c.slug)}" target="_blank">portal.html?c=${esc(c.slug)}</a></div>
-  <div class="grp"><small>টাকা</small><button class="btn sm" onclick="payC('${cid}')">টাকা পেলাম</button><button class="btn sec sm" onclick="histC('${cid}')">হিসাব</button><button class="btn sec sm" onclick="rateC('${cid}')">SMS দাম</button></div>
+  <div class="grp"><small>টাকা</small><button class="btn sm" onclick="payC('${cid}')">টাকা পেলাম</button><button class="btn sec sm" onclick="histC('${cid}')">হিসাব</button>${o&&o.a>0?`<button class="btn sm" onclick="payoutC('${cid}')">ওদের দিলাম</button>`:""}<button class="btn sec sm" onclick="rateC('${cid}')">SMS দাম</button></div>
   <div class="grp"><small>সেটআপ</small><button class="btn sec sm" onclick="editC('${cid}')">সম্পাদনা</button><button class="btn sec sm" onclick="admC('${cid}')">Admin</button><button class="btn sec sm" onclick="smsC('${cid}')">SMS যোগ</button><button class="btn sec sm" onclick="welC('${cid}')">স্বাগত কার্ড</button><button class="btn ${c.active?"dng":"sec"} sm" onclick="togC('${cid}')">${c.active?"বন্ধ করুন":"চালু করুন"}</button>${c.id===DEF_ID?"":`<button class="btn dng sm" onclick="delC('${cid}')">মুছে ফেলুন</button>`}</div></div>`:""}</div>`
 }
 function draw(){
@@ -300,6 +300,24 @@ async function doDel(id){
   const r=await SB.rpc("super_delete_coaching",{p_id:id});
   if(r.error){b.disabled=false;$("fm").innerHTML='<div class="msg e">'+esc(r.error.message)+'</div>';return}
   EXP.delete(id);closeM();toast("মুছে ফেলা হয়েছে");load()
+}
+
+function payoutC(id){
+  const c=findC(id),o=OWED[id];if(!c)return;
+  openM(`<h2>ওদের টাকা দিলাম: ${esc(c.name)}</h2><div id="fm"></div>
+  <p style="margin:0 0 10px;color:var(--mu);font-size:14px">ছাত্রদের যে টাকা আপনার অ্যাকাউন্টে এসেছে, তা থেকে এই কোচিংকে পাঠানো টাকার হিসাব এখানে লিখে রাখুন। এতে জমার সংখ্যা কমবে।</p>
+  <div class="kv" style="margin-bottom:10px"><span>এখন জমা আছে</span><b>${bn(o?o.a:0)}৳</b></div>
+  <label class="fld"><span>কত টাকা পাঠালেন (৳)</span><input id="po_amt" type="text" inputmode="numeric" value="${o&&o.a>0?esc(o.a):""}"></label>
+  <label class="fld"><span>নোট (ঐচ্ছিক)</span><input id="po_note" placeholder="যেমন: bKash TrxID..."></label>
+  <div class="row"><button class="btn sec" onclick="closeM()">বাতিল</button><button class="btn" id="pos" onclick="savePayout('${esc(id)}')">সেভ করুন</button></div>`)
+}
+async function savePayout(id){
+  const amt=parseFloat(enNum($("po_amt").value));
+  if(!(amt>0)){$("fm").innerHTML='<div class="msg e">সঠিক টাকা দিন</div>';return}
+  const b=$("pos");b.disabled=true;
+  const r=await SB.rpc("super_payout_add",{p_id:id,p_amount:amt,p_note:$("po_note").value.trim()||null});
+  if(r.error){b.disabled=false;$("fm").innerHTML='<div class="msg e">'+esc(r.error.message)+'</div>';return}
+  closeM();toast("হিসাব লেখা হয়েছে");load()
 }
 const openM=h=>{$("mdin").innerHTML=h;$("md").style.display="flex"},closeM=()=>{$("md").style.display="none"};
 $("md").onclick=e=>{if(e.target.id==="md")closeM()};

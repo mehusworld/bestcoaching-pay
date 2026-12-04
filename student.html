@@ -472,4 +472,12 @@ if(q){try{const r=await SBc.rpc("coaching_public",{p_slug:q});const c=r.data;if(
 if(/^https:\/\//i.test(c.logo_url||"")){const lo=document.querySelector(".lc .lo");if(lo)lo.innerHTML='<img class="idlg" src="'+esc(c.logo_url)+'" alt="">'}
 const bk=document.querySelector(".lc .bk");if(bk)bk.href="home.html?c="+encodeURIComponent(q)}}catch(e){}}
 if(TK)await load();if(!D)showLogin()})();
+(()=>{if(new URLSearchParams(location.search).get("c"))return;let last="",tm;const ui=$("u");if(!ui)return;
+ui.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(async()=>{
+const m=(ui.value.match(/^[A-Za-z]+/)||[""])[0].toUpperCase();if(m.length<2||m===last)return;last=m;
+try{const a=await SBc.rpc("coaching_slug_by_prefix",{p_prefix:m});const q=a.data;if(!q)return;
+const r=await SBc.rpc("coaching_public",{p_slug:q});const c=r.data;if(!c)return;
+applyBrand(c);if(c.name)$("lsb").textContent=c.name;
+if(/^https:\/\//i.test(c.logo_url||"")){const lo=document.querySelector(".lc .lo");if(lo)lo.innerHTML='<img class="idlg" src="'+esc(c.logo_url)+'" alt="">'}
+const bk=document.querySelector(".lc .bk");if(bk)bk.href="home.html?c="+encodeURIComponent(q)}catch(e){}},350)})})();
 </script></body></html>

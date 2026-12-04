@@ -167,8 +167,11 @@ async function login(){
 async function load(){
   const r=await SB.rpc("super_list");
   if(r.error){toast("লোড হয়নি: "+r.error.message);return}
-  C=r.data||[];draw();loadPool()
+  C=r.data||[];
+  try{const o=await SB.rpc("super_owed");OWED={};if(!o.error)(o.data||[]).forEach(x=>{OWED[x.coaching_id]={n:+x.orders||0,a:+x.amount||0}})}catch(e){}
+  draw();loadPool()
 }
+let OWED={};
 let POOL=null;setInterval(()=>{if($("app").style.display!=="none"&&!document.hidden)load()},60000);
 
 let RTCH=null,rtT=0;
@@ -212,7 +215,7 @@ async function loadPool(){
 function draw(){
   const nb=document.getElementById("nobase");if(nb)nb.style.display=BASE?"none":"block";
   const tot=C.reduce((a,c)=>({s:a.s+c.students,t:a.t+c.teachers}),{s:0,t:0});
-  $("sum").innerHTML=`<div><b>${bn(C.length)}</b><small>মোট কোচিং</small></div><div><b>${bn(C.filter(c=>c.active).length)}</b><small>চালু</small></div><div><b>${bn(tot.s)}</b><small>মোট ছাত্র</small></div><div><b>${bn(tot.t)}</b><small>মোট শিক্ষক</small></div><div><b>${bn(C.filter(c=>c.valid_until&&expC(c)<=7).length)}</b><small>৭ দিনে মেয়াদ শেষ</small></div><div><b>${bn(C.reduce((a,c)=>a+(c.plan_fee||0),0))}৳</b><small>মাসিক ফি মোট</small></div><div><b>${bn(C.reduce((a,c)=>a+(c.paid_total||0),0))}৳</b><small>মোট পেয়েছেন</small></div>`;
+  $("sum").innerHTML=`<div><b>${bn(C.length)}</b><small>মোট কোচিং</small></div><div><b>${bn(C.filter(c=>c.active).length)}</b><small>চালু</small></div><div><b>${bn(tot.s)}</b><small>মোট ছাত্র</small></div><div><b>${bn(tot.t)}</b><small>মোট শিক্ষক</small></div><div><b>${bn(C.filter(c=>c.valid_until&&expC(c)<=7).length)}</b><small>৭ দিনে মেয়াদ শেষ</small></div><div><b>${bn(C.reduce((a,c)=>a+(c.plan_fee||0),0))}৳</b><small>মাসিক ফি মোট</small></div><div><b>${bn(C.reduce((a,c)=>a+(c.paid_total||0),0))}৳</b><small>মোট পেয়েছেন</small></div><div><b style="color:#dc2626">${bn(Object.values(OWED).reduce((a,x)=>a+x.a,0))}৳</b><small>আপনার অ্যাকাউন্টে জমা, কোচিংদের প্রাপ্য</small></div>`;
 
   const q=($("q_search")?$("q_search").value:"").trim().toLowerCase();
   const flt=$("q_filter")?$("q_filter").value:"all";
@@ -240,6 +243,7 @@ function draw(){
       <div class="kv"><span>মাসিক ফি (আপনাকে দেয়)</span><b>${bn(c.plan_fee||0)}৳</b></div>
       <div class="kv"><span>ভর্তি ফি (ছাত্রের জন্য)</span><b>${bn(c.admission_fee!=null?c.admission_fee:1000)}৳</b></div>
       <div class="kv"><span>এ পর্যন্ত পেয়েছেন</span><b>${bn(c.paid_total||0)}৳${c.last_paid?" (শেষ: "+fd(c.last_paid)+")":""}</b></div>
+      ${(OWED[c.id]&&OWED[c.id].a>0)?`<div class="kv"><span>আপনার অ্যাকাউন্টে জমা (এই কোচিংয়ের ছাত্রদের টাকা, ${bn(OWED[c.id].n)}টি পেমেন্ট)</span><b class="warn">${bn(OWED[c.id].a)}৳ ওদের দিতে হবে</b></div>`:""}
       <div class="kv"><span>তৈরি</span><b>${fd(c.created_at)}</b></div>
     </div>
     <div class="lk">ভর্তি: <a href="${BASE}admission.html?c=${esc(c.slug)}" target="_blank">admission.html?c=${esc(c.slug)}</a><br>পোর্টাল: <a href="${BASE}portal.html?c=${esc(c.slug)}" target="_blank">portal.html?c=${esc(c.slug)}</a><br>ছাত্র পোর্টাল: <a href="${BASE}student.html" target="_blank">student.html</a></div>

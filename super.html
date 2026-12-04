@@ -210,7 +210,7 @@ function setRate(){
   loadPool()
 }
 let POOLERR=false;
-async function loadPool(){await _loadPool();POOLERR=($("pool").textContent||"").indexOf("আনা যায়নি")>=0;draw()}
+async function loadPool(m){await _loadPool();POOLERR=($("pool").textContent||"").indexOf("আনা যায়নি")>=0;draw();if(m)toast(POOLERR?"এখনো ব্যালান্স আনা যায়নি":"ব্যালান্স আপডেট হয়েছে")}
 async function _loadPool(){
   const el=$("pool");
   try{
@@ -224,7 +224,7 @@ async function _loadPool(){
       el.innerHTML='<div>bulksmsdhaka-তে ব্যালান্স: <b>'+bn(j.provider)+' টাকা</b></div><div style="margin-top:8px"><button class="btn sm" onclick="setRate()">প্রতি SMS-এর দাম দিন (SMS সংখ্যা দেখতে)</button></div><div style="margin-top:6px;font-size:13px;color:var(--mu)">কিছু SMS পাঠানোর পর এই দাম নিজে নিজেই হিসাব হয়ে যাবে।</div>';return}
     const sms=Math.floor(j.provider/rate);
     POOL={provider:sms,allocated:j.allocated,taka:j.provider};const left=sms-j.allocated;
-    el.innerHTML='<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><span>bulksmsdhaka-তে আছে: <b>'+bn(sms)+' SMS</b> <small style="color:var(--mu)">('+bn(j.provider)+' টাকা, প্রতি SMS '+bn(rate)+' টাকা'+(man?' - আপনার দেওয়া':' - নিজে হিসাব করা')+')</small></span><span>কোচিংদের ভাগ করা: <b>'+bn(j.allocated)+'</b></span><span>ভাগ করা বাকি: <b style="color:'+(left<0?"#dc2626":"var(--pr)")+'">'+bn(left)+'</b></span>'+'<button class="btn sec sm" onclick="setRate()">রেট বদলান</button>'+'</div>'+(left<0?'<div style="color:#dc2626;font-size:13px;margin-top:6px">সতর্কতা: ভাগ করা SMS আপনার আসল ব্যালান্সের চেয়ে বেশি।</div>':"")
+    el.innerHTML='<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><span>bulksmsdhaka-তে আছে: <b>'+bn(sms)+' SMS</b> <small style="color:var(--mu)">('+bn(j.provider)+' টাকা, প্রতি SMS '+bn(rate)+' টাকা)</small></span><span>কোচিংদের ভাগ করা: <b>'+bn(j.allocated)+'</b></span><span>ভাগ করা বাকি: <b style="color:'+(left<0?"#dc2626":"var(--pr)")+'">'+bn(left)+'</b></span>'+'<button class="btn sec sm" onclick="setRate()">রেট বদলান</button>'+'</div>'+(left<0?'<div style="color:#dc2626;font-size:13px;margin-top:6px">সতর্কতা: ভাগ করা SMS আপনার আসল ব্যালান্সের চেয়ে বেশি।</div>':"")
   }catch(e){POOL=null;el.textContent="bulksmsdhaka ব্যালান্স আনা যায়নি"}
 }
 
@@ -240,8 +240,8 @@ function stat(c){
 }
 function todo(){
   const L=[];
-  if(POOLERR)L.push({p:-1,t:"<b>bulksmsdhaka</b>: ব্যালান্স আনা যায়নি, API key ঠিক নেই। এভাবে থাকলে কোনো SMS যাবে না",b:"আবার দেখুন",f:"loadPool()"});
-  else if(POOL&&POOL.taka<100)L.push({p:-1,t:`<b>bulksmsdhaka</b>-তে টাকা কমে গেছে (${bn(POOL.taka)}৳), রিচার্জ করুন`,b:"আবার দেখুন",f:"loadPool()"});
+  if(POOLERR)L.push({p:-1,t:"<b>bulksmsdhaka</b>: ব্যালান্স আনা যায়নি, API key ঠিক নেই। এভাবে থাকলে কোনো SMS যাবে না",b:"আবার দেখুন",f:"loadPool(1)"});
+  else if(POOL&&POOL.taka<100)L.push({p:-1,t:`<b>bulksmsdhaka</b>-তে টাকা কমে গেছে (${bn(POOL.taka)}৳), রিচার্জ করুন`,b:"রিচার্জ করুন",f:"window.open('https://bulksmsdhaka.net','_blank')"});
   C.forEach(c=>{
     if(!c.active)return;const cid=esc(c.id),nm=`<b>${esc(c.name)}</b>`;
     if(c.valid_until){const d=expC(c);
@@ -266,7 +266,7 @@ function row(c){
   </div></div>
   <div class="lk">ভর্তি: <a href="${BASE}admission.html?c=${esc(c.slug)}" target="_blank">admission.html?c=${esc(c.slug)}</a> &nbsp; পোর্টাল: <a href="${BASE}portal.html?c=${esc(c.slug)}" target="_blank">portal.html?c=${esc(c.slug)}</a></div>
   <div class="grp"><small>টাকা</small><button class="btn sm" onclick="payC('${cid}')">টাকা পেলাম</button><button class="btn sec sm" onclick="histC('${cid}')">হিসাব</button><button class="btn sec sm" onclick="rateC('${cid}')">SMS দাম</button></div>
-  <div class="grp"><small>সেটআপ</small><button class="btn sec sm" onclick="editC('${cid}')">সম্পাদনা</button><button class="btn sec sm" onclick="admC('${cid}')">Admin</button><button class="btn sec sm" onclick="smsC('${cid}')">SMS যোগ</button><button class="btn sec sm" onclick="welC('${cid}')">স্বাগত কার্ড</button><button class="btn ${c.active?"dng":"sec"} sm" onclick="togC('${cid}')">${c.active?"বন্ধ করুন":"চালু করুন"}</button></div></div>`:""}</div>`
+  <div class="grp"><small>সেটআপ</small><button class="btn sec sm" onclick="editC('${cid}')">সম্পাদনা</button><button class="btn sec sm" onclick="admC('${cid}')">Admin</button><button class="btn sec sm" onclick="smsC('${cid}')">SMS যোগ</button><button class="btn sec sm" onclick="welC('${cid}')">স্বাগত কার্ড</button><button class="btn ${c.active?"dng":"sec"} sm" onclick="togC('${cid}')">${c.active?"বন্ধ করুন":"চালু করুন"}</button>${c.id===DEF_ID?"":`<button class="btn dng sm" onclick="delC('${cid}')">মুছে ফেলুন</button>`}</div></div>`:""}</div>`
 }
 function draw(){
   const nb=$("nobase");if(nb)nb.style.display=BASE?"none":"block";
@@ -283,6 +283,23 @@ function draw(){
     if(flt==="noadmin"&&(c.admins&&c.admins.length>0))return false;
     if(!q)return true;return[c.name,c.slug,c.uid_prefix,...(c.admins||[])].join(" ").toLowerCase().includes(q)});
   $("grid").innerHTML=list.map(row).join("")||'<p style="color:var(--mu);padding:14px">'+(C.length?"কোনো কোচিং পাওয়া যায়নি।":'কোনো কোচিং নেই। "+ নতুন কোচিং" চাপুন।')+"</p>"
+}
+
+function delC(id){
+  const c=findC(id);if(!c||c.id===DEF_ID)return;
+  openM(`<h2 style="color:var(--er)">মুছে ফেলুন: ${esc(c.name)}</h2><div id="fm"></div>
+  <div class="msg e"><b>এটা আর ফেরানো যাবে না।</b> এই কোচিংয়ের ${bn(c.students||0)} জন ছাত্র, ${bn(c.teachers||0)} জন শিক্ষক, হাজিরা, বেতন, পেমেন্ট, নোটিশ, পরীক্ষা, সব ডেটা চিরতরে মুছে যাবে।</div>
+  <p style="margin:0 0 10px;font-size:14px;color:var(--mu)">শুধু কিছুদিন বন্ধ রাখতে চাইলে মুছবেন না, "বন্ধ করুন" চাপুন।</p>
+  <label class="fld"><span>নিশ্চিত করতে নিচে লিখুন: <b>${esc(c.slug)}</b></span><input id="d_cf" autocomplete="off"></label>
+  <div class="row"><button class="btn sec" onclick="closeM()">বাতিল</button><button class="btn dng" id="ds" onclick="doDel('${esc(c.id)}')">চিরতরে মুছুন</button></div>`)
+}
+async function doDel(id){
+  const c=findC(id);if(!c)return;
+  if(($("d_cf").value||"").trim().toLowerCase()!==String(c.slug).toLowerCase()){$("fm").innerHTML='<div class="msg e">slug মেলেনি</div>';return}
+  const b=$("ds");b.disabled=true;
+  const r=await SB.rpc("super_delete_coaching",{p_id:id});
+  if(r.error){b.disabled=false;$("fm").innerHTML='<div class="msg e">'+esc(r.error.message)+'</div>';return}
+  EXP.delete(id);closeM();toast("মুছে ফেলা হয়েছে");load()
 }
 const openM=h=>{$("mdin").innerHTML=h;$("md").style.display="flex"},closeM=()=>{$("md").style.display="none"};
 $("md").onclick=e=>{if(e.target.id==="md")closeM()};

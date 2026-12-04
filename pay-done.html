@@ -1,6 +1,18 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>পেমেন্ট</title>
-<style>body{font-family:sans-serif;background:#f2f6f6;display:grid;place-items:center;min-height:100vh;margin:0}
-.c{background:#fff;border-radius:16px;padding:28px;max-width:380px;text-align:center}</style></head><body>
-<div class="c"><h2>পেমেন্ট প্রক্রিয়া হয়েছে</h2><p>কোচিং অ্যাপে ফিরে যান। টাকা নিশ্চিত হলে আপনার বেতন নিজে থেকেই পরিশোধিত দেখাবে।</p></div>
-</body></html>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>:root{--pr:#0f766e;--prd:color-mix(in srgb,var(--pr) 75%,#000)}
+body{font-family:"Hind Siliguri",sans-serif;background:#f2f6f6;display:grid;place-items:center;min-height:100vh;margin:0;padding:16px;box-sizing:border-box}
+.c{background:#fff;border-radius:16px;padding:28px;max-width:380px;text-align:center;border-top:6px solid var(--pr);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+h2{color:var(--prd);margin:0 0 8px}p{color:#5f7478;line-height:1.6}
+a.b{display:inline-block;margin-top:10px;background:var(--pr);color:#fff;text-decoration:none;padding:11px 22px;border-radius:10px;font-weight:600}</style></head><body>
+<div class="c"><h2 id="nm">পেমেন্ট প্রক্রিয়া হয়েছে</h2><p>টাকা নিশ্চিত হলে আপনার বেতন নিজে থেকেই পরিশোধিত দেখাবে।</p><a class="b" id="bk" href="student.html">ছাত্র পোর্টালে ফিরে যান</a></div>
+<script>
+(async()=>{const q=(new URLSearchParams(location.search).get("c")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"");
+if(!q)return;document.getElementById("bk").href="student.html?c="+encodeURIComponent(q);
+try{const SB=supabase.createClient("https://rfopkndpxafctfkqvmqj.supabase.co","sb_publishable_EH_BnOXjZ3EtUJ3wl9-8CA_2_Glbkyi");
+const r=await SB.rpc("coaching_public",{p_slug:q}),c=r.data;if(!c)return;
+if(/^#[0-9a-fA-F]{6}$/.test(c.color||""))document.documentElement.style.setProperty("--pr",c.color);
+if(c.name){document.title=c.name;document.getElementById("nm").textContent=c.name+" — পেমেন্ট প্রক্রিয়া হয়েছে"}}catch(e){}})();
+</script></body></html>

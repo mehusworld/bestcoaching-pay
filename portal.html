@@ -497,7 +497,7 @@ ${f("t_fe","শিক্ষার্থীর মাসিক ফি (৳) *",t.
 <div class="fld"><span>কোন কোন বার ক্লাস *</span><div class="seg">${DOW.map(d=>`<button type="button" class="${TD.includes(d)?"on":""}" onclick="this.classList.toggle('on');TD=TD.includes('${d}')?TD.filter(x=>x!='${d}'):[...TD,'${d}']">${d}</button>`).join("")}</div></div>
 <div class="g2">${f("t_s1","ক্লাস শুরু *",t.start_t||"18:00","time")}${f("t_s2","ক্লাস শেষ *",t.end_t||"19:00","time")}
 <label class="fld"><span>বিষয়ের রং</span><input id="t_cl" type="color" value="${t.color||BR.color}"></label>${f("t_nt","নোট",t.note)}</div>
-<p style="color:var(--mu);font-size:14px;margin:0 0 12px">শিক্ষক এই ইমেইল ও পাসওয়ার্ড দিয়ে পোর্টালে ঢুকবেন। লগইন চালু করতে বা পাসওয়ার্ড বদলাতে আপনার সফটওয়্যার সরবরাহকারীকে ইমেইলটি জানান।</p><button class="btn" id="tsv" onclick="tSave()">সংরক্ষণ করুন</button>`,"x",1)}
+${f("t_pw","শিক্ষকের লগইন পাসওয়ার্ড (নতুন দিতে বা বদলাতে লিখুন)","","password","autocomplete=new-password")}<p style="color:var(--mu);font-size:14px;margin:0 0 12px">ইমেইল ও পাসওয়ার্ড দিলে শিক্ষক এগুলো দিয়ে পোর্টালে ঢুকবেন (কমপক্ষে ৮ অক্ষর)। ফাঁকা রাখলে আগের পাসওয়ার্ডই থাকবে। শিক্ষক ঢুকে নিজেও পাসওয়ার্ড বদলাতে পারবেন।</p><button class="btn" id="tsv" onclick="tSave()">সংরক্ষণ করুন</button>`,"x",1)}
 function tpic(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=160;c.height=200;const x=c.getContext("2d"),k=Math.max(160/im.width,200/im.height);x.drawImage(im,(160-im.width*k)/2,(200-im.height*k)/2,im.width*k,im.height*k);TP=c.toDataURL("image/jpeg",.8);$("tpv").src=TP};im.src=r.result};r.readAsDataURL(f)}
 function autoCode(sb){const M={"বাংলা":"bng","ইংরেজি":"eng","গণিত":"mth","উচ্চতর গণিত":"hmth","পদার্থবিজ্ঞান":"phy","রসায়ন":"chm","জীববিজ্ঞান":"bio","সাধারণ বিজ্ঞান":"sci","বিজ্ঞান":"sci","ICT":"ict","আইসিটি":"ict","হিসাববিজ্ঞান":"acc","অর্থনীতি":"eco","ইতিহাস":"his","ভূগোল":"geo","ধর্ম":"rel","সামাজিক বিজ্ঞান":"ssc"},al="abcdefghijklmnopqrstuvwxyz";let b=M[sb]||(/^[A-Za-z]{2,5}$/.test(sb)?sb.toLowerCase():"sub"),c=b,n=0;while(TL.some(x=>x.code==c)){n++;c=b+al[n%26]+(n>25?al[Math.floor(n/26)%26]:"")}return c}
 async function tSave(){const g=i=>$(i).value.trim(),code=TE?TL.find(x=>x.id==TE).code:autoCode(g("t_sb"));
@@ -506,13 +506,19 @@ if(!TD.length){alert("অন্তত একটি বার বেছে নি
 if(!g("t_s1")||!g("t_s2")||mins(g("t_s2"))<=mins(g("t_s1"))){alert("ক্লাস শেষের সময় শুরুর পরে হতে হবে");return}
 if(g("t_ph")&&!okPh(g("t_ph"))){alert("মোবাইল নম্বর ঠিক ১১ সংখ্যার হতে হবে");return}
 if(g("t_em")&&!/^\S+@\S+\.\S+$/.test(g("t_em"))){alert("সঠিক ইমেইল দিন");return}
+if(g("t_pw")&&!g("t_em")){alert("পাসওয়ার্ড দিতে হলে আগে ইমেইল দিন");return}
+if(g("t_pw")&&g("t_pw").length<8){alert("পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে");return}
 const fe=+g("t_fe"),sl=+g("t_sl")||0;if(!(fe>=0)||g("t_fe")===""||sl<0){alert("ফি ও বেতন সঠিক সংখ্যায় দিন");return}
 const days=[...TD].sort((a,b)=>DOW.indexOf(a)-DOW.indexOf(b)),s1=mins(g("t_s1")),s2=mins(g("t_s2"));
 const cf=TL.find(x=>x.id!=TE&&x.active!==false&&(x.days||[]).some(d=>days.includes(d))&&mins(x.start_t)<s2&&s1<mins(x.end_t));
 if(cf&&!confirm("এই সময়ে "+cf.name+" ("+cf.subject+") এর ক্লাস আছে। তবুও সংরক্ষণ করবেন?"))return;
 const d={email:g("t_em").toLowerCase()||null,name:g("t_nm"),subject:g("t_sb"),days,start_t:g("t_s1"),end_t:g("t_s2"),fee:fe,salary:sl,phone:g("t_ph"),joined:g("t_jn")||null,note:g("t_nt"),color:$("t_cl").value,photo:TP};
-$("tsv").disabled=true;const r=TE?await SB.from("teachers").update(d).eq("id",TE):await SB.from("teachers").insert({...d,code});
-if(r.error){alert(/duplicate|unique/i.test(r.error.message)?"একই সময়ে আরেকজন যোগ করেছে, আবার চেষ্টা করুন":"সেভ হয়নি: "+r.error.message);$("tsv").disabled=false;return}cl();load()}
+$("tsv").disabled=true;const r=TE?await SB.from("teachers").update(d).eq("id",TE).select("id"):await SB.from("teachers").insert({...d,code}).select("id");
+if(r.error){alert(/duplicate|unique/i.test(r.error.message)?"একই সময়ে আরেকজন যোগ করেছে, আবার চেষ্টা করুন":"সেভ হয়নি: "+r.error.message);$("tsv").disabled=false;return}
+const pw=g("t_pw");if(pw){const tid=TE||(r.data&&r.data[0]&&r.data[0].id);const x=await SB.functions.invoke("teacher-login",{body:{teacher_id:tid,password:pw}});
+if(x.error||!x.data||x.data.error){let m=(x.data&&x.data.error)||"";if(!m&&x.error&&x.error.context&&x.error.context.json){try{m=(await x.error.context.json()).error}catch(e){}}alert("শিক্ষক সেভ হয়েছে, কিন্তু লগইন বানানো যায়নি: "+(m||"আবার চেষ্টা করুন"));cl();load();return}
+alert("শিক্ষকের লগইন তৈরি হয়েছে। ইমেইল ও পাসওয়ার্ড শিক্ষককে জানান।")}
+cl();load()}
 function tSal(id){const t=TL.find(x=>x.id==id);show(`<h2 style="margin:0 0 6px">${esc(t.name)}, মাসিক বেতন</h2><p style="margin:0 0 14px;color:var(--mu)">এখন: ${tk(t.salary||0)}</p><label class="fld"><span>নতুন মাসিক বেতন (৳)</span><input id="sl_v" type="number" min="0" value="${t.salary||0}"></label><button class="btn" onclick="tSalSave('${id}')">সংরক্ষণ করুন</button>`,"x",1)}
 async function tSalSave(id){const v=+$("sl_v").value;if(!(v>=0)){alert("সঠিক সংখ্যা দিন");return}const r=await SB.from("teachers").update({salary:v}).eq("id",id);if(r.error){alert(r.error.message);return}cl();load()}
 async function tTog(id){const t=TL.find(x=>x.id==id);if(t.active!==false&&!confirm("বন্ধ করলে নতুন ভর্তি ফর্মে এই বিষয় আর দেখাবে না। আগের শিক্ষার্থীদের তথ্য থাকবে। বন্ধ করবেন?"))return;await SB.from("teachers").update({active:t.active===false}).eq("id",id);load()}

@@ -83,8 +83,7 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.2;margin:0 0 14px}h1 em{font-sty
 .scr.tch{--pr:#4338ca;--prd:#3730a3;--prl:#e0e7ff}
 .sbar{height:34px}
 .thd{background:var(--pr);color:#fff;padding:0 16px 12px}.thd b{font-size:17px;display:block;line-height:1.2}.thd small{opacity:.85;font-size:12px}
-.bn{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--pr);padding:5px 4px 8px;gap:2px}
-.bn div{text-align:center;color:#fff;font-size:10.5px;padding:3px 0;border-radius:10px;opacity:.9}.bn div i{display:block;font-style:normal;font-size:16px;line-height:1.2}.bn div.on{background:#fff;color:var(--prd);font-weight:700;opacity:1}
+.bn{position:absolute;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid var(--bd);box-shadow:0 -4px 14px rgba(16,42,45,.08);padding:5px 4px 8px;gap:2px}.bn div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mu);font-size:10px;line-height:1.2;white-space:nowrap}.bn div i{width:42px;height:24px;border-radius:14px;display:grid;place-items:center;font-style:normal;transition:background .2s,color .2s}.bn div i svg{width:18px;height:18px}.bn div.on{color:var(--pr);font-weight:700}.bn div.on i{background:var(--prl);color:var(--pr)}
 .cbody{padding:12px;height:calc(100% - 34px - 56px - 52px);overflow:hidden;position:relative}
 .cbody h4{margin:0 0 8px;font-size:20px}
 .lrow{padding:9px 11px;border-bottom:1px solid #edf0fb;display:flex;justify-content:space-between;align-items:center;gap:6px;background:#fff;font-size:13px}.lrow small{color:var(--mu);display:block;font-size:11px}
@@ -515,6 +514,9 @@ scene("sa",function(){
   I(h,"#atoast").classList.add("on");await W(700);I(h,"#anew").classList.add("on");count(I(h,"#ast1"),82,83,900);count(I(h,"#ast2"),6,7,900);count(I(h,"#ast3"),2,3,900);await W(1400);
   I(h,"#atd").classList.add("on");count(I(h,"#atn"),0,1,700);var ch=document.createElement("span");ch.textContent="রাহিম উদ্দিন · দশম";I(h,"#atnm").appendChild(ch);await W(1500);I(h,"#atoast").classList.remove("on")});
 
+/* শিক্ষকের ফোনের নিচের বার: আসল পোর্টালের মতো (ড্যাশবোর্ড, হাজিরা, পরীক্ষা, নোটিশ, আরও) */
+var BNP={dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',att:'<rect x="4" y="4.5" width="16" height="16" rx="2.5"/><path d="M8 3v3M16 3v3M4 10h16M9 15l2 2 4-4"/>',exm:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',not:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/>',more:'<circle cx="5.5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="18.5" cy="12" r="1.7" fill="currentColor"/>'};
+function tbn(on){var L=[["dash","ড্যাশবোর্ড"],["att","হাজিরা"],["exm","পরীক্ষা"],["not","নোটিশ"],["more","আরও"]];return'<div class="bn">'+L.map(function(a){return'<div'+(a[0]==on?' class="on"':'')+'><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+BNP[a[0]]+'</svg></i>'+a[1]+'</div>'}).join("")+'</div>'}
 /* ---------- ধাপ ১: শিক্ষকের হাজিরা ---------- */
 var STU=[["রাহিম উদ্দিন","AB260012"],["সুমাইয়া আক্তার","AB260015"],["তানভীর হাসান","AB260018"],["নুসরাত জাহান","AB260021"],["ফাহিম রহমান","AB260024"]];
 scene("s1",function(){return'<div class="sbar" style="background:#4338ca"></div><div class="thd"><b><span class="cn">আপনার কোচিং</span></b><small>শিক্ষক পোর্টাল</small></div>'+
@@ -523,7 +525,7 @@ scene("s1",function(){return'<div class="sbar" style="background:#4338ca"></div>
  '<div class="lrow"><div><b>'+dd(-3)+'</b><small>'+wd(-3)+'</small></div><span class="badge b-ok">নেওয়া হয়েছে</span></div>'+
  '<div class="lrow" id="today"><div><b>'+dd(0)+'</b><small>'+WDN+'</small></div><span class="badge b-sub">আজ</span><button class="sbtn" id="b1">হাজিরা নিন</button></div>'+
  '<div class="lrow"><div><b>'+dd(2)+'</b><small>'+wd(2)+'</small></div><button class="sbtn sec" style="opacity:.55">🔒 ক্লাসের দিনে খুলবে</button></div></div>'+
- '<div class="bn"><div><i>📊</i>ড্যাশবোর্ড</div><div class="on"><i>✅</i>হাজিরা</div><div><i>📁</i>ম্যাটেরিয়াল</div><div><i>📢</i>নোটিশ</div><div><i>📝</i>পরীক্ষা</div></div>'+
+ tbn("att")+
  '<div class="sheetbk" id="bk1"></div><div class="sheet" id="sh1"><h5>হাজিরা, '+dd(0)+'</h5><p>'+WDN+', পদার্থবিজ্ঞান, বিকাল ৪:০০</p><div style="font-size:11.5px;color:var(--mu)">আজ কী পড়ানো হলো (ঐচ্ছিক)</div><div class="ip" id="tp"><i>যেমন: অধ্যায় ৩, গতি ও বল</i></div>'+
  '<div style="display:flex;gap:8px;align-items:center;margin-bottom:2px"><button class="sbtn sec" id="allp">সবাইকে উপস্থিত করুন</button><span id="cn2" style="font-size:12px;color:var(--mu)"></span></div>'+
  STU.map(function(s,i){return'<div class="sr2"><div><b>'+s[0]+'</b><small>'+s[1]+'</small></div><div class="ab" id="r'+i+'"><button class="p">উপস্থিত</button><button class="l">দেরি</button><button class="a">অনুপস্থিত</button></div></div>'}).join("")+
@@ -650,7 +652,7 @@ scene("s7",function(){return'<div class="role" id="xr">👨‍🏫 শিক্�
  '<div class="lay th on" id="tl"><div class="sbar" style="background:var(--pr)"></div><div class="thd"><b class="cn">আপনার কোচিং</b><small>শিক্ষক পোর্টাল</small></div><div class="cbody"><div class="pgh"><h4>পরীক্ষা</h4><button class="sbtn" id="xnew">+ নতুন পরীক্ষা</button></div>'+
  '<div class="lrow"><div><b>মাসিক পরীক্ষা</b><small>গণিত · ১০টি প্রশ্ন</small></div><span class="badge" style="background:#e5e7eb">শেষ</span></div>'+
  '<div class="lrow nr" id="xrow" style="display:none"><div><b>ক্লাস টেস্ট ১</b><small>পদার্থবিজ্ঞান · অনলাইন</small></div><div class="xr"><span class="stat" id="xst" style="background:#e5e7eb">খসড়া</span><button class="sbtn" id="xact">নির্ধারিত করুন</button></div></div></div>'+
- '<div class="bn"><div><i>📊</i>ড্যাশবোর্ড</div><div><i>✅</i>হাজিরা</div><div><i>📁</i>ম্যাটেরিয়াল</div><div><i>📢</i>নোটিশ</div><div class="on"><i>📝</i>পরীক্ষা</div></div>'+
+ tbn("exm")+
  '<div class="sheetbk" id="xbk"></div><div class="sheet" id="xsh"><h5>নতুন পরীক্ষা</h5><div class="l2">পরীক্ষার নাম</div><div class="ip" id="xn"><i>যেমন: ক্লাস টেস্ট ১</i></div><div class="pl2"><span class="a" id="xt1">অনলাইন ক্লাস টেস্ট</span><span id="xt2">অফলাইন প্রশ্নপত্র</span></div>'+
  '<div class="l2">প্রশ্ন ১</div><div class="ip" id="xq"><i>প্রশ্ন লিখুন</i></div>'+["ক","খ","গ","ঘ"].map(function(l,i){return'<div class="opt" id="xo'+i+'"><span class="ob">'+l+'</span><u></u></div>'}).join("")+
  '<div class="l2">ভুল উত্তরে নম্বর কাটা</div><div class="pl2" id="xm"><span class="a">কাটা হবে না</span><span>¼</span><span>⅓</span><span>½</span><span>পুরো</span></div><button class="pbn" id="xsv" style="margin-top:4px">পরীক্ষা সংরক্ষণ করুন</button></div></div>'+
@@ -719,7 +721,7 @@ async function(h){
 /* ---------- ধাপ ১১: ম্যাটেরিয়াল (শিক্ষকের ফোন) ---------- */
 scene("s11",function(){return'<div class="sbar" style="background:#4338ca"></div><div class="thd"><b class="cn">আপনার কোচিং</b><small>শিক্ষক পোর্টাল</small></div><div class="cbody"><div class="pgh"><h4>ম্যাটেরিয়াল</h4><button class="sbtn" id="mu">+ আপলোড</button></div><b style="font-size:14px">সাম্প্রতিক ম্যাটেরিয়াল</b><div class="emp" id="mem">এখনো কিছু আপলোড করা হয়নি</div>'+
  '<div class="mat" id="m1"><div class="fi2">PDF</div><div><b>অধ্যায় ৩ · নোট</b><small>পদার্থবিজ্ঞান · '+dd(0)+' · ১.২ MB</small></div></div></div>'+
- '<div class="bn"><div><i>📊</i>ড্যাশবোর্ড</div><div><i>✅</i>হাজিরা</div><div class="on"><i>📁</i>ম্যাটেরিয়াল</div><div><i>📢</i>নোটিশ</div><div><i>📝</i>পরীক্ষা</div></div>'+
+ tbn("more")+
  '<div class="sheetbk" id="mbk"></div><div class="sheet sm" id="msh"><h5>নতুন ম্যাটেরিয়াল</h5><p>পদার্থবিজ্ঞান · '+SUBS[0].d+'</p><div class="l2">শিরোনাম</div><div class="ip" id="mt"><i>যেমন: অধ্যায় ৩ · নোট</i></div><div class="upc" id="upc">📎 ফাইল বাছুন</div><div class="bar2" id="mpg" style="opacity:0;margin-bottom:8px"><i></i></div><button class="pbn" id="mup">আপলোড করুন</button></div>'},
 async function(h){
  await W(1300);await press(I(h,"#mu"));I(h,"#mbk").classList.add("on");I(h,"#msh").classList.add("on");await W(900);

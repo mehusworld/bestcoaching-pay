@@ -23,7 +23,7 @@ label.i input{width:20px;height:20px;accent-color:var(--pr)}
 .did{background:#fef3c7;color:#92400e;border-radius:6px;padding:2px 10px;font-weight:700;font-size:14px}
 .tt{display:flex;justify-content:space-between;background:var(--prl);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:18px}
 </style></head><body>
-<div class="top"><div class="in"><a href="student.html">← ছাত্র পোর্টালে যান</a><h1>মাসিক বেতন পরিশোধ</h1><p>আইডি ও ফোনের শেষ ৪ সংখ্যা দিয়ে বেতন দিন</p></div></div>
+<div class="top"><div class="in"><a id="stl" href="student.html">← ছাত্র পোর্টালে যান</a><h1>মাসিক বেতন পরিশোধ</h1><p>আইডি ও ফোনের শেষ ৪ সংখ্যা দিয়ে বেতন দিন</p></div></div>
 <div class="c" id="app"></div>
 <script>
 const SB=supabase.createClient("https://rfopkndpxafctfkqvmqj.supabase.co","sb_publishable_EH_BnOXjZ3EtUJ3wl9-8CA_2_Glbkyi");
@@ -63,4 +63,5 @@ if(inv){$("app").innerHTML="<p>পেমেন্ট যাচাই হচ্�
   $("app").innerHTML=(s=="paid"?`<h2>✅ পেমেন্ট নিশ্চিত হয়েছে</h2><p>আপনার বেতন পরিশোধিত হয়েছে। ধন্যবাদ।</p>`
   :`<h2>⏳ যাচাই চলছে</h2><p>পেমেন্ট এখনো নিশ্চিত হয়নি। কিছুক্ষণ পর নিজে থেকেই হয়ে যাবে। না হলে কোচিংয়ে জানান।</p>`)+`<a href="student.html"><button class="sec">ছাত্র পোর্টালে যান</button></a>`})}
 else home()
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href="student.html"]'),q=new URLSearchParams(location.search).get("c");if(a&&q)a.setAttribute("href","student.html?c="+encodeURIComponent(q))},true);
 </script></body></html>

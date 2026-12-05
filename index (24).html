@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<title>কোচিংমেট, কোচিংয়ের একটা দিন একটা অ্যাপে</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="হাজিরা, অভিভাবককে SMS, বেতন ও রশিদ, ছাত্র পোর্টাল, নোটিশ। কোচিংয়ের সব কাজ ফোনে। ৭ দিন ফ্রি।">
+<meta name="theme-color" content="#08201f">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pr:#0f766e;--prd:color-mix(in srgb,var(--pr) 72%,#000);--prl:color-mix(in srgb,var(--pr) 11%,#fff);--ac:#f59e0b;--tx:#102a2d;--mu:#5f7478;--bd:#dfe7e8;--bg:#f2f6f6;--ok:#15803d;--er:#dc2626;--ink:#08201f;--paper:#f6f4ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;color:var(--tx);background:var(--paper);line-height:1.6;font-size:17px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;padding:13px 24px;border-radius:12px;font-weight:700;font-size:17px;background:var(--ac);color:#2b1b00;border:0;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(245,158,11,.35)}.btn.o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}.btn.o:hover{box-shadow:none;background:rgba(255,255,255,.08)}
+
+/* ===== hero ===== */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding-bottom:70px}
+.hero::before{content:"";position:absolute;width:760px;height:760px;right:-200px;top:-140px;border-radius:50%;background:radial-gradient(circle,var(--pr),transparent 66%);opacity:.5;transition:background .5s}
+.hero::after{content:"";position:absolute;left:-120px;bottom:-200px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.28),transparent 70%)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;position:relative;z-index:2}
+.logo{font-weight:700;font-size:22px}.logo b{color:var(--ac)}
+.nav a.s{font-size:15px;border:1px solid rgba(255,255,255,.3);padding:7px 16px;border-radius:30px}
+.hg{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center;position:relative;z-index:2;padding-top:22px}
+.tag{display:inline-block;background:rgba(255,255,255,.12);padding:4px 14px;border-radius:30px;font-size:15px;margin-bottom:14px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.2;margin:0 0 14px}h1 em{font-style:normal;color:var(--ac)}
+.hero p.l{font-size:19px;opacity:.88;margin:0 0 22px;max-width:500px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.nt{font-size:14.5px;opacity:.7;margin-top:12px}
+.try{margin-top:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px 16px;max-width:470px}
+.try label{display:block;font-size:14.5px;opacity:.85;margin-bottom:6px}
+.try input{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:#fff;font-size:17px;outline:0}
+.try input:focus{border-color:var(--ac)}.try input::placeholder{color:rgba(255,255,255,.45)}
+.sw{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14.5px}
+.sw i{width:26px;height:26px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .15s}.sw i:hover{transform:scale(1.15)}.sw i.on{border-color:#fff}
+
+/* ===== browser window (admin) ===== */
+.win{background:#fff;color:var(--tx);border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.45);overflow:hidden;container-type:inline-size;position:relative;font-size:15px;border:1px solid rgba(255,255,255,.12)}
+.wb{background:#e9eeee;display:flex;gap:6px;align-items:center;padding:9px 12px}.wb i{width:10px;height:10px;border-radius:50%;background:#c5d0d0}.wb span{margin-left:10px;font-size:12.5px;color:var(--mu)}
+.app{display:grid;grid-template-columns:168px minmax(0,1fr);min-height:340px;background:var(--bg)}
+.sbr{background:var(--pr);color:#fff;padding:14px 8px;display:flex;flex-direction:column;gap:2px;transition:background .5s}
+.sbr .lg{font-size:16px;font-weight:700;padding:0 8px;line-height:1.25}.sbr .lg small{display:block;font-size:11.5px;font-weight:400;opacity:.85;margin:2px 0 10px}
+.sbr div.it{padding:6px 9px;border-radius:8px;font-size:13px;opacity:.9;white-space:nowrap}.sbr div.it.on{background:#fff;color:var(--prd);font-weight:700;opacity:1}
+.mn{padding:14px 16px 18px;min-width:0;position:relative}
+.mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}.mh h4{margin:0;font-size:20px}.mh span{color:var(--mu);font-size:12.5px}
+.sts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.sx{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:9px 11px}.sx span{color:var(--mu);font-size:11.5px;display:block;line-height:1.3}.sx b{display:block;font-size:20px;line-height:1.35}
+.bx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bk{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:11px;border-top:4px solid var(--c)}
+.bk h5{margin:0;font-size:15.5px;color:var(--c)}.bk .m{color:var(--mu);font-size:11.5px;margin:1px 0 6px}
+.bk .row{display:flex;justify-content:space-between;font-size:12.5px}
+.pb{height:7px;background:#e5eded;border-radius:6px;overflow:hidden;margin:6px 0 4px}.pb i{display:block;height:100%;background:var(--c,var(--pr));width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bk small{color:var(--mu);font-size:11px;display:block;line-height:1.35}
+.nm{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.nm span{background:var(--bg);border-radius:5px;padding:0 6px;font-size:11px}
+.pn{background:#fff;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.tb{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid var(--bd);align-items:end}
+.fld{flex:1}.fld span{display:block;font-size:11.5px;color:var(--mu);margin-bottom:2px}.fld div{border:1px solid var(--bd);border-radius:8px;padding:5px 9px;font-size:13.5px;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm2{display:flex;gap:18px;flex-wrap:wrap;padding:9px 12px;background:#f8fbfb;border-bottom:1px solid var(--bd)}.sm2 small{font-size:11.5px;color:var(--mu)}.sm2 b{font-size:16px;display:block}
+.rw3{display:grid;grid-template-columns:1.5fr .8fr 1fr 1fr;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid #edf2f2;font-size:13.5px}
+.rw3.h{background:#f8fbfb;color:var(--mu);font-size:12px;font-weight:600}.rw3 small{color:var(--mu);font-size:11px}
+.badge{display:inline-block;border-radius:20px;padding:0 9px;font-size:12px;font-weight:600;transition:all .3s}.b-ok{background:#dcfce7;color:var(--ok)}.b-no{background:#fef3c7;color:#92400e}.b-sub{background:var(--prl);color:var(--prd);font-weight:500}
+.sbtn{border:1px solid var(--pr);background:var(--pr);color:#fff;border-radius:8px;padding:2px 11px;font-size:13px;font-weight:600;cursor:default;transition:transform .15s,background .4s,opacity .3s;font-family:inherit}.sbtn.sec{background:#fff;color:var(--pr);border-color:var(--bd)}.sbtn.pr{transform:scale(.92)}
+.pbn{width:100%;border:0;border-radius:10px;background:var(--pr);color:#fff;font-weight:600;padding:9px;font-size:14.5px;transition:transform .15s,background .4s,opacity .3s}.pbn.pr{transform:scale(.96)}.pbn[disabled]{opacity:.6}
+@container (max-width:640px){.app{grid-template-columns:1fr}.sbr{display:none}.sts{grid-template-columns:1fr 1fr}.bx{grid-template-columns:1fr}.bx .bk:nth-child(n+3){display:none}.rw3{grid-template-columns:1.6fr 1fr 1fr}.rw3>:nth-child(2){display:none}.mn{padding:12px}.gi2{grid-template-columns:1fr!important}.gipv{order:-1}}
+
+/* ===== chapters ===== */
+.ch{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center;padding:92px 0;border-top:1px solid #e1ddd0}
+.ch:first-of-type{border-top:0}.ch.rev .tx{order:2}
+.ck{display:flex;align-items:center;gap:10px;color:var(--pr);font-weight:700;font-size:15px;transition:color .5s}.ck::before{content:"";width:34px;height:2px;background:currentColor}
+.ch h2{font-size:clamp(28px,3.6vw,40px);line-height:1.25;margin:10px 0 12px}
+.ch .tx>p{color:var(--mu);margin:0 0 18px;font-size:18px}
+.ch ul{list-style:none;padding:0;margin:0}.ch li{padding:7px 0 7px 32px;position:relative}
+.ch li::before{content:"";position:absolute;left:0;top:13px;width:18px;height:18px;border-radius:50%;background:var(--prl);border:2px solid var(--pr);transition:all .5s}
+.ch li::after{content:"";position:absolute;left:6px;top:17px;width:5px;height:9px;border:solid var(--pr);border-width:0 2px 2px 0;transform:rotate(40deg) scale(.9)}
+.dev{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+.dev .win{width:100%;box-shadow:0 26px 60px rgba(16,42,45,.22);border:1px solid #d6dfdf}
+.rip{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(245,158,11,.5);border:2px solid var(--ac);pointer-events:none;z-index:30;animation:rip .7s ease-out forwards}
+@keyframes rip{from{transform:scale(.4);opacity:1}to{transform:scale(1.5);opacity:0}}
+
+/* phone */
+.ph{width:300px;height:612px;background:#0b0f10;border-radius:42px;padding:10px;box-shadow:0 30px 60px rgba(16,42,45,.35);position:relative;flex:none;max-width:100%}
+.ph::before{content:"";position:absolute;left:50%;top:16px;width:78px;height:20px;background:#0b0f10;border-radius:12px;transform:translateX(-50%);z-index:20}
+.scr{background:var(--bg);border-radius:33px;height:100%;overflow:hidden;position:relative;font-size:14px;}
+.scr.tch{--pr:#4338ca;--prd:#3730a3;--prl:#e0e7ff}
+.sbar{height:34px}
+.thd{background:var(--pr);color:#fff;padding:0 16px 12px}.thd b{font-size:17px;display:block;line-height:1.2}.thd small{opacity:.85;font-size:12px}
+.bn{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--pr);padding:5px 4px 8px;gap:2px}
+.bn div{text-align:center;color:#fff;font-size:10.5px;padding:3px 0;border-radius:10px;opacity:.9}.bn div i{display:block;font-style:normal;font-size:16px;line-height:1.2}.bn div.on{background:#fff;color:var(--prd);font-weight:700;opacity:1}
+.cbody{padding:12px;height:calc(100% - 34px - 56px - 52px);overflow:hidden;position:relative}
+.cbody h4{margin:0 0 8px;font-size:20px}
+.lrow{padding:9px 11px;border-bottom:1px solid #edf0fb;display:flex;justify-content:space-between;align-items:center;gap:6px;background:#fff;font-size:13px}.lrow small{color:var(--mu);display:block;font-size:11px}
+.sheetbk{position:absolute;inset:0;background:rgba(16,42,45,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:10}.sheetbk.on{opacity:1}
+.sheet{position:absolute;left:8px;right:8px;top:36px;bottom:8px;background:#fff;border-radius:18px;padding:13px 12px;z-index:11;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.9,.2,1);overflow:hidden}.sheet.on{transform:none}
+.sheet h5{margin:0;font-size:17px}.sheet p{margin:1px 0 8px;color:var(--mu);font-size:12px}
+.ip{border:1px solid var(--bd);border-radius:9px;padding:7px 10px;min-height:34px;font-size:13px;margin-bottom:8px;background:#fff}.ip.f{border-color:var(--pr);box-shadow:0 0 0 3px var(--prl)}.ip i{color:#9aa;font-style:normal}
+.sr2{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}.sr2 b{font-size:13.5px}.sr2 small{font-size:11px;color:var(--mu);display:block;margin-top:-3px}
+.ab{display:flex;gap:3px}.ab button{border:1px solid var(--bd);background:#fff;border-radius:7px;padding:3px 6px;font-size:11px;font-family:inherit;transition:all .2s}
+.ab button.p.on{background:#15803d;color:#fff;border-color:#15803d}.ab button.a.on{background:#dc2626;color:#fff;border-color:#dc2626}.ab button.l.on{background:#d97706;color:#fff;border-color:#d97706}
+.conf{position:absolute;left:18px;right:18px;top:38%;background:#fff;border-radius:16px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.4);z-index:15;text-align:center;opacity:0;transform:scale(.9);pointer-events:none;transition:all .25s}.conf.on{opacity:1;transform:none}
+.conf p{margin:0 0 12px;font-size:14px}.conf .row{display:flex;gap:8px}.conf button{flex:1;border:0;border-radius:9px;padding:8px;font-weight:600;font-family:inherit;background:var(--bg)}.conf button.ok{background:var(--pr);color:#fff;transition:transform .15s}.conf button.ok.pr{transform:scale(.92)}
+
+/* sms */
+.gtp{display:flex;gap:5px;flex-wrap:wrap;padding:9px 12px}.gtp button{border:1px solid var(--bd);background:#fff;border-radius:9px;padding:3px 9px;font-size:12.5px;font-family:inherit;transition:all .25s;white-space:nowrap}.gtp button.on{background:var(--pr);border-color:var(--pr);color:#fff;font-weight:600}
+.gi2{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:10px}
+.gir{display:flex;gap:9px;padding:9px 12px;border-bottom:1px solid #edf2f2;align-items:flex-start;transition:opacity .35s,transform .35s}.gir.out{opacity:0;transform:translateX(-14px)}
+.gir .cb{width:17px;height:17px;border-radius:5px;border:2px solid #b8c6c8;margin-top:3px;flex:none;position:relative;background:#fff;transition:all .2s}.gir .cb.on{background:var(--pr);border-color:var(--pr)}.gir .cb.on::after{content:"";position:absolute;left:4px;top:0;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg)}
+.gir b{font-size:13.5px}.gir small{color:var(--mu);font-size:11.5px}.gib{font-size:12.5px;color:#34494c;margin-top:2px;line-height:1.45}
+.gbb{background:#e7f6ef;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:13px;line-height:1.5;min-height:62px;color:#103a2c}.gmt{font-size:11.5px;color:var(--mu);margin:5px 2px 10px}
+.gpv{padding:12px}.gpv h6{margin:0 0 8px;font-size:14.5px}.gnote{font-size:11px;color:var(--mu);margin:8px 0 0;line-height:1.4}
+.sentbg{display:inline-block;background:#dcfce7;color:var(--ok);border-radius:20px;padding:0 9px;font-size:11.5px;font-weight:600;margin-left:4px}
+
+/* receipt / notice docs */
+.ovl{position:absolute;inset:0;background:rgba(16,42,45,.6);display:flex;align-items:flex-start;justify-content:center;padding:12px;z-index:20;opacity:0;pointer-events:none;transition:opacity .3s;overflow:hidden}.ovl.on{opacity:1}
+.ovl .in{background:#fff;border-radius:14px;padding:12px;width:100%;max-width:400px;transform:translateY(16px) scale(.96);transition:transform .35s}.ovl.on .in{transform:none}
+.doc{background:#fff;border:1px solid #cfe0e0;border-radius:10px;overflow:hidden;position:relative}
+.dh{background:var(--pr);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .5s}.dh b{font-size:19px;line-height:1.2}.dh span{font-size:12px;text-align:right}
+.db{padding:11px 14px}.did{display:inline-block;background:#fef3c7;color:#92400e;border-radius:6px;padding:1px 9px;font-weight:700;font-size:13px}.dn{font-size:18px;font-weight:700;margin-top:3px;line-height:1.2}
+.dt{width:100%;border-collapse:collapse;margin-top:8px}.dt td{padding:4px 2px;border-bottom:1px solid #e6eeee;font-size:12.5px}.dt td:first-child{color:var(--mu);width:34%}
+.dfoot{background:var(--prl);padding:9px 14px;display:flex;justify-content:space-between;font-weight:700;font-size:14px;transition:background .5s}
+.stamp{position:absolute;right:14px;bottom:50px;border:3px solid #15803d;color:#15803d;font-weight:700;padding:0 12px;transform:rotate(-10deg);font-size:18px;border-radius:8px;opacity:0}.stamp.on{animation:sl .5s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes sl{from{opacity:0;transform:rotate(-10deg) scale(2.6)}to{opacity:1;transform:rotate(-10deg) scale(1)}}
+.mbtn{display:flex;gap:8px;margin-top:10px}.mbtn span{border-radius:9px;padding:5px 12px;font-size:13px;font-weight:600}.mbtn .a{background:var(--pr);color:#fff}.mbtn .b{background:#fff;color:var(--pr);border:1px solid var(--bd)}
+
+.nth{text-align:center;padding:14px 14px 10px;border-bottom:3px double var(--pr);background:linear-gradient(var(--prl),#fff)}
+.ntl{font-size:22px;font-weight:700;color:var(--pr);line-height:1.25;transition:color .5s}
+.nts{display:inline-block;margin-top:5px;padding:0 16px;border:2px solid var(--pr);border-radius:6px;font-weight:700;color:var(--prd);font-size:14px;transition:all .5s}
+.ntb{padding:12px 18px 6px;font-size:13.5px;line-height:1.75;min-height:210px}
+.ntm{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--mu);margin-bottom:8px;flex-wrap:wrap}
+.ntsub{margin:4px 0 8px;font-size:14px}
+.ntsg{margin:14px 0 6px 52%;text-align:center;font-size:12.5px;line-height:1.5;opacity:0;transition:opacity .6s}.ntsg.on{opacity:1}.ntln{border-bottom:1px solid #102a2d;height:22px;margin:0 6px 3px}
+.ntf{background:var(--prl);padding:7px 14px;font-size:11px;color:var(--prd);text-align:center}
+.caret::after{content:"";display:inline-block;width:2px;height:1em;background:var(--pr);margin-left:1px;vertical-align:-2px;animation:bl .8s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;justify-content:center}.chips span{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:2px 11px;font-size:12.5px;opacity:0;transform:translateY(8px);transition:all .4s}.chips span.on{opacity:1;transform:none}
+
+/* student */
+.login{position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--pr) 55%,#000),var(--prd) 45%,var(--pr));display:grid;place-items:center;padding:20px;transition:opacity .45s}
+.login .bl{position:absolute;border-radius:50%;opacity:.35;animation:fl 9s ease-in-out infinite}.b1{width:150px;height:150px;right:-50px;top:-20px;background:radial-gradient(circle at 30% 30%,#fcd34d,var(--ac))}.b2{width:100px;height:100px;left:-24px;bottom:70px;background:radial-gradient(circle at 30% 30%,#5eead4,var(--pr));animation-delay:-3s}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.lc{background:#fff;border-radius:24px;padding:34px 18px 18px;width:100%;position:relative;box-shadow:0 22px 50px rgba(0,0,0,.3)}
+.lo{width:56px;height:56px;border-radius:18px;margin:-62px auto 10px;background:linear-gradient(135deg,var(--pr),color-mix(in srgb,var(--pr) 60%,#5eead4));display:grid;place-items:center;color:#fff;font-weight:700;font-size:24px;box-shadow:0 10px 24px color-mix(in srgb,var(--pr) 45%,transparent)}
+.lc h6{text-align:center;font-size:20px;color:var(--prd);margin:0}.lc p{text-align:center;color:var(--mu);font-size:12.5px;margin:2px 0 14px}
+.lc .l{font-size:11.5px;color:var(--mu);font-weight:600}.lc .ip{border:1.5px solid var(--bd);border-radius:12px;background:#fafcfc;padding:9px 12px;margin:3px 0 10px}
+.lb{display:block;width:100%;border:0;border-radius:13px;padding:11px;background:linear-gradient(135deg,var(--pr),color-mix(in srgb,var(--pr) 60%,#5eead4));color:#fff;font-weight:700;font-size:15px;font-family:inherit;transition:transform .15s}.lb.pr{transform:scale(.95)}
+.home{position:absolute;inset:0;background:var(--bg);opacity:0;transition:opacity .5s;pointer-events:none}.home.on{opacity:1}
+.hbody{padding:10px 12px;height:calc(100% - 34px - 56px);overflow:hidden}
+.hi{font-size:12.5px;color:var(--mu)}.hn{font-size:19px;font-weight:700;margin-bottom:8px;line-height:1.2}
+.c{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:12px;margin-bottom:10px;box-shadow:0 6px 20px rgba(11,90,84,.07);opacity:0;transform:translateY(16px);transition:all .55s cubic-bezier(.2,.8,.2,1)}.c.on{opacity:1;transform:none}
+.c h3{margin:0 0 6px;font-size:14px}
+.nx{color:#fff;border:0;background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 60%,#000))}.nx small{opacity:.85;font-size:11.5px}.nx h3{font-size:19px;margin:0;color:#fff}.nx .tm{display:inline-block;margin-top:6px;background:rgba(255,255,255,.2);border-radius:20px;padding:0 10px;font-size:12px}
+.rw{display:flex;align-items:center;gap:12px}.ringw{position:relative;width:78px;height:78px;flex:none}.ringw svg{width:78px;height:78px;transform:rotate(-90deg)}.ringw circle{fill:none;stroke-width:9}.ringw .t{stroke:#e5eded}.ringw .v{stroke:#15803d;stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}.ringw b{position:absolute;inset:0;display:grid;place-items:center;font-size:17px}
+.st3{flex:1;display:grid;gap:5px}.st3 div{border-radius:9px;padding:2px 9px;font-size:12px;display:flex;justify-content:space-between}.st3 b{font-size:13px}
+.tcs{display:flex;gap:8px}.tcs div{flex:none;width:100px;text-align:center;padding:9px 6px;border-radius:14px;background:color-mix(in srgb,var(--a) 10%,#fff);border:1px solid color-mix(in srgb,var(--a) 25%,#fff)}.tcs i{width:36px;height:36px;border-radius:50%;margin:0 auto 4px;background:var(--a);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}.tcs b{display:block;font-size:12.5px}.tcs small{font-size:11px;color:var(--mu)}
+.nv{position:absolute;left:8px;right:8px;bottom:8px;display:flex;background:rgba(255,255,255,.95);border:1px solid var(--bd);border-radius:20px;padding:3px}
+.nv div{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 3px;border-radius:16px;color:var(--mu);font-size:9.5px;font-weight:600}.nv svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.nv div.on{color:#fff;background:linear-gradient(135deg,var(--pr),color-mix(in srgb,var(--pr) 60%,#5eead4))}
+
+/* more */
+.more{padding:84px 0 20px;border-top:1px solid #e1ddd0}
+h2.sec{font-size:clamp(28px,3.6vw,40px);margin:0 0 8px;line-height:1.25}.sub{color:var(--mu);margin:0 0 28px;font-size:18px}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.mc{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:18px;transition:transform .2s,box-shadow .2s}.mc:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(16,42,45,.1)}
+.mc .e{font-size:26px}.mc b{display:block;font-size:18px;margin:4px 0 2px}.mc p{margin:0;color:var(--mu);font-size:15.5px;line-height:1.5}
+.idc{width:100%;max-width:230px;margin:12px auto 0;background:#fff;border-radius:18px;overflow:hidden;border:1px solid #cfe0e0;box-shadow:0 10px 24px rgba(0,0,0,.12);font-size:12px}
+.idh{background:linear-gradient(135deg,color-mix(in srgb,var(--pr) 55%,#000),var(--pr));color:#fff;text-align:center;padding:10px 10px 36px;transition:background .5s}.idh b{display:block;font-size:16px;line-height:1.2}.idh small{font-size:10.5px;opacity:.9}
+.idp{width:62px;height:62px;border-radius:50%;margin:-30px auto 0;border:4px solid #fff;background:var(--prl);position:relative;box-shadow:0 5px 12px rgba(16,42,45,.2);overflow:hidden}.idp::before{content:"";position:absolute;left:50%;top:12px;width:22px;height:22px;border-radius:50%;background:#99c9c3;transform:translateX(-50%)}.idp::after{content:"";position:absolute;left:50%;top:36px;width:44px;height:36px;border-radius:50%;background:#99c9c3;transform:translateX(-50%)}
+.idn{text-align:center;font-size:15px;font-weight:700;margin-top:6px}.idcl{text-align:center;color:var(--mu);font-size:11px}.idu{margin:6px auto 12px;display:table;background:#fef3c7;color:#92400e;border:2px dashed #f59e0b;border-radius:8px;padding:0 12px;font-weight:700;font-size:14px}
+
+section.s{padding:64px 0 6px}.tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.tr div{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:18px}.tr b{display:block;margin-bottom:4px}.tr p{margin:0;color:var(--mu);font-size:16px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.shots img{width:100%;border-radius:18px;border:1px solid var(--bd);box-shadow:0 10px 26px rgba(0,0,0,.1);display:block}
+.pr2{background:var(--ink);color:#fff;border-radius:26px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.pr2 .big{font-size:56px;line-height:1;font-weight:700}.pr2 small{font-size:18px;font-weight:400;opacity:.7}.pr2 ul{list-style:none;margin:0;padding:0}.pr2 li{padding:4px 0 4px 28px;position:relative}.pr2 li::before{content:"✓";position:absolute;left:0;color:var(--ac);font-weight:700}
+details{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px 18px;margin-bottom:10px}summary{font-weight:600;cursor:pointer}details p{margin:8px 0 0;color:var(--mu)}
+.fin{text-align:center;padding:56px 0 30px}footer{text-align:center;color:var(--mu);font-size:15px;padding:0 0 34px}
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:40}.dots a{width:11px;height:11px;border-radius:50%;background:#c7cfcf;border:2px solid var(--paper);transition:all .3s;position:relative}.dots a.on{background:var(--pr);transform:scale(1.35)}
+.dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--ink);color:#fff;font-size:12.5px;padding:2px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}.dots a:hover span{opacity:1}
+@media(max-width:980px){.dots{display:none}.hg{grid-template-columns:1fr}.ch{grid-template-columns:1fr;gap:28px;padding:64px 0}.ch.rev .tx{order:0}.pr2{grid-template-columns:1fr}}
+
+/* ===== v11: loops, new scenes ===== */
+.pr{transform:scale(.94)}
+.ch.wide{grid-template-columns:1fr;gap:38px;padding-top:70px}
+.ch.wide .tx{display:grid;grid-template-columns:1.1fr 1fr;gap:0 56px;align-items:start}
+.ch.wide .tx>*{grid-column:1}.ch.wide .tx ul{grid-column:2;grid-row:1/span 4;align-self:center}
+.stage{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:center}
+.stage .win{box-shadow:0 26px 60px rgba(16,42,45,.22);border:1px solid #d6dfdf}.stage .app{min-height:560px}
+@media(max-width:980px){.stage{grid-template-columns:1fr;justify-items:center}.stage .win{width:100%}.ch.wide .tx{grid-template-columns:1fr}.ch.wide .tx ul{grid-column:1;grid-row:auto}}
+.dev>.win,.dev>.ph{transition:opacity .45s}
+.more{padding-top:70px}
+
+/* phone layers */
+.lay{position:absolute;inset:0;background:var(--bg);transition:opacity .5s}.lay:not(.on){opacity:0;pointer-events:none}
+.th{--pr:#4338ca;--prd:#3730a3;--prl:#e0e7ff}
+.role{position:absolute;top:9px;right:16px;z-index:25;background:rgba(0,0,0,.35);color:#fff;font-size:10px;padding:1px 9px;border-radius:12px;transition:all .4s}
+.pgh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.pgh h4{margin:0}
+.pgs{position:absolute;left:0;right:0;top:34px;bottom:62px;overflow:hidden}
+.pg{position:absolute;inset:0;padding:10px 12px;opacity:0;transform:translateX(26px);transition:all .45s cubic-bezier(.2,.8,.2,1);pointer-events:none;overflow:hidden}.pg.on{opacity:1;transform:none}
+.pg:not([data-p=home]) .c{opacity:1;transform:none}
+.pg h4{margin:0 0 8px;font-size:20px}
+.nv div.tp,.bn div.tp{transform:scale(.9)}
+
+/* admission form (phone) */
+.afw{display:flex;flex-direction:column;height:100%}
+.ubar{margin:4px 12px 6px;background:#e3eaea;border-radius:14px;font-size:10.5px;padding:3px 10px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.afh{background:var(--pr);color:#fff;padding:9px 14px;display:flex;gap:10px;align-items:center;transition:background .5s}.afh b{font-size:16px;display:block;line-height:1.2}.afh small{opacity:.85;font-size:11.5px}
+.lo2{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.fclip{flex:1;position:relative;overflow:hidden}.fscroll{position:absolute;left:0;right:0;top:0;padding:10px 14px 14px;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.fscroll .l,.l2{font-size:11.5px;color:var(--mu);font-weight:600;margin-bottom:2px}
+.l2{margin-top:6px}
+.fscroll .ip{margin-bottom:9px;min-height:35px}.ip.sel::after{content:"▾";float:right;color:var(--mu)}.rel{position:relative}
+.dd{position:absolute;left:0;right:0;top:36px;background:#fff;border:1px solid var(--bd);border-radius:10px;box-shadow:0 12px 26px rgba(16,42,45,.22);z-index:6;opacity:0;transform:translateY(-6px);pointer-events:none;transition:all .2s;overflow:hidden}.dd.on{opacity:1;transform:none}.dd div{padding:6px 12px;font-size:13px}.dd div.on{background:var(--prl);color:var(--prd);font-weight:600}
+.sj{display:flex;gap:9px;align-items:center;border:1.5px solid var(--bd);border-radius:12px;padding:7px 10px;margin-bottom:7px;background:#fff;transition:all .25s;font-size:13px}.sj small{display:block;color:var(--mu);font-size:10.5px;line-height:1.3}.sj em{font-style:normal;font-weight:700;font-size:12.5px}.sj.on{border-color:var(--pr);background:var(--prl)}
+.cb{width:17px;height:17px;border-radius:5px;border:2px solid #b8c6c8;flex:none;position:relative;background:#fff;transition:all .2s}.sj.on .cb{background:var(--pr);border-color:var(--pr)}.sj.on .cb::after{content:"";position:absolute;left:4px;top:0;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg)}
+.sum{background:#fffbeb;border:1px dashed #f59e0b;border-radius:11px;padding:8px 11px;font-size:12px;color:#7c4a03;margin:4px 0 10px;line-height:1.5;transition:all .3s}
+.adc{position:absolute;inset:0;background:var(--bg);transform:translateY(105%);transition:transform .6s cubic-bezier(.2,.9,.2,1);z-index:12;overflow:hidden}.adc.on{transform:none}
+.ok2{text-align:center;padding:10px 0 8px}.ok2 b{display:block;font-size:17px;color:var(--ok)}.ok2 small{color:var(--mu);font-size:11.5px}
+.ckm{width:44px;height:44px;border-radius:50%;background:#dcfce7;color:var(--ok);display:grid;place-items:center;font-size:24px;font-weight:700;margin:0 auto 4px;transform:scale(0);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}.adc.on .ckm{transform:scale(1);transition-delay:.4s}
+.sjc{display:flex;justify-content:space-between;gap:6px;padding:6px 0;border-bottom:1px solid #e6eeee}.sjc b{font-size:13px}.sjc small{display:block;font-size:10.5px;color:var(--mu);line-height:1.35}.sjc span{font-weight:700;font-size:13px}
+
+/* admin extras */
+.rw3.nrow{max-height:0;opacity:0;overflow:hidden;padding-top:0;padding-bottom:0;border:0;background:#fffbeb;transition:all .6s}.rw3.nrow.on{max-height:60px;opacity:1;padding-top:8px;padding-bottom:8px;border-bottom:1px solid #edf2f2}
+.rw3 .badge.nw{background:#fef3c7;color:#92400e}
+.toast{position:absolute;right:12px;top:6px;background:var(--ink);color:#fff;border-radius:12px;padding:7px 13px;font-size:12.5px;z-index:25;opacity:0;transform:translateY(-14px);transition:all .4s;box-shadow:0 12px 26px rgba(0,0,0,.3)}.toast.on{opacity:1;transform:none}
+.tdc{margin-top:10px;background:#fff;border:1px solid #c7d2fe;border-radius:12px;overflow:hidden;opacity:.55;transition:opacity .5s}.tdc.on{opacity:1}
+.tdh{background:#4338ca;color:#fff;padding:6px 12px;font-size:12.5px;font-weight:600}.tdh small{opacity:.8;font-weight:400;margin-left:6px}
+.tdb{padding:8px 12px;font-size:13px}.tdb b{font-size:19px;margin-left:6px;color:#4338ca}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.kp .sx b{font-size:19px}
+.lnr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #edf2f2;font-size:13.5px;background:#fff}.lnr small{color:var(--mu);font-size:11.5px;display:block}
+.lnr.nr{max-height:0;opacity:0;overflow:hidden;padding-top:0;padding-bottom:0;border:0;transition:all .5s}.lnr.nr.on{max-height:60px;opacity:1;padding-top:8px;padding-bottom:8px;border-bottom:1px solid #edf2f2}
+.mbtn2{border:1px solid var(--bd);background:#fff;border-radius:8px;padding:2px 9px;font-size:12.5px;color:var(--mu);font-family:inherit;transition:all .2s}.mbtn2.red{color:#b91c1c;border-color:#fecaca}
+.md{position:absolute;inset:0;background:rgba(16,42,45,.55);display:flex;align-items:center;justify-content:center;padding:14px;z-index:30;opacity:0;pointer-events:none;transition:opacity .3s}.md.on{opacity:1}
+.md .bx2{background:#fff;border-radius:16px;padding:14px 16px;width:100%;max-width:400px;transform:translateY(14px) scale(.96);transition:transform .35s;box-shadow:0 24px 60px rgba(0,0,0,.4)}.md.on .bx2{transform:none}
+.md h5{margin:0 0 8px;font-size:17px}.md .ip{margin-bottom:7px;font-size:13.5px}.md .gr2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar2{height:8px;background:#e5eded;border-radius:6px;overflow:hidden}.bar2 i{display:block;height:100%;width:0;background:var(--c,var(--pr));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+
+/* sheets in phones */
+.xr{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.opt{display:flex;gap:8px;align-items:center;border:1px solid var(--bd);border-radius:9px;padding:3px 8px;margin-bottom:5px;font-size:12.5px;min-height:28px;transition:all .25s;background:#fff}.opt u{text-decoration:none;flex:1}.opt .ob{width:20px;height:20px;border-radius:50%;border:1.5px solid #b8c6c8;display:grid;place-items:center;font-size:11px;flex:none;transition:all .25s}.opt.on{border-color:#15803d;background:#dcfce7}.opt.on .ob{background:#15803d;color:#fff;border-color:#15803d}
+.pl2{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0 6px}.pl2 span{border:1px solid var(--bd);background:#fff;border-radius:16px;padding:1px 10px;font-size:12px;transition:all .25s}.pl2 span.a{background:var(--pr);border-color:var(--pr);color:#fff;font-weight:600}
+.big-o{padding:11px 12px;border:1.5px solid var(--bd);border-radius:12px;margin-bottom:8px;background:#fff;font-size:14px;display:flex;gap:10px;align-items:center;transition:all .25s}.big-o.on{border-color:var(--pr);background:var(--prl);font-weight:600}
+.stat{display:inline-block;border-radius:20px;padding:0 9px;font-size:12px;font-weight:600;transition:all .3s}
+.upc{border:2px dashed var(--bd);border-radius:12px;padding:14px;text-align:center;color:var(--mu);font-size:12.5px;margin-bottom:8px;transition:all .3s}.upc.f{border-color:var(--pr);background:var(--prl);color:var(--prd);border-style:solid}
+.mat{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:9px 11px;margin-bottom:7px;font-size:13px;max-height:0;opacity:0;overflow:hidden;padding-top:0;padding-bottom:0;margin-bottom:0;transition:all .5s}.mat.on{max-height:70px;opacity:1;padding:9px 11px;margin-bottom:7px}.mat small{display:block;color:var(--mu);font-size:11px}.mat .fi2{width:34px;height:40px;border-radius:7px;background:#fee2e2;color:#b91c1c;display:grid;place-items:center;font-size:10px;font-weight:700;flex:none}
+.emp{text-align:center;color:var(--mu);padding:22px 0;font-size:13px;transition:all .4s}.emp.out{opacity:0;max-height:0;padding:0;overflow:hidden}
+
+/* student portal pages */
+.rtr{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:8px 11px;margin-bottom:7px;border-left:5px solid var(--a);font-size:13px}.rtr b{display:block}.rtr small{color:var(--mu);font-size:11px}.rtr .badge{margin-left:auto}
+.atr{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#fff;border-bottom:1px solid #edf2f2;font-size:12.5px}.atr small{color:var(--mu);font-size:11px;display:block}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0 10px}.cal i{aspect-ratio:1;border-radius:7px;background:#e5eded;display:grid;place-items:center;font-style:normal;font-size:10.5px;color:#fff;font-weight:600;opacity:0;transform:scale(.6);transition:all .35s}.cal i.on{opacity:1;transform:none}.cal i.p{background:#16a34a}.cal i.l{background:#d97706}.cal i.a{background:#dc2626}.cal i.n{background:#e5eded;color:#9aa}
+.ntc{background:#fff;border:1px solid var(--bd);border-left:5px solid var(--pr);border-radius:12px;padding:9px 12px;margin-bottom:8px}.ntc b{font-size:13.5px}.ntc small{color:var(--mu);font-size:11px;display:block}.ntc p{margin:3px 0 0;font-size:12px;color:#34494c;line-height:1.45}
+.pyr{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:9px 11px;margin-bottom:7px;font-size:13px;transition:all .4s}.pyr small{display:block;color:var(--mu);font-size:11px}.pyr .xr{align-items:flex-end}
+.pyc{background:linear-gradient(135deg,#b45309,#d97706);color:#fff;border-radius:16px;padding:11px 14px;margin-bottom:10px;transition:background .5s}.pyc small{opacity:.9;font-size:11.5px}.pyc b{display:block;font-size:24px;line-height:1.2}
+.psb{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:14px 14px 16px;z-index:11;transform:translateY(105%);transition:transform .5s cubic-bezier(.2,.9,.2,1);box-shadow:0 -20px 40px rgba(0,0,0,.25)}.psb.on{transform:none}
+.psb h5{margin:0 0 2px;font-size:16px}.psb .am{display:flex;justify-content:space-between;background:var(--bg);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:13px}.psb .am b{font-size:18px}
+.mth{display:flex;gap:10px;align-items:center;border:1.5px solid var(--bd);border-radius:12px;padding:9px 11px;margin-bottom:7px;font-size:13px;transition:all .25s}.mth.on{border-color:var(--pr);background:var(--prl)}.mth .rd{width:17px;height:17px;border-radius:50%;border:2px solid #b8c6c8;flex:none;position:relative}.mth.on .rd{border-color:var(--pr)}.mth.on .rd::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--pr)}.mth small{color:var(--mu);display:block;font-size:11px}
+.ps{display:none;text-align:center;padding:12px 0 6px}.ps.on{display:block}
+.spin{width:44px;height:44px;border-radius:50%;border:5px solid var(--prl);border-top-color:var(--pr);margin:6px auto 10px;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
+.okc{width:56px;height:56px;border-radius:50%;background:#dcfce7;color:var(--ok);display:grid;place-items:center;font-size:30px;font-weight:700;margin:4px auto 8px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.pbanner{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:10px;padding:4px 10px;font-size:11.5px;margin-bottom:8px}
+
+/* id card */
+.rv2{opacity:0;transform:translateY(8px);transition:all .5s}.rv2.on{opacity:1;transform:none}
+.idbc{margin:12px 16px 0;height:30px;background:repeating-linear-gradient(90deg,#102a2d 0 2px,transparent 2px 4px,#102a2d 4px 5px,transparent 5px 8px,#102a2d 8px 11px,transparent 11px 12px);clip-path:inset(0 100% 0 0);transition:clip-path 1s}.idbc.on{clip-path:inset(0)}
+.idf{margin-top:10px;background:var(--prl);color:var(--prd);text-align:center;font-size:11px;padding:7px 8px;font-weight:500}
+.idul{text-align:center;font-size:10.5px;color:var(--mu);margin-top:2px}.idg{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;padding:10px 16px 0;font-size:11.5px}.idg span{display:block;color:var(--mu);font-size:10.5px}.idg b{font-weight:600}
+.idsb{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:10px 12px 0}.idsb em{font-style:normal;font-size:11px;font-weight:600;border-radius:6px;padding:1px 8px}
+.idh{position:relative;overflow:hidden}.idh i{position:absolute;border-radius:50%;background:rgba(255,255,255,.1)}.idh i:nth-child(1){width:80px;height:80px;right:-20px;top:-26px}.idh i:nth-child(2){width:56px;height:56px;left:-14px;bottom:-18px}.idh b,.idh small{position:relative}
+.idc{position:relative;overflow:hidden;margin:0 auto}.idc::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.6) 50%,transparent 60%);transform:translateX(-130%);animation:sh 5s infinite 2s;pointer-events:none}@keyframes sh{0%{transform:translateX(-130%)}30%,100%{transform:translateX(130%)}}
+.dlb{display:table;margin:10px auto 0;background:var(--pr);color:#fff;border-radius:10px;padding:6px 16px;font-size:13px;font-weight:600;transition:all .3s}.dlb.ok3{background:var(--ok)}
+
+/* performance */
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:10px;height:132px;margin:4px 0 8px}.pod div{text-align:center;font-size:12px}.pod small{display:block;color:var(--mu);font-size:11px}
+.pod i{display:block;width:64px;height:0;border-radius:8px 8px 0 0;transition:height .9s cubic-bezier(.2,.8,.2,1);display:grid;place-items:end center;color:#fff;font-style:normal;font-weight:700;padding-bottom:4px}.pod i.on{height:var(--h)}
+.rk2{display:grid;grid-template-columns:24px 1.4fr 1fr 44px;gap:8px;align-items:center;padding:6px 12px;border-bottom:1px solid #edf2f2;font-size:13px;background:#fff}.rk2 small{color:var(--mu);font-size:11px}
+.riskr{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fee2e2;border:1px solid #fecaca;border-radius:12px;padding:8px 12px;margin-top:10px;color:#7f1d1d;font-size:13px}.riskr small{display:block;color:#b91c1c;font-size:11.5px}
+.pl{background:#dc2626;color:#fff;border:0;border-radius:8px;padding:3px 11px;font-size:12px;font-family:inherit;font-weight:600;animation:plz 2s infinite}@keyframes plz{50%{transform:scale(1.08)}}
+.sel2{border:1px solid var(--bd);border-radius:8px;padding:5px 9px;font-size:13px;background:#fff;position:relative;min-width:120px}.sel2::after{content:"▾";float:right;margin-left:8px;color:var(--mu)}
+.dd2{position:absolute;left:0;right:0;top:100%;margin-top:3px;background:#fff;border:1px solid var(--bd);border-radius:10px;box-shadow:0 12px 26px rgba(16,42,45,.2);z-index:6;opacity:0;pointer-events:none;transition:all .2s;overflow:hidden}.dd2.on{opacity:1}.dd2 div{padding:5px 10px;font-size:13px}.dd2 div.on{background:var(--prl);color:var(--prd);font-weight:600}
+.sw3{transition:opacity .3s}
+
+.sheet.sm{bottom:auto;transform:translateY(640px)}.sheet.sm.on{transform:none}
+
+/* ===== নিশ্চিন্তে শুরু: সবসময় চলা অ্যানিমেশন ===== */
+.tsec{padding:84px 0 10px;border-top:1px solid #e1ddd0;margin-top:30px}
+.tk{display:inline-flex;align-items:center;gap:8px;color:var(--pr);font-weight:700;font-size:15px}.tk::before{content:"";width:34px;height:2px;background:currentColor}
+.tg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.tg4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.tg4{grid-template-columns:1fr}}
+.tc{position:relative;background:#fff;border:1px solid var(--bd);border-radius:22px;padding:22px 20px 22px;overflow:hidden;transition:transform .25s,box-shadow .25s;}
+.tc:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(16,42,45,.13)}
+@keyframes tcf{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.tc::before{content:"";position:absolute;left:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,var(--g),transparent 70%);opacity:.14;animation:tcb 5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes tcb{0%,100%{transform:scale(1);opacity:.12}50%{transform:scale(1.35);opacity:.24}}
+.tc b{display:block;font-size:19px;margin:16px 0 4px;position:relative}.tc p{margin:0;color:var(--mu);font-size:15.5px;line-height:1.55;position:relative}
+.tl{position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,transparent,var(--g),transparent);transform:translateX(-100%);animation:tls 3.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes tls{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+.ti{position:relative;width:68px;height:68px;border-radius:20px;display:grid;place-items:center;color:var(--g);background:color-mix(in srgb,var(--g) 12%,#fff);border:1px solid color-mix(in srgb,var(--g) 30%,#fff)}
+.ti svg{width:46px;height:46px;position:relative;z-index:1;overflow:visible}
+.cardt{transform-origin:32px 32px;animation:ctl 3.4s ease-in-out infinite}@keyframes ctl{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.slash{stroke-dasharray:62;animation:sls 3.4s ease-in-out infinite}@keyframes sls{0%,10%{stroke-dashoffset:62}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-62}}
+.rg{position:absolute;inset:0;border-radius:20px;border:2px solid var(--g);opacity:0;animation:rgp 3s ease-out infinite}.rg.r2{animation-delay:1.5s}
+@keyframes rgp{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.7);opacity:0}}
+.shk{animation:shk 3.4s ease-in-out infinite;transform-origin:32px 29px}@keyframes shk{0%,55%,100%{transform:translateY(0)}65%{transform:translateY(-4px)}75%{transform:translateY(0)}}
+.dbd{transform-origin:46px 46px;animation:dbp 2.6s ease-in-out infinite}@keyframes dbp{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.dbk{stroke-dasharray:22;animation:dbk 2.6s ease-in-out infinite}@keyframes dbk{0%{stroke-dashoffset:22}40%,100%{stroke-dashoffset:0}}
+.orb{position:absolute;inset:-7px;border-radius:50%;animation:orb 4s linear infinite;pointer-events:none}.orb::after{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--g);margin-left:-4px;box-shadow:0 0 10px var(--g)}
+@keyframes orb{to{transform:rotate(360deg)}}
+.brandcyc{animation:bc2 7.5s steps(1) infinite;color:#fff;background:#0f766e;border-color:transparent}
+.brandcyc span{font-size:30px;font-weight:700;position:relative;z-index:1;animation:bpop 1.5s ease-in-out infinite}
+.brandcyc i{position:absolute;inset:0;border-radius:20px;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:sh2 3s ease-in-out infinite}
+@keyframes bc2{0%{background:#0f766e}20%{background:#ce2c2c}40%{background:#2563eb}60%{background:#7c3aed}80%{background:#d97706}}
+@keyframes bpop{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}@keyframes sh2{0%{transform:translateX(-120%)}60%,100%{transform:translateX(120%)}}
+
+/* সাধারণ প্রশ্ন */
+details{transition:box-shadow .2s,border-color .2s}details:hover{border-color:var(--pr)}details[open]{box-shadow:0 12px 26px rgba(16,42,45,.08);border-color:var(--pr)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:var(--prl);color:var(--prd);display:grid;place-items:center;font-size:20px;font-weight:700;transition:transform .3s,background .3s}
+details[open] summary::after{transform:rotate(45deg);background:var(--pr);color:#fff}
+details[open] p{animation:fq .35s ease}@keyframes fq{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* স্থির লেখা যাতে না কাঁপে: দৃশ্যের উচ্চতা বদলালেও জায়গা ঠিক থাকে */
+body{font-variant-numeric:tabular-nums}
+.caret::after{margin-left:1px;margin-right:-3px}
+.dev .win{flex:1}.win{display:flex;flex-direction:column}.win .app{flex:1}
+.stage{min-height:660px}.stage .win{align-self:stretch}
+#s2{min-height:820px}#s5{min-height:548px}#s10{min-height:674px}
+.ch{align-items:start}.ch>.tx{align-self:center}
+</style></head><body>
+
+<div class="hero"><div class="w">
+ <div class="nav"><div class="logo">কোচিং<b>মেট</b></div><a class="s" href="signup.html">ফ্রি শুরু করুন</a></div>
+ <div class="hg">
+  <div>
+   <span class="tag">৭ দিন সম্পূর্ণ ফ্রি, কার্ড লাগবে না</span>
+   <h1>কোচিংয়ের একটা দিন, <em>শুরু থেকে শেষ</em> একটা অ্যাপে</h1>
+   <p class="l">ভর্তি, হাজিরা, অভিভাবককে SMS, বেতন ও রশিদ, ছাত্রের নিজের পোর্টাল, নোটিশ। নিচে স্ক্রল করে একটা পুরো দিনের কাজ নিজের চোখে দেখুন।</p>
+   <div class="cta"><a class="btn" href="signup.html">৭ দিন ফ্রি শুরু করুন</a><a class="btn o" id="wa1" href="#">WhatsApp-এ কথা বলুন</a></div>
+   <div class="nt">২ মিনিটে নিজের কোচিং খুলে ফেলুন।</div>
+   <div class="try"><label for="cni">নিজের কোচিংয়ের নাম ও রং বেছে দেখুন। শিক্ষকের পোর্টালে শুধু নাম বদলায়, রং আসল অ্যাপের মতোই নীল-বেগুনি থাকে</label><input id="cni" maxlength="28" placeholder="যেমন: আপনার কোচিংয়ের নাম" autocomplete="off">
+    <div class="sw"><span>রং:</span><i style="background:#0f766e" class="on"></i><i style="background:#ce2c2c"></i><i style="background:#2563eb"></i><i style="background:#7c3aed"></i><i style="background:#d97706"></i></div></div>
+  </div>
+  <div id="hero-win"></div>
+ </div>
+</div></div>
+
+<nav class="dots" id="dots"><a href="#c0"><span>ভর্তি ফর্ম</span></a><a href="#c1"><span>হাজিরা</span></a><a href="#c2"><span>SMS</span></a><a href="#c3"><span>বেতন ও রশিদ</span></a><a href="#c4"><span>ছাত্র পোর্টাল</span></a><a href="#c4b"><span>অনলাইন পেমেন্ট</span></a><a href="#c5"><span>নোটিশ</span></a><a href="#c6"><span>আইডি কার্ড</span></a><a href="#c7"><span>পরীক্ষা</span></a><a href="#c8"><span>শিক্ষকের বেতন</span></a><a href="#c9"><span>আয় ও খরচ</span></a><a href="#c10"><span>পারফরম্যান্স</span></a><a href="#c11"><span>ম্যাটেরিয়াল</span></a></nav>
+
+<div class="w">
+
+<section class="ch wide" id="c0"><div class="tx"><div class="ck">শুরুতেই · ভর্তি</div><h2>ভর্তি ফর্মের লিংক পাঠান, ছাত্র নিজেই ভর্তি হয়</h2>
+ <p>কোচিংয়ের নিজস্ব লিংকে ছাত্র ফোনে ফর্ম পূরণ করে। জমা দেওয়ার সাথে সাথে সে আপনার ছাত্র তালিকায় চলে আসে, কাউকে হাতে লিখতে হয় না।</p>
+ <ul><li>ছাত্র আপনার ঠিক করা ক্লাস আর চালু বিষয়গুলো থেকে বেছে নেয়</li><li>ভর্তি হলে সে নিজে থেকেই আপনার ছাত্র তালিকায় চলে আসে</li><li>ভর্তি কার্ডে বিষয়, শিক্ষক, বার, সময়, মাসিক বেতন, ভর্তি ফি ও প্রথম মাসের মোট থাকে</li><li>এই সপ্তাহের নতুন ভর্তি শিক্ষকের ড্যাশবোর্ডে দেখা যায়</li></ul></div>
+ <div class="stage" id="sa"></div></section>
+
+<section class="ch" id="c1"><div class="tx"><div class="ck">ধাপ ১ · ক্লাসে</div><h2>শিক্ষক নিজের ফোনেই হাজিরা নেন</h2>
+ <p>রুটিন অনুযায়ী ক্লাসের তারিখ নিজে থেকে আসে। সবাইকে এক ট্যাপে উপস্থিত করে শুধু যারা আসেনি বা দেরিতে এসেছে তাদের বদলে নিলেই হলো।</p>
+ <ul><li>আজ কী পড়ানো হলো, সেটাও লিখে রাখা যায়</li><li>সংরক্ষণের পর হাজিরা আর বদলানো যায় না, তাই হিসাবে গরমিল হয় না</li><li>ক্লাসের দিনের আগে হাজিরা খোলে না</li><li>শিক্ষক শুধু নিজের ব্যাচের ছাত্র দেখেন, পোর্টাল আলাদা রঙে</li></ul></div>
+ <div class="dev"><div class="ph"><div class="scr tch" id="s1"></div></div></div></section>
+
+<section class="ch rev" id="c2"><div class="tx"><div class="ck">ধাপ ২ · অফিসে</div><h2>অভিভাবককে জানান, এক ট্যাপে</h2>
+ <p>হাজিরার তালিকা দেখে যাদের জানাতে চান বেছে নিন। বার্তা নিজে তৈরি হয়, পাঠানোর আগে নমুনা ও খরচ দেখে নিতে পারবেন।</p>
+ <ul><li>ছয় ধরনের বার্তা: বেতন বাকি, বেতন পরিশোধিত, অনুপস্থিত, ছুটি, অফিসে আসার ডাক, নিজের লেখা</li><li>আগে পাঠানো বার্তা আবার নিজে থেকে বাছাই হয় না, ভুল করে দুবার যায় না</li><li>পাঠানো সব বার্তার ইতিহাস আলাদা থাকে</li><li>বাংলায় ৭০ অক্ষরে ১টি SMS, তাই খরচ আগে থেকেই দেখা যায়</li></ul></div>
+ <div class="dev"><div class="win" id="s2"></div></div></section>
+
+<section class="ch" id="c3"><div class="tx"><div class="ck">ধাপ ৩ · ফি নেওয়ার সময়</div><h2>বেতন নিন, রশিদ সাথে সাথে</h2>
+ <p>কে দিয়েছে, কে বাকি, কত আদায় হলো, সব এক পাতায়। "বেতন নিন" চাপলেই রশিদ তৈরি, ছবি হিসেবে নামিয়ে ছাত্রকে পাঠানো যায়।</p>
+ <ul><li>ভুল হলে এক ট্যাপে বাতিল করা যায়</li><li>একাধিক বিষয় থাকলে প্যাকেজ বেতন একসাথে নেওয়া যায়</li><li>মাস শেষে আয়, খরচ ও শিক্ষকের বেতনসহ রিপোর্ট PDF হিসেবে নামে</li></ul></div>
+ <div class="dev"><div class="win" id="s3"></div></div></section>
+
+<section class="ch rev" id="c4"><div class="tx"><div class="ck">ধাপ ৪ · বাড়িতে</div><h2>ছাত্র ও অভিভাবক নিজেই দেখে নেয়</h2>
+ <p>প্রতিটি ছাত্র নিজের আইডি ও পাসওয়ার্ডে ঢোকে। পাতায় আপনার কোচিংয়ের নাম, রং ও লোগো। ফোন করে "আজ ক্লাস কখন" জানতে চাওয়ার দিন শেষ।</p>
+ <ul><li>সাত ট্যাব: হোম, কার্ড, রুটিন, হাজিরা, পরীক্ষা, নোটিশ, বেতন</li><li>পরবর্তী ক্লাস কখন, সেটা সরাসরি দেখায়</li><li>নিজের হাজিরার হার চোখের সামনে</li><li>পেমেন্ট চালু থাকলে অনলাইনে বেতনও দেওয়া যায়, পরের ধাপে দেখুন</li></ul></div>
+ <div class="dev"><div class="ph"><div class="scr" id="s4"></div></div></div></section>
+
+<section class="ch" id="c4b"><div class="tx"><div class="ck">ধাপ ৪ · বাড়িতে, বেতন</div><h2>ঘরে বসেই অনলাইনে বেতন</h2>
+ <p>কোচিং পেমেন্ট চালু রাখলে ছাত্রের বেতন ট্যাবে "অনলাইনে দিন" বোতাম আসে। অফিসে না এসেই বেতন পরিশোধ হয়, আর রশিদ সাথে সাথে পাওয়া যায়।</p>
+ <ul><li>কোন মাসের কোন বিষয়ের বেতন বাকি, সেটা সামনেই দেখা যায়</li><li>পরিশোধের মাধ্যম বেছে নিয়ে এক ট্যাপে পেমেন্ট</li><li>পেমেন্ট হলেই অবস্থা "পরিশোধিত" হয়, রশিদ খুলে দেখা যায়</li><li>পেমেন্ট চালু না থাকলে ছাত্র শুধু বেতনের অবস্থা দেখে, অফিসে এসে দেয়</li></ul></div>
+ <div class="dev"><div class="ph"><div class="scr" id="sp"></div></div></div></section>
+
+<section class="ch rev" id="c5"><div class="tx"><div class="ck">ধাপ ৫ · দিনের শেষে</div><h2>নোটিশ, ছাপানো কাগজের মতোই</h2>
+ <p>ছুটি বা অন্য কোনো ঘোষণা লিখুন। সরকারি চিঠির ছাঁদে স্মারক নম্বর, তারিখ, বিষয় ও স্বাক্ষরসহ নোটিশ তৈরি হয়।</p>
+ <ul><li>ছুটির নোটিশ তারিখ বেছে নিলে লেখা নিজে থেকে তৈরি হয়</li><li>ছাত্র ও শিক্ষকের পোর্টালে নোটিশ চলে যায়</li><li>কোনো ছাত্রকে আলাদা করে কারণ দর্শানোর নোটিশ দেওয়া যায়, সেটা শুধু তার পোর্টালেই দেখা যায়</li><li>PDF করে নামানো ও ছাপানো যায়</li></ul></div>
+ <div class="dev"><div class="win" id="s5"></div></div></section>
+
+<section class="more"><h2 class="sec">আরও যা যা আছে</h2><p class="sub">প্রতিটাই সফটওয়্যারে চালু আছে, একটা একটা করে দেখুন।</p></section>
+
+<section class="ch" id="c6"><div class="tx"><div class="ck">ধাপ ৬ · ভর্তির পর</div><h2>ভর্তি হলেই আইডি কার্ড তৈরি</h2><p>ছাত্রের তথ্য আর কোচিংয়ের নাম ও রং দিয়ে কার্ড নিজে থেকে বানানো হয়।</p>
+ <ul><li>ছবি, নাম, শ্রেণি, স্কুল ও ইউনিক আইডি নম্বর থাকে</li><li>মোবাইল, অভিভাবকের মোবাইল, রক্তের গ্রুপ ও ভর্তির তারিখ থাকে</li><li>ছাত্রের বিষয়গুলো রঙিন চিপে আর নিচে বারকোড থাকে</li><li>বেতন দিতে শুধু এই আইডি নম্বর ব্যবহার করতে হয়</li><li>PNG করে নামানো যায়</li></ul></div>
+ <div class="dev"><div class="win" id="s6"></div></div></section>
+
+<section class="ch rev" id="c7"><div class="tx"><div class="ck">ধাপ ৭ · পরীক্ষায়</div><h2>অনলাইন ক্লাস টেস্ট আর অফলাইন প্রশ্নপত্র</h2><p>শিক্ষক নিজের পোর্টাল থেকেই পরীক্ষা বানান ও সাজান।</p>
+ <ul><li>ক, খ, গ, ঘ অপশনসহ প্রশ্ন সাজানো যায়</li><li>ভুল উত্তরে নম্বর কাটা হবে কি না বেছে নেওয়া যায়: কাটা হবে না, ¼, ⅓, ½ বা পুরো নম্বর</li><li>পরীক্ষা খসড়া, নির্ধারিত, চলছে ও শেষ, এই ধাপে এগোয়</li><li>ছাত্র নিজের পোর্টালের পরীক্ষা ট্যাবে সেটা দেখে</li></ul></div>
+ <div class="dev"><div class="ph"><div class="scr" id="s7"></div></div></div></section>
+
+<section class="ch" id="c8"><div class="tx"><div class="ck">ধাপ ৮ · মাস শেষে</div><h2>শিক্ষকদের বেতন, আদায়ের পাশেই</h2><p>কত আদায় হলো আর শিক্ষকদের বেতন বাদে কত থাকে, এক নজরে।</p>
+ <ul><li>শিক্ষকদের মাসিক বেতন একসাথে দেখা যায়</li><li>আদায় (বেতন + ভর্তি ফি) থেকে শিক্ষকের বেতন বাদ দিলে কত থাকে, সেটাও</li><li>প্রতিটি বিষয়ে কত জন শিক্ষার্থী আর এই মাসে কত জন বেতন দিয়েছে</li></ul></div>
+ <div class="dev"><div class="win" id="s8"></div></div></section>
+
+<section class="ch rev" id="c9"><div class="tx"><div class="ck">ধাপ ৯ · মাস শেষে</div><h2>আয় ও খরচ, নিট লাভসহ</h2><p>আদায়ের হিসাবের সাথে বাড়তি খরচ যোগ করলেই লাভ বা ক্ষতি বের হয়।</p>
+ <ul><li>মোট আয় হয় শিক্ষার্থীর বেতন আর ভর্তি ফি মিলিয়ে</li><li>মোট খরচ হয় শিক্ষকের বেতন আর অন্যান্য খরচ মিলিয়ে</li><li>নতুন খরচ যোগ করতে ধরন, নাম, টাকা, তারিখ ও নোট দিতে হয়</li><li>ভুল হলে খরচ মুছে ফেলা যায়</li><li>নিট লাভ নিজে থেকে বের হয়</li></ul></div>
+ <div class="dev"><div class="win" id="s9"></div></div></section>
+
+<section class="ch" id="c10"><div class="tx"><div class="ck">ধাপ ১০ · নজরে</div><h2>কে সেরা, কে ঝুঁকিতে</h2><p>হাজিরা ও ফলাফল মিলিয়ে ছাত্রদের র‍্যাঙ্কিং আর নজর দরকার এমন ছাত্র আলাদা করে দেখায়।</p>
+ <ul><li>সেরা শিক্ষার্থীদের পোডিয়াম আর র‍্যাঙ্কিং</li><li>গড় হাজিরা ও গড় পারফরম্যান্স স্কোর</li><li>সব বিষয় বা একটা বিষয় বেছে নেওয়া যায়, নাম বা আইডি দিয়ে খোঁজাও যায়</li><li>ঝুঁকিতে থাকা ছাত্রের জন্য কারণ দর্শানো নোটিশ দেওয়া যায়</li></ul></div>
+ <div class="dev"><div class="win" id="s10"></div></div></section>
+
+<section class="ch rev" id="c11"><div class="tx"><div class="ck">ধাপ ১১ · পড়ার উপকরণ</div><h2>ম্যাটেরিয়াল এক জায়গায়</h2><p>শিক্ষক পোর্টালে আলাদা ম্যাটেরিয়াল ট্যাব আছে।</p>
+ <ul><li>শিক্ষক পড়ার ফাইল আপলোড করেন</li><li>সাম্প্রতিক ম্যাটেরিয়ালের তালিকা একসাথে দেখা যায়</li></ul></div>
+ <div class="dev"><div class="ph"><div class="scr tch" id="s11"></div></div></div></section>
+
+<section class="s" id="shotsec" style="display:none"><h2 class="sec">আসল স্ক্রিন</h2><p class="sub">এগুলো আমাদের সফটওয়্যার থেকে নেওয়া ছবি।</p><div class="shots" id="shots"></div></section>
+
+<section class="s tsec"><div class="tk">নিশ্চিন্তে শুরু</div><h2 class="sec">কেন নিশ্চিন্তে শুরু করবেন</h2><p class="sub">ঝুঁকি নেই, ঝামেলা নেই। আগে চালিয়ে দেখুন, পরে ঠিক করুন।</p>
+ <div class="tg4">
+  <div class="tc" style="--d:0s;--g:#f59e0b"><div class="ti"><svg viewBox="0 0 64 64"><g class="cardt"><rect x="8" y="16" width="48" height="32" rx="6" fill="#fff" stroke="currentColor" stroke-width="3"/><rect x="8" y="23" width="48" height="7" fill="currentColor" opacity=".85"/><rect x="14" y="37" width="14" height="4" rx="2" fill="currentColor" opacity=".35"/></g><line class="slash" x1="10" y1="54" x2="54" y2="10" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/></svg></div><b>ট্রায়ালে কার্ড লাগে না</b><p>কোনো পেমেন্ট তথ্য ছাড়াই ৭ দিন চালান।</p><span class="tl"></span></div>
+  <div class="tc" style="--d:.6s;--g:#0f766e"><div class="ti"><i class="rg r1"></i><i class="rg r2"></i><svg viewBox="0 0 64 64"><path d="M32 6l20 8v16c0 14-9 24-20 28C21 54 12 44 12 30V14z" fill="currentColor" opacity=".15" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="23" y="29" width="18" height="14" rx="3" fill="currentColor"/><path class="shk" d="M26 29v-4a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><b>শিক্ষক ও ছাত্রের আলাদা লগইন</b><p>প্রত্যেকে নিজের আইডি ও পাসওয়ার্ডে ঢোকে, আর শুধু নিজের কাজটুকুই দেখে।</p><span class="tl"></span></div>
+  <div class="tc" style="--d:1.2s;--g:#4338ca"><div class="ti"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="14" rx="18" ry="7" fill="currentColor" opacity=".9"/><path d="M14 14v12c0 4 8 7 18 7s18-3 18-7V14M14 26v12c0 4 8 7 18 7s18-3 18-7V26" fill="none" stroke="currentColor" stroke-width="3"/><circle class="dbd" cx="46" cy="46" r="11" fill="#16a34a"/><path class="dbk" d="M40.5 46l4 4 7-8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="orb"></i></div><b>ডেটা মুছে না</b><p>ট্রায়াল শেষ হলেও তথ্য থেকে যায়। নবায়ন করলে আবার চালু।</p><span class="tl"></span></div>
+  <div class="tc" style="--d:1.8s;--g:#7c3aed"><div class="ti brandcyc"><span>ক</span><i></i></div><b>নিজের নামে সাজান</b><p>কোচিংয়ের নাম, রং ও লোগো দিয়ে পোর্টাল আপনার নিজের মতো।</p><span class="tl"></span></div>
+ </div></section>
+
+<section class="s"><h2 class="sec">দাম</h2><p class="sub">একটাই প্ল্যান, সব ফিচারসহ।</p>
+ <div class="pr2"><div><div class="big">১০০০ ৳ <small>/ মাস</small></div><p style="opacity:.8;margin:10px 0 18px">প্রথম ৭ দিন ফ্রি। ভালো না লাগলে কিছু দিতে হবে না।</p><a class="btn" href="signup.html">৭ দিন ফ্রি শুরু করুন</a></div>
+ <ul><li>সব ফিচার খোলা</li><li>SMS দরকার মতো অ্যাডমিন প্যানেল থেকে রিচার্জ করা যায়</li><li>শিক্ষক ও ছাত্রের আলাদা লগইন</li><li>অনলাইনে নবায়ন</li></ul></div></section>
+
+<section class="s"><h2 class="sec">সাধারণ প্রশ্ন</h2><p class="sub"></p>
+ <details><summary>ট্রায়ালের পর কী হবে?</summary><p>৭ দিন শেষে নবায়নের পাতা আসবে। ১০০০ ৳ দিলে চালু থাকবে, না দিলে বন্ধ থাকবে, কিন্তু ডেটা মুছবে না।</p></details>
+ <details><summary>মাসে কত টাকা লাগবে?</summary><p>একটাই প্ল্যান, মাসে ১০০০ ৳, সব ফিচারসহ। আলাদা করে কোনো ফিচারের জন্য বাড়তি দিতে হয় না। প্রথম ৭ দিন ফ্রি।</p></details>
+ <details><summary>ফ্রি ট্রায়ালে কি কার্ড বা পেমেন্ট তথ্য লাগবে?</summary><p>না। কোনো কার্ড বা পেমেন্ট তথ্য ছাড়াই ৭ দিন পুরো সফটওয়্যার চালিয়ে দেখতে পারবেন।</p></details>
+ <details><summary>ফোনে চলবে?</summary><p>হ্যাঁ। ফোন, ট্যাবলেট বা কম্পিউটার, যেকোনো ব্রাউজারে।</p></details>
+ <details><summary>শিক্ষক আর ছাত্র কীভাবে ঢুকবে?</summary><p>শিক্ষক ও ছাত্র, দুজনেরই আলাদা লগইন। শিক্ষক শুধু নিজের ব্যাচের ছাত্র দেখেন, আর প্রতিটি ছাত্র নিজের আইডি ও পাসওয়ার্ডে নিজের পোর্টালে ঢোকে।</p></details>
+ <details><summary>ছাত্র কীভাবে ভর্তি হবে?</summary><p>কোচিংয়ের নিজস্ব ভর্তি ফর্মের লিংক ছাত্রকে পাঠান। সে নিজেই ক্লাস ও বিষয় বেছে ফর্ম পূরণ করলে আপনার ছাত্র তালিকায় চলে আসে। ভর্তি কার্ডে বেতন ও ভর্তি ফিসহ প্রথম মাসের মোট দেখানো হয়।</p></details>
+ <details><summary>এক ছাত্র কি একাধিক বিষয়ে পড়তে পারবে?</summary><p>হ্যাঁ। একাধিক বিষয় থাকলে প্যাকেজ বেতন একসাথে নেওয়া যায়, আর রশিদও সাথে সাথে তৈরি হয়।</p></details>
+ <details><summary>অভিভাবককে SMS পাঠাতে কত খরচ?</summary><p>বাংলায় ৭০ অক্ষরে ১টি SMS ধরা হয়। পাঠানোর আগেই বার্তার নমুনা ও খরচ দেখে নিতে পারবেন। SMS শেষ হলে অ্যাডমিন প্যানেল থেকেই রিচার্জ করা যায়।</p></details>
+ <details><summary>হাজিরা ভুল হলে পরে বদলানো যায়?</summary><p>সংরক্ষণের আগে যত খুশি বদলানো যায়। সংরক্ষণ করার সময় সফটওয়্যার আবার নিশ্চিত করতে বলে, কারণ একবার সংরক্ষণের পর হাজিরা আর বদলানো যায় না। এতে হিসাবে গরমিল হয় না।</p></details>
+ <details><summary>ছাত্র কি অনলাইনে বেতন দিতে পারবে?</summary><p>কোচিং পেমেন্ট চালু রাখলে পারবে। চালু না থাকলে ছাত্র শুধু বেতনের অবস্থা দেখে, আর অফিসে এসে দেয়।</p></details>
+ <details><summary>আমার কোচিংয়ের নাম, রং আর লোগো ব্যবহার করা যাবে?</summary><p>হ্যাঁ। ছাত্রের পোর্টাল, আইডি কার্ড, রশিদ ও নোটিশে আপনার কোচিংয়ের নাম, রং ও লোগো আসে। শিক্ষকের পোর্টালে শুধু নাম বদলায়, রং আসল অ্যাপের মতোই নীল-বেগুনি থাকে।</p></details>
+ <details><summary>রশিদ, আইডি কার্ড বা রিপোর্ট নামানো যায়?</summary><p>হ্যাঁ। রশিদ ও আইডি কার্ড PNG ছবি হিসেবে, আর নোটিশ ও মাসের আয়-খরচের রিপোর্ট PDF হিসেবে নামানো যায়।</p></details>
+ <details><summary>সেটআপে সাহায্য লাগলে?</summary><p>WhatsApp-এ জানান, সেটআপে সাহায্য করা হবে।</p></details>
+ </section>
+
+<div class="fin"><h2 class="sec">আজই ৭ দিন ফ্রি চালিয়ে দেখুন</h2><p class="sub">পছন্দ না হলে কিছুই দিতে হবে না।</p><a class="btn" style="background:var(--ink);color:#fff" href="signup.html">ফ্রি শুরু করুন</a></div>
+<footer>কোচিংমেট · <a id="wa2" href="#" style="text-decoration:underline">WhatsApp-এ সাহায্য</a></footer>
+</div>
+<script>
+var WA_NUMBER="8801642537161"; /* নিজের নম্বর বসান, দেশের কোডসহ */
+var u="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("আসসালামু আলাইকুম, কোচিংমেট সম্পর্কে জানতে চাই।");
+["wa1","wa2"].forEach(function(i){var e=document.getElementById(i);if(/X/.test(WA_NUMBER))e.style.display="none";else{e.href=u;e.target="_blank";e.rel="noopener"}});
+
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))},I=function(h,s){return h.querySelector(s)};
+var bn=function(s){return String(s).replace(/\d/g,function(d){return"০১২৩৪৫৬৭৮৯"[d]})};
+var MN=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"],WD=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"],WS=["রবি","সোম","মঙ্গল","বুধ","বৃহ","শুক্র","শনি"];
+var NOW=new Date(),D0=NOW.getDay(),MON=MN[NOW.getMonth()],WDN=WD[D0],PM=MN[(NOW.getMonth()+11)%12];
+function dd(o){var d=new Date(NOW.getTime()+o*864e5);return bn(d.getDate())+" "+MN[d.getMonth()]}
+function wd(o){return WD[(((D0+o)%7)+7)%7]}
+var TDL=bn(NOW.getDate())+" "+MON+" "+bn(NOW.getFullYear());
+function dayset(a){return a.map(function(i){return WS[(D0+i)%7]}).join("-")}
+var H=NOW.getHours(),GREET=(H<5?"শুভ রাত্রি":H<12?"শুভ সকাল":H<16?"শুভ দুপুর":H<18?"শুভ বিকাল":H<20?"শুভ সন্ধ্যা":"শুভ রাত্রি")+" 👋";
+var SUBS=[{n:"পদার্থবিজ্ঞান",t:"করিম স্যার",d:dayset([0,2,4]),tm:"বিকাল ৪:০০",c:"#0f766e",tot:32,pd:24,s:["রাহিম","সুমাইয়া","তানভীর"]},
+ {n:"গণিত",t:"রেখা ম্যাডাম",d:dayset([1,3]),tm:"সন্ধ্যা ৬:০০",c:"#4338ca",tot:28,pd:15,s:["নুসরাত","ফাহিম","জারিন"]},
+ {n:"ইংরেজি",t:"সালমা ম্যাডাম",d:dayset([6,1]),tm:"সকাল ১০:০০",c:"#d97706",tot:22,pd:20,s:["আরিফ","মিম","তাসনিম"]}];
+
+var BRN="আপনার কোচিং";
+function applyBrand(){$$(".cn").forEach(function(e){e.textContent=BRN});$$(".lgi").forEach(function(e){e.textContent=BRN.trim().charAt(0)||"ক"})}
+function setColor(c){document.documentElement.style.setProperty("--pr",c)}
+$("#cni").addEventListener("input",function(){BRN=this.value.trim()||"আপনার কোচিং";applyBrand()});
+$$(".sw i").forEach(function(e){e.onclick=function(){$$(".sw i").forEach(function(x){x.classList.remove("on")});e.classList.add("on");setColor(e.style.backgroundColor)}});
+
+/* ---------- সহায়ক ---------- */
+function sidebar(on){var L=[["ড্যাশবোর্ড","📊"],["শিক্ষার্থী","🎓"],["শিক্ষক","👨‍🏫"],["শিক্ষার্থী বেতন","💳"],["শিক্ষক বেতন","💰"],["আয় ও খরচ","📈"],["নোটিশ","📢"],["অভিভাবক ইনফর্ম","📲"],["পারফরম্যান্স","🏆"]];
+ return'<aside class="sbr"><div class="lg"><span class="cn">আপনার কোচিং</span><small>অ্যাডমিন প্যানেল</small></div>'+L.map(function(a){return'<div class="it'+(a[0]==on?" on":"")+'">'+a[1]+" "+a[0]+'</div>'}).join("")+'</aside>'}
+function win(on,title,body){return'<div class="wb"><i></i><i></i><i></i><span>অ্যাডমিন প্যানেল</span></div><div class="app">'+sidebar(on)+'<main class="mn"><div class="mh"><h4>'+title+'</h4><span>'+TDL+'</span></div>'+body+'</main></div>'}
+function W(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function typeTo(el,txt,ms){return new Promise(function(res){var i=0;el.classList.add("f","caret");el.textContent="";(function n(){el.textContent=txt.slice(0,++i);if(i<txt.length)setTimeout(n,ms||60);else{el.classList.remove("caret");res()}})()})}
+function tap(el){var b=el.closest(".scr,.win");if(!b)return;var h=b.getBoundingClientRect(),r=el.getBoundingClientRect(),d=document.createElement("div");d.className="rip";d.style.left=(r.left-h.left+r.width/2)+"px";d.style.top=(r.top-h.top+r.height/2)+"px";b.appendChild(d);setTimeout(function(){d.remove()},800)}
+async function press(el){tap(el);el.classList.add("pr");await W(260);el.classList.remove("pr")}
+function count(el,from,to,ms,fmt){fmt=fmt||bn;var t0=performance.now();(function f(n){var k=Math.min(1,(n-t0)/ms);el.textContent=fmt(Math.round(from+(to-from)*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)})(t0)}
+function tk(n){return bn(Number(n).toLocaleString("en-US"))+"৳"}
+function typeIn(h,sel,txt,ms){return typeTo(I(h,sel),txt,ms)}
+function sel(h,s,on){$$(s,h).forEach(function(x,i){x.classList.toggle("on",on(x,i))})}
+
+/* সীনগুলো পেজ খোলার সাথে সাথেই চলতে শুরু করে এবং কখনো থামে না */
+var SCN=[];
+function scene(id,build,play){var host=$("#"+id),tok=0,beat=Date.now();host.style.transition="opacity .45s";
+ function draw(){host.innerHTML=build();applyBrand()}draw();
+ async function loop(){var my=++tok;beat=Date.now();for(;;){if(my!==tok)return;try{await play(host)}catch(e){console.error(e)}if(my!==tok)return;await W(3600);host.style.opacity=0;await W(480);if(my!==tok)return;draw();host.style.opacity=1;beat=Date.now();await W(500)}}
+ SCN.push({stuck:function(){return Date.now()-beat>150000},restart:function(){host.style.opacity=1;draw();loop()}});
+ setTimeout(loop,SCN.length*180)}
+/* পাহারাদার: কোনো দৃশ্য কোনো কারণে আটকে গেলে নিজে থেকে আবার চালু করে */
+setInterval(function(){SCN.forEach(function(s){if(s.stuck())s.restart()})},8000);
+
+/* ---------- হিরো: ড্যাশবোর্ড ---------- */
+$("#hero-win").className="win";
+scene("hero-win",function(){return win("ড্যাশবোর্ড","ড্যাশবোর্ড",'<div class="sts"><div class="sx"><span>বর্তমান শিক্ষার্থী</span><b data-n="82">০</b></div><div class="sx"><span>'+MON+' মাসে বেতন আদায়</span><b style="color:var(--ok)" data-n="59000" data-t="1">০৳</b></div><div class="sx"><span>এখনো বাকি</span><b style="color:#b45309" data-n="23000" data-t="1">০৳</b></div><div class="sx"><span>এই মাসে নতুন ভর্তি</span><b data-n="6">০</b></div></div><div class="bx">'+SUBS.map(function(s){return'<div class="bk" style="--c:'+s.c+'"><h5>'+s.n+'</h5><div class="m">'+s.t+', '+s.d+', '+s.tm+'</div><div class="row"><span>'+bn(s.tot)+' জন শিক্ষার্থী</span><b>'+tk(s.tot*1000)+'/মাস</b></div><div class="pb"><i data-w="'+Math.round(s.pd/s.tot*100)+'"></i></div><small>এই মাসে '+bn(s.tot)+' জনের মধ্যে '+bn(s.pd)+' জন বেতন দিয়েছে</small><div class="nm">'+s.s.map(function(x){return"<span>"+x+"</span>"}).join("")+'</div></div>'}).join("")+'</div>')},
+ async function(h){await W(500);$$("[data-n]",h).forEach(function(e){count(e,0,+e.dataset.n,1600,e.dataset.t?tk:bn)});$$(".pb i",h).forEach(function(e){e.style.width=e.dataset.w+"%"});await W(6500)});
+
+/* ---------- ভর্তি ফর্ম (শিক্ষার্থীর ফোন + অ্যাডমিন প্যানেল) ---------- */
+var ADR=[["সুমাইয়া আক্তার","AB260015","দশম","পদার্থবিজ্ঞান, গণিত"],["তানভীর হাসান","AB260018","নবম","পদার্থবিজ্ঞান"],["নুসরাত জাহান","AB260021","দশম","গণিত, ইংরেজি"]];
+scene("sa",function(){
+ var subs=SUBS.map(function(s,i){return'<div class="sj" id="sj'+i+'"><div class="cb"></div><div style="flex:1;min-width:0"><b>'+s.n+'</b><small>'+s.t+' · '+s.d+' · '+s.tm+'</small></div><em>১,০০০৳</em></div>'}).join("");
+ var card=SUBS.slice(0,2).map(function(s){return'<div class="sjc"><div><b>'+s.n+'</b><small>'+s.t+' · '+s.d+'<br>'+s.tm+'</small></div><span>১,০০০৳</span></div>'}).join("");
+ var fld=function(l,id,ph){return'<div class="l">'+l+'</div><div class="ip" id="'+id+'"><i>'+ph+'</i></div>'};
+ var phone='<div class="ph"><div class="scr"><div class="afw"><div class="sbar" style="background:var(--pr)"></div><div class="ubar">🔒 …/home.html?c=আপনার-কোচিং</div><div class="afh"><div class="lo2 lgi">ক</div><div><b class="cn">আপনার কোচিং</b><small>অনলাইন ভর্তি ফর্ম</small></div></div><div class="fclip"><div class="fscroll" id="fs">'+
+  fld("শিক্ষার্থীর নাম","an","পুরো নাম লিখুন")+'<div class="l">শ্রেণি</div><div class="rel"><div class="ip sel" id="ac"><i>শ্রেণি বাছুন</i></div><div class="dd" id="add"><div>অষ্টম</div><div>নবম</div><div>দশম</div><div>একাদশ</div></div></div>'+
+  fld("স্কুল","as","স্কুলের নাম")+fld("মোবাইল","am","০১XXXXXXXXX")+fld("অভিভাবকের মোবাইল","ag","০১XXXXXXXXX")+fld("রক্তের গ্রুপ","ab","যেমন: O+")+
+  '<div class="l" style="margin-bottom:5px">বিষয় বেছে নিন</div>'+subs+'<div class="sum" id="asum">বিষয় বেছে নিলে খরচ এখানে দেখাবে</div><button class="lb" id="asub">ভর্তি হতে চাই</button></div></div>'+
+  '<div class="adc" id="adc"><div class="sbar" style="background:var(--pr)"></div><div class="ok2"><div class="ckm">✓</div><b>ভর্তি সম্পন্ন!</b><small>আপনার ভর্তি কার্ড</small></div><div class="doc" style="margin:0 12px"><div class="dh"><b class="cn">আপনার কোচিং</b><span>ভর্তি কার্ড</span></div><div class="db"><span class="did">AB260012</span><div class="dn">রাহিম উদ্দিন</div><div style="color:var(--mu);font-size:12px">দশম শ্রেণি</div>'+card+'<table class="dt"><tr><td>মাসিক বেতন</td><td><b>২,০০০৳</b></td></tr><tr><td>ভর্তি ফি</td><td><b>৫০০৳</b></td></tr></table></div><div class="dfoot"><span>প্রথম মাসের মোট</span><span>২,৫০০৳</span></div></div></div></div></div></div>';
+ var rows=ADR.map(function(r){return'<div class="rw3"><div><b>'+r[0]+'</b><br><small>'+r[1]+'</small></div><div>'+r[2]+'</div><div><small>'+r[3]+'</small></div><div><span class="badge b-ok">চালু</span></div></div>'}).join("");
+ var adm='<div class="win">'+win("শিক্ষার্থী","শিক্ষার্থী",'<div class="sts" style="grid-template-columns:repeat(3,1fr)"><div class="sx"><span>মোট শিক্ষার্থী</span><b id="ast1">৮২</b></div><div class="sx"><span>'+MON+' মাসে নতুন ভর্তি</span><b id="ast2">৬</b></div><div class="sx"><span>এই সপ্তাহে নতুন ভর্তি</span><b id="ast3">২</b></div></div><div class="pn"><div class="tb"><div class="fld"><span>খুঁজুন</span><div>নাম, আইডি বা মোবাইল</div></div></div><div class="rw3 h"><div>শিক্ষার্থী</div><div>শ্রেণি</div><div>বিষয়</div><div>অবস্থা</div></div><div class="rw3 nrow" id="anew"><div><b>রাহিম উদ্দিন</b><br><small>AB260012</small></div><div>দশম</div><div><small>পদার্থবিজ্ঞান, গণিত</small></div><div><span class="badge nw">নতুন</span></div></div>'+rows+'</div><div class="tdc" id="atd"><div class="tdh">👨‍🏫 করিম স্যারের ড্যাশবোর্ড<small>শিক্ষক পোর্টাল</small></div><div class="tdb">এই সপ্তাহের নতুন ভর্তি <b id="atn">০</b><div class="nm" id="atnm"></div></div></div><div class="toast" id="atoast">🔔 নতুন ভর্তি: <b>রাহিম উদ্দিন</b> · দশম শ্রেণি</div>').replace('class="wb"','class="wb"')+'</div>';
+ return phone+adm},
+ async function(h){var fs=I(h,"#fs"),mx=function(){return Math.max(0,fs.scrollHeight-fs.parentElement.clientHeight)},go=function(y){fs.style.transform="translateY(-"+y+"px)"};
+  await W(1100);await typeTo(I(h,"#an"),"রাহিম উদ্দিন",65);await W(400);
+  var c=I(h,"#ac");tap(c);I(h,"#add").classList.add("on");await W(900);var o=I(h,"#add div:nth-child(3)");o.classList.add("on");tap(o);await W(500);c.textContent="দশম";c.classList.add("f");I(h,"#add").classList.remove("on");await W(400);
+  await typeTo(I(h,"#as"),"আদর্শ উচ্চ বিদ্যালয়",50);go(110);await W(1000);
+  await typeTo(I(h,"#am"),"০১৭১২৩৪৫৬৭৮",55);await typeTo(I(h,"#ag"),"০১৮১২৩৪৫৬৭৮",55);go(250);await W(900);
+  await typeTo(I(h,"#ab"),"O+",120);go(mx()-60);await W(1000);
+  tap(I(h,"#sj0"));I(h,"#sj0").classList.add("on");await W(900);tap(I(h,"#sj1"));I(h,"#sj1").classList.add("on");await W(500);
+  I(h,"#asum").innerHTML="মাসিক বেতন ২,০০০৳ · ভর্তি ফি ৫০০৳<br><b>প্রথম মাসে মোট ২,৫০০৳</b>";go(mx());await W(1400);
+  await press(I(h,"#asub"));await W(500);I(h,"#adc").classList.add("on");await W(2200);
+  I(h,"#atoast").classList.add("on");await W(700);I(h,"#anew").classList.add("on");count(I(h,"#ast1"),82,83,900);count(I(h,"#ast2"),6,7,900);count(I(h,"#ast3"),2,3,900);await W(1400);
+  I(h,"#atd").classList.add("on");count(I(h,"#atn"),0,1,700);var ch=document.createElement("span");ch.textContent="রাহিম উদ্দিন · দশম";I(h,"#atnm").appendChild(ch);await W(1500);I(h,"#atoast").classList.remove("on")});
+
+/* ---------- ধাপ ১: শিক্ষকের হাজিরা ---------- */
+var STU=[["রাহিম উদ্দিন","AB260012"],["সুমাইয়া আক্তার","AB260015"],["তানভীর হাসান","AB260018"],["নুসরাত জাহান","AB260021"],["ফাহিম রহমান","AB260024"]];
+scene("s1",function(){return'<div class="sbar" style="background:#4338ca"></div><div class="thd"><b><span class="cn">আপনার কোচিং</span></b><small>শিক্ষক পোর্টাল</small></div>'+
+ '<div class="cbody"><h4>হাজিরা</h4><div class="sm2" style="border-radius:12px 12px 0 0;border:1px solid var(--bd)"><div><small>রুটিন অনুযায়ী ক্লাস</small><b>৮ টি</b></div><div><small>নেওয়া হয়েছে</small><b style="color:var(--ok)" id="hn">৭ টি</b></div></div>'+
+ '<div class="lrow"><div><b>'+dd(-5)+'</b><small>'+wd(-5)+'</small></div><span class="badge b-ok">নেওয়া হয়েছে</span></div>'+
+ '<div class="lrow"><div><b>'+dd(-3)+'</b><small>'+wd(-3)+'</small></div><span class="badge b-ok">নেওয়া হয়েছে</span></div>'+
+ '<div class="lrow" id="today"><div><b>'+dd(0)+'</b><small>'+WDN+'</small></div><span class="badge b-sub">আজ</span><button class="sbtn" id="b1">হাজিরা নিন</button></div>'+
+ '<div class="lrow"><div><b>'+dd(2)+'</b><small>'+wd(2)+'</small></div><button class="sbtn sec" style="opacity:.55">🔒 ক্লাসের দিনে খুলবে</button></div></div>'+
+ '<div class="bn"><div><i>📊</i>ড্যাশবোর্ড</div><div class="on"><i>✅</i>হাজিরা</div><div><i>📁</i>ম্যাটেরিয়াল</div><div><i>📢</i>নোটিশ</div><div><i>📝</i>পরীক্ষা</div></div>'+
+ '<div class="sheetbk" id="bk1"></div><div class="sheet" id="sh1"><h5>হাজিরা, '+dd(0)+'</h5><p>'+WDN+', পদার্থবিজ্ঞান, বিকাল ৪:০০</p><div style="font-size:11.5px;color:var(--mu)">আজ কী পড়ানো হলো (ঐচ্ছিক)</div><div class="ip" id="tp"><i>যেমন: অধ্যায় ৩, গতি ও বল</i></div>'+
+ '<div style="display:flex;gap:8px;align-items:center;margin-bottom:2px"><button class="sbtn sec" id="allp">সবাইকে উপস্থিত করুন</button><span id="cn2" style="font-size:12px;color:var(--mu)"></span></div>'+
+ STU.map(function(s,i){return'<div class="sr2"><div><b>'+s[0]+'</b><small>'+s[1]+'</small></div><div class="ab" id="r'+i+'"><button class="p">উপস্থিত</button><button class="l">দেরি</button><button class="a">অনুপস্থিত</button></div></div>'}).join("")+
+ '<button class="pbn" id="sv1" style="margin-top:10px">হাজিরা সংরক্ষণ করুন</button></div>'+
+ '<div class="conf" id="cf1"><p>হাজিরা একবার সংরক্ষণ করলে আর বদলানো যাবে না। নিশ্চিত?</p><div class="row"><button>বাতিল</button><button class="ok" id="ok1">ঠিক আছে</button></div></div>'},
+async function(h){
+ var cnt=function(){var c={p:0,l:0,a:0};STU.forEach(function(_,j){var on=I(h,"#r"+j+" button.on");if(on)c[on.className.split(" ")[0]]++});return c};
+ var mark=function(i,k){$$("#r"+i+" button",h).forEach(function(b){b.classList.toggle("on",b.className.split(" ")[0]==k)});var c=cnt();I(h,"#cn2").textContent="উপস্থিত "+bn(c.p)+", দেরি "+bn(c.l)+", অনুপস্থিত "+bn(c.a)};
+ await W(1200);await press(I(h,"#b1"));I(h,"#bk1").classList.add("on");I(h,"#sh1").classList.add("on");await W(900);
+ await typeTo(I(h,"#tp"),"অধ্যায় ৩, গতি ও বল",70);await W(800);
+ await press(I(h,"#allp"));STU.forEach(function(_,i){mark(i,"p")});await W(1500);
+ tap(I(h,"#r2 .a"));mark(2,"a");await W(1200);tap(I(h,"#r4 .l"));mark(4,"l");await W(1500);
+ var c=cnt();await press(I(h,"#sv1"));I(h,"#cf1").classList.add("on");await W(1500);await press(I(h,"#ok1"));
+ I(h,"#cf1").classList.remove("on");I(h,"#sh1").classList.remove("on");I(h,"#bk1").classList.remove("on");await W(600);
+ I(h,"#today").innerHTML='<div><b>'+dd(0)+'</b><small>'+WDN+'</small></div><div style="text-align:right"><span class="badge b-ok">নেওয়া হয়েছে</span><small style="display:block;margin-top:2px">উপস্থিত '+bn(c.p)+' · দেরি '+bn(c.l)+' · অনুপস্থিত '+bn(c.a)+'</small></div><button class="sbtn sec">🔒 দেখুন</button>';
+ count(I(h,"#hn"),7,8,700,function(v){return bn(v)+" টি"});await W(1200)});
+
+/* ---------- ধাপ ২: অভিভাবককে SMS ---------- */
+function giRows(L){return L.map(function(r){return'<div class="gir" data-id="'+r[0]+'"><div class="cb on"></div><div style="min-width:0"><div><b>'+r[1]+'</b> <small>'+r[2]+' · দশম</small><span class="sb"></span></div><small>📞 ০১৭১২৩৪৫৬৭৮</small><div class="gib">'+r[3]+'</div></div></div>'}).join("")}
+function segs(t){return Math.max(1,Math.ceil(t.length/70))}
+scene("s2",function(){return win("অভিভাবক ইনফর্ম","অভিভাবক ইনফর্ম",'<div class="pn"><div class="gtp" id="tabs"><button class="on" data-t="due">⏳ বেতন বাকি</button><button data-t="paid">✅ বেতন পরিশোধিত</button><button data-t="abs">🚫 অনুপস্থিত</button><button data-t="hol">🏖️ ছুটি</button><button data-t="show">🎯 অফিসে আসার ডাক</button><button data-t="cus">✍️ নিজের লেখা</button></div></div>'+
+ '<div class="gi2"><div class="pn"><div class="tb" style="border-bottom:1px solid var(--bd)"><div class="fld"><span>নাম, আইডি বা মোবাইল দিয়ে খুঁজুন</span><div>খুঁজুন</div></div><span class="sbtn sec">সব বাছাই</span><span class="sbtn sec">সব বাদ</span></div><div id="gl"></div></div>'+
+ '<div class="pn gipv"><div class="gpv"><h6>📲 বার্তার নমুনা</h6><div class="gbb" id="gb"></div><div class="gmt" id="gm"></div><button class="pbn" id="sd">📤 <span id="sn">৩</span> জনের অভিভাবককে পাঠান</button><p class="gnote">বাংলা লেখায় প্রতি ৭০ অক্ষরে ১টি এসএমএস ধরা হয়, তাই বার্তা যত ছোট, খরচ তত কম।</p></div></div></div>')},
+async function(h){
+ var sig=function(){return" - "+BRN};
+ var due=function(){return[["1","রাহিম উদ্দিন","AB260012","রাহিম উদ্দিন-এর "+MON+" মাসের পদার্থবিজ্ঞান বিষয়ের বেতন বকেয়া। অনুগ্রহ করে পরিশোধ করুন।"+sig()],["2","নুসরাত জাহান","AB260021","নুসরাত জাহান-এর "+MON+" মাসের পদার্থবিজ্ঞান বিষয়ের বেতন বকেয়া। অনুগ্রহ করে পরিশোধ করুন।"+sig()],["3","ফাহিম রহমান","AB260024","ফাহিম রহমান-এর "+MON+" মাসের পদার্থবিজ্ঞান বিষয়ের বেতন বকেয়া। অনুগ্রহ করে পরিশোধ করুন।"+sig()]]};
+ var abs=function(){return[["4","তানভীর হাসান","AB260018","তানভীর হাসান আজকের পদার্থবিজ্ঞান ক্লাসে অনুপস্থিত ছিল।"+sig()]]};
+ function show(L){I(h,"#gl").innerHTML=giRows(L);var f=L[0];I(h,"#gb").textContent=f[3];I(h,"#gm").textContent=bn(f[3].length)+" অক্ষর · "+bn(segs(f[3]))+"টি এসএমএস";I(h,"#sn").textContent=bn(L.length)}
+ show(due());await W(1800);
+ var tb=I(h,'#tabs [data-t="abs"]');tap(tb);$$("#tabs button",h).forEach(function(b){b.classList.toggle("on",b===tb)});show(abs());await W(2600);
+ var sd=I(h,"#sd");await press(sd);sd.disabled=true;sd.textContent="পাঠানো হচ্ছে...";await W(1500);
+ sd.disabled=false;sd.innerHTML='📤 <span id="sn">০</span> জনের অভিভাবককে পাঠান';$$(".gir .cb",h).forEach(function(c){c.classList.remove("on")});$$(".gir .sb",h).forEach(function(s){s.innerHTML='<span class="sentbg">✓ পাঠানো হয়েছে</span>'});await W(1000)});
+
+/* ---------- ধাপ ৩: বেতন ও রশিদ ---------- */
+var FEES=[["রাহিম উদ্দিন","AB260012",1],["সুমাইয়া আক্তার","AB260015",1],["তানভীর হাসান","AB260018",0],["নুসরাত জাহান","AB260021",0],["ফাহিম রহমান","AB260024",0]];
+scene("s3",function(){return win("শিক্ষার্থী বেতন","শিক্ষার্থী বেতন",'<div class="pn"><div class="tb"><div class="fld"><span>শিক্ষক ও বিষয়</span><div>করিম স্যার, পদার্থবিজ্ঞান</div></div><div class="fld"><span>মাস</span><div>'+MON+' '+bn(NOW.getFullYear())+'</div></div></div>'+
+ '<div class="sm2"><div><small>'+MON+', পদার্থবিজ্ঞান</small><b>৫ জন শিক্ষার্থী</b></div><div><small>আদায়</small><b style="color:var(--ok)" id="pd">২,০০০৳</b></div><div><small>বাকি</small><b style="color:#b45309" id="du">৩,০০০৳</b></div></div>'+
+ '<div class="rw3 h"><div>শিক্ষার্থী</div><div>বেতন</div><div>অবস্থা</div><div></div></div>'+
+ FEES.map(function(f,i){return'<div class="rw3" id="f'+i+'"><div><b>'+f[0]+'</b><br><small>'+f[1]+'</small></div><div>১,০০০৳</div><div class="st">'+(f[2]?'<span class="badge b-ok">পরিশোধিত</span><br><small>'+dd(-3)+'</small>':'<span class="badge b-no">বাকি</span>')+'</div><div class="ac">'+(f[2]?'<span class="sbtn sec">রশিদ</span>':'<button class="sbtn" id="rc'+i+'">বেতন নিন</button>')+'</div></div>'}).join("")+'</div>'+
+ '<div class="ovl" id="ov"><div class="in"><div class="doc"><div class="dh"><b class="cn">আপনার কোচিং</b><span>বেতনের রশিদ<br>নং R0013</span></div><div class="db"><span class="did">AB260018</span><div class="dn">তানভীর হাসান</div><div style="color:var(--mu);font-size:12.5px">দশম শ্রেণি</div>'+
+ '<table class="dt"><tr><td>বিষয়</td><td><b>পদার্থবিজ্ঞান</b></td></tr><tr><td>শিক্ষক</td><td><b>করিম স্যার</b></td></tr><tr><td>ব্যাচ</td><td><b>'+SUBS[0].d+', '+SUBS[0].tm+'</b></td></tr><tr><td>মাস</td><td><b>'+MON+' '+bn(NOW.getFullYear())+'</b></td></tr><tr><td>বেতন</td><td><b>১,০০০৳</b></td></tr><tr><td>গ্রহণের তারিখ</td><td><b>'+TDL+'</b></td></tr></table></div><div class="dfoot"><span>পরিশোধিত</span><span>১,০০০৳</span></div><div class="stamp" id="stp">পরিশোধিত</div></div>'+
+ '<div class="mbtn"><span class="a" id="dl3">PNG ডাউনলোড</span><span class="b">বন্ধ করুন</span></div></div></div>')},
+async function(h){
+ await W(1600);await press(I(h,"#rc2"));
+ I(h,"#f2 .st").innerHTML='<span class="badge b-ok">পরিশোধিত</span><br><small>'+dd(0)+'</small>';I(h,"#f2 .ac").innerHTML='<span class="sbtn sec">রশিদ</span>';
+ count(I(h,"#pd"),2000,3000,900,tk);count(I(h,"#du"),3000,2000,900,tk);await W(2000);
+ tap(I(h,"#f2 .ac .sbtn"));await W(500);I(h,"#ov").classList.add("on");await W(1100);I(h,"#stp").classList.add("on");await W(1800);
+ await press(I(h,"#dl3"));I(h,"#dl3").textContent="✓ নামানো হয়েছে";await W(1200)});
+
+/* ---------- আইডি কার্ড ও নিচের নেভ ---------- */
+function idcard(st){var o=st?" on":"";return'<div class="idc" style="max-width:230px"><div class="idh"><i></i><i></i><b class="cn">আপনার কোচিং</b><small>শিক্ষার্থী পরিচয়পত্র</small></div><div class="idp"></div><div class="rv2'+o+'"><div class="idn">রাহিম উদ্দিন</div><div class="idcl">দশম শ্রেণি, আদর্শ উচ্চ বিদ্যালয়</div></div><div class="rv2'+o+'"><div class="idu">AB260012</div><div class="idul">ইউনিক আইডি নম্বর</div></div>'+
+ '<div class="idg rv2'+o+'"><div><span>মোবাইল</span><b>০১৭১২ ৩৪৫৬৭৮</b></div><div><span>অভিভাবকের মোবাইল</span><b>০১৮১২ ৩৪৫৬৭৮</b></div><div><span>রক্তের গ্রুপ</span><b>O+</b></div><div><span>ভর্তির তারিখ</span><b>'+TDL+'</b></div></div>'+
+ '<div class="idsb rv2'+o+'"><em style="background:#0f766e1f;color:#0f766e">পদার্থবিজ্ঞান</em><em style="background:#4338ca1f;color:#4338ca">গণিত</em></div><div class="idbc'+o+'"></div><div class="idf">বেতন দিতে শুধু এই আইডি নম্বর ব্যবহার করুন</div></div>'}
+var IC={home:"M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",card:"M3 6h18v12H3zM3 10h18M7 15h4",rt:"M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",att:"M5 12l4 4 10-10",exm:"M6 3h9l4 4v14H6zM9 12h7M9 16h7",nt:"M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0",pay:"M3 7h18v12H3zM3 11h18M16 15h2"};
+var TABS=[["home","হোম"],["card","কার্ড"],["rt","রুটিন"],["att","হাজিরা"],["exm","পরীক্ষা"],["nt","নোটিশ"],["pay","বেতন"]];
+function nvBar(a){return'<div class="nv">'+TABS.map(function(t,i){return'<div class="'+(i==a?"on":"")+'"><svg viewBox="0 0 24 24"><path d="'+IC[t[0]]+'"/></svg>'+t[1]+'</div>'}).join("")+'</div>'}
+function stuHead(){return'<div class="sbar" style="background:var(--pr)"></div><div class="thd"><b class="cn">আপনার কোচিং</b><small>শিক্ষার্থী পোর্টাল · রাহিম উদ্দিন</small></div>'}
+function receipt(id,no,mode){return'<div class="ovl" id="'+id+'"><div class="in"><div class="doc"><div class="dh"><b class="cn">আপনার কোচিং</b><span>বেতনের রশিদ<br>নং '+no+'</span></div><div class="db"><span class="did">AB260012</span><div class="dn">রাহিম উদ্দিন</div><table class="dt"><tr><td>বিষয়</td><td><b>পদার্থবিজ্ঞান</b></td></tr><tr><td>মাস</td><td><b>'+MON+' '+bn(NOW.getFullYear())+'</b></td></tr><tr><td>বেতন</td><td><b>১,০০০৳</b></td></tr><tr><td>মাধ্যম</td><td><b>'+mode+'</b></td></tr><tr><td>তারিখ</td><td><b>'+TDL+'</b></td></tr></table></div><div class="dfoot"><span>পরিশোধিত</span><span>১,০০০৳</span></div><div class="stamp" id="'+id+'s">পরিশোধিত</div></div></div></div>'}
+
+/* ---------- ধাপ ৪: ছাত্র পোর্টাল, সব ট্যাব ---------- */
+function paySummary(){return'<div class="pyc"><small>এখনো বাকি</small><b>১,০০০৳</b></div>'}
+scene("s4",function(){
+ var pg=function(k,inner,on){return'<div class="pg'+(on?" on":"")+'" data-p="'+k+'">'+inner+'</div>'};
+ var home='<div class="hi">'+GREET+'</div><div class="hn">রাহিম উদ্দিন</div><div class="c nx" style="--a:var(--pr)"><small>পরবর্তী ক্লাস</small><h3>পদার্থবিজ্ঞান</h3><div style="font-size:13px">করিম স্যার</div><span class="tm">আজ · '+SUBS[0].tm+'</span></div>'+
+  '<div class="c"><h3>সামগ্রিক হাজিরা</h3><div class="rw"><div class="ringw"><svg viewBox="0 0 78 78"><circle class="t" cx="39" cy="39" r="33"/><circle class="v" id="rv" cx="39" cy="39" r="33" stroke-dasharray="207.3" stroke-dashoffset="207.3"/></svg><b id="rn">০%</b></div><div class="st3"><div style="background:#dcfce7;color:#15803d">উপস্থিত<b id="ac1">০</b></div><div style="background:#fef3c7;color:#d97706">দেরি<b id="ac2">০</b></div><div style="background:#fee2e2;color:#dc2626">অনুপস্থিত<b id="ac3">০</b></div></div></div></div>'+
+  '<div class="c"><h3>আমার শিক্ষকগণ</h3><div class="tcs"><div style="--a:#0f766e"><i>ক</i><b>পদার্থবিজ্ঞান</b><small>করিম স্যার</small></div><div style="--a:#4338ca"><i>র</i><b>গণিত</b><small>রেখা ম্যাডাম</small></div></div></div>';
+ var rt=[0,1,2,3,4].map(function(i){var s=SUBS[i%2];return'<div class="rtr" style="--a:'+s.c+'"><div><b>'+s.n+'</b><small>'+wd(i)+' · '+s.tm+' · '+s.t+'</small></div>'+(i==0?'<span class="badge b-sub">আজ</span>':'')+'</div>'}).join("");
+ var cal="";var st="ppplpppnppappppnpppppplp";for(var i=0;i<24;i++)cal+='<i class="'+st[i]+'">'+bn(i+1)+'</i>';
+ var att='<div class="cal" id="cal">'+cal+'</div><div style="display:flex;gap:8px;font-size:11px;color:var(--mu);margin-bottom:8px"><span>🟩 উপস্থিত</span><span>🟧 দেরি</span><span>🟥 অনুপস্থিত</span></div><div class="pn" style="border-radius:12px;overflow:hidden"><div class="atr"><div><b>'+dd(-3)+'</b><small>পদার্থবিজ্ঞান</small></div><span class="badge b-ok">উপস্থিত</span></div><div class="atr"><div><b>'+dd(-4)+'</b><small>গণিত</small></div><span class="badge b-no">দেরি</span></div><div class="atr"><div><b>'+dd(-5)+'</b><small>পদার্থবিজ্ঞান</small></div><span class="badge b-ok">উপস্থিত</span></div></div>';
+ var exm='<div class="c"><div style="display:flex;justify-content:space-between;align-items:center"><b>ক্লাস টেস্ট ১</b><span class="badge b-ok">চলছে</span></div><small style="color:var(--mu)">পদার্থবিজ্ঞান · অনলাইন</small><button class="pbn" style="margin-top:8px">পরীক্ষা দিন</button></div><div class="c"><div style="display:flex;justify-content:space-between;align-items:center"><b>মাসিক পরীক্ষা</b><span class="badge" style="background:#e5e7eb">শেষ</span></div><small style="color:var(--mu)">গণিত · প্রাপ্ত নম্বর ১৮/২০</small></div><div class="c"><div style="display:flex;justify-content:space-between;align-items:center"><b>ক্লাস টেস্ট ২</b><span class="badge" style="background:#dbeafe;color:#1d4ed8">নির্ধারিত</span></div><small style="color:var(--mu)">গণিত · '+dd(4)+'</small></div>';
+ var nt='<div class="ntc"><b>কোচিং ছুটি প্রসঙ্গে</b><small>'+TDL+'</small><p>আগামী '+dd(7)+' তারিখ কোচিংয়ের সকল ক্লাস বন্ধ থাকবে।</p></div><div class="ntc" style="border-left-color:#d97706"><b>মাসিক পরীক্ষার রুটিন</b><small>'+dd(-2)+'</small><p>পরীক্ষা শুরু হবে মাসের শেষ সপ্তাহে। প্রস্তুতি নিন।</p></div>';
+ var pay=paySummary()+'<div class="pyr"><div><b>পদার্থবিজ্ঞান · '+MON+'</b><small>করিম স্যার</small></div><div class="xr"><span class="badge b-no">বাকি</span><button class="sbtn">অনলাইনে দিন</button></div></div><div class="pyr"><div><b>গণিত · '+MON+'</b><small>রেখা ম্যাডাম</small></div><div class="xr"><span class="badge b-ok">পরিশোধিত</span><span class="sbtn sec">রশিদ</span></div></div><div class="pyr"><div><b>পদার্থবিজ্ঞান · '+PM+'</b><small>করিম স্যার</small></div><div class="xr"><span class="badge b-ok">পরিশোধিত</span><span class="sbtn sec">রশিদ</span></div></div>';
+ return'<div class="login" id="lg"><i class="bl b1"></i><i class="bl b2"></i><div class="lc"><div class="lo lgi">ক</div><h6 class="cn">আপনার কোচিং</h6><p>শিক্ষার্থী পোর্টাল</p><div class="l">শিক্ষার্থী আইডি</div><div class="ip" id="li"></div><div class="l">পাসওয়ার্ড</div><div class="ip" id="lp"></div><button class="lb" id="lbtn">লগইন</button></div></div>'+
+ '<div class="home" id="hm"><div class="sbar"></div><div class="pgs">'+pg("home",home,1)+pg("card","<h4>আমার কার্ড</h4>"+idcard(true))+pg("rt","<h4>ক্লাস রুটিন</h4>"+rt)+pg("att","<h4>হাজিরা</h4>"+att)+pg("exm","<h4>পরীক্ষা</h4>"+exm)+pg("nt","<h4>নোটিশ</h4>"+nt)+pg("pay","<h4>বেতন</h4>"+pay)+'</div>'+nvBar(0)+'</div>'},
+async function(h){
+ var go=async function(i){var t=$$(".nv div",h)[i];tap(t);t.classList.add("tp");await W(220);t.classList.remove("tp");$$(".nv div",h).forEach(function(x,j){x.classList.toggle("on",j==i)});$$(".pg",h).forEach(function(p,j){p.classList.toggle("on",j==i)})};
+ await W(1200);await typeTo(I(h,"#li"),"AB260012",90);await W(400);await typeTo(I(h,"#lp"),"••••••",90);await W(700);
+ await press(I(h,"#lbtn"));I(h,"#hm").classList.add("on");I(h,"#lg").style.opacity=0;await W(500);
+ var cs=$$(".c",I(h,'[data-p="home"]'));for(var i=0;i<cs.length;i++){cs[i].classList.add("on");await W(380)}
+ await W(300);I(h,"#rv").style.strokeDashoffset=(207.3*(1-.92)).toFixed(1);count(I(h,"#rn"),0,92,1600,function(v){return bn(v)+"%"});count(I(h,"#ac1"),0,22,1600);count(I(h,"#ac2"),0,1,1600);count(I(h,"#ac3"),0,1,1600);await W(2200);
+ for(var k=1;k<7;k++){await go(k);if(k==3){var cl=$$("#cal i",h);for(var j=0;j<cl.length;j++){cl[j].classList.add("on");await W(40)}}await W(k==3?1600:2000)}
+ await go(0);await W(1500)});
+
+/* ---------- ধাপ ৪ (আলাদা): অনলাইনে বেতন ---------- */
+scene("sp",function(){return stuHead()+'<div class="pgs" style="top:86px"><div class="pg on" data-p="pay"><h4>বেতন</h4><div class="pbanner">🔒 অনলাইন পেমেন্ট চালু আছে</div><div class="pyc" id="pyc"><small id="pys">এখনো বাকি</small><b id="pyd">১,০০০৳</b></div>'+
+ '<div class="pyr" id="pr0"><div><b>পদার্থবিজ্ঞান · '+MON+'</b><small>করিম স্যার</small></div><div class="xr"><span class="badge b-no" id="pst">বাকি</span><button class="sbtn" id="pbt">অনলাইনে দিন</button></div></div>'+
+ '<div class="pyr"><div><b>গণিত · '+MON+'</b><small>রেখা ম্যাডাম</small></div><div class="xr"><span class="badge b-ok">পরিশোধিত</span><span class="sbtn sec">রশিদ</span></div></div>'+
+ '<div class="pyr"><div><b>পদার্থবিজ্ঞান · '+PM+'</b><small>করিম স্যার</small></div><div class="xr"><span class="badge b-ok">পরিশোধিত</span><span class="sbtn sec">রশিদ</span></div></div></div></div>'+nvBar(6)+
+ '<div class="sheetbk" id="pbk"></div><div class="psb" id="psb"><div class="ps on" id="pv1" style="text-align:left"><h5>অনলাইনে বেতন দিন</h5><small style="color:var(--mu)">পদার্থবিজ্ঞান · '+MON+' '+bn(NOW.getFullYear())+'</small><div class="am"><span>পরিশোধযোগ্য</span><b>১,০০০৳</b></div><div class="l2" style="margin:0 0 5px">পরিশোধের মাধ্যম</div><div class="mth" id="m0"><span class="rd"></span><div>📱 মোবাইল ব্যাংকিং</div></div><div class="mth" id="m1"><span class="rd"></span><div>💳 কার্ড / ইন্টারনেট ব্যাংকিং</div></div><button class="pbn" id="ppay" style="margin-top:4px">১,০০০৳ পরিশোধ করুন</button></div>'+
+ '<div class="ps" id="pv2"><div class="spin"></div><b>পেমেন্ট প্রক্রিয়া চলছে…</b><br><small style="color:var(--mu)">অনুগ্রহ করে অপেক্ষা করুন</small></div><div class="ps" id="pv3"><div class="okc">✓</div><b style="color:var(--ok)">পেমেন্ট সফল হয়েছে</b><br><small style="color:var(--mu)">রশিদ নং R0014</small></div></div>'+receipt("prc","R0014","মোবাইল ব্যাংকিং")},
+async function(h){
+ var view=function(n){["pv1","pv2","pv3"].forEach(function(k){I(h,"#"+k).classList.toggle("on",k=="pv"+n)})};
+ await W(1600);await press(I(h,"#pbt"));I(h,"#pbk").classList.add("on");I(h,"#psb").classList.add("on");await W(1000);
+ tap(I(h,"#m0"));I(h,"#m0").classList.add("on");await W(1100);
+ await press(I(h,"#ppay"));await W(300);view(2);await W(1900);view(3);await W(1700);
+ I(h,"#psb").classList.remove("on");I(h,"#pbk").classList.remove("on");await W(700);
+ I(h,"#pst").className="badge b-ok";I(h,"#pst").textContent="পরিশোধিত";I(h,"#pbt").outerHTML='<span class="sbtn sec" id="prb">রশিদ</span>';
+ I(h,"#pyc").style.background="linear-gradient(135deg,#15803d,#22c55e)";I(h,"#pys").textContent="সব বেতন পরিশোধিত ✓";count(I(h,"#pyd"),1000,0,900,tk);await W(1800);
+ tap(I(h,"#prb"));await W(500);I(h,"#prc").classList.add("on");await W(1000);I(h,"#prcs").classList.add("on");await W(2200)});
+
+/* ---------- ধাপ ৫: নোটিশ ---------- */
+scene("s5",function(){return win("নোটিশ","নোটিশ",'<div class="doc nt"><div class="nth"><div class="ntl cn">আপনার কোচিং</div><div class="nts">নোটিশ</div></div><div class="ntb"><div class="ntm"><span>স্মারক নং: নোটিশ/'+bn(NOW.getFullYear())+'/০০১</span><span>তারিখ: '+TDL+'</span></div><div class="ntsub"><b>বিষয়:</b> <u id="nsb"></u></div><div id="nbd"></div><div class="ntsg" id="nsg"><div>নির্দেশক্রমে</div><div class="ntln"></div><b>পরিচালক</b><div class="cn">আপনার কোচিং</div></div></div><div class="ntf">সংশ্লিষ্ট সকলের অবগতি ও প্রয়োজনীয় ব্যবস্থা গ্রহণের জন্য প্রচারিত।</div></div><div class="chips" id="chs"><span>📢 ছাত্রের পোর্টালে</span><span>👨‍🏫 শিক্ষকের পোর্টালে</span><span>📄 PDF হিসেবে নামানো যাবে</span></div>')},
+async function(h){
+ var d=new Date(NOW.getTime()+7*864e5),ds=bn(d.getDate())+" "+MN[d.getMonth()]+" "+bn(d.getFullYear());
+ await W(1000);await typeTo(I(h,"#nsb"),"কোচিং ছুটি প্রসঙ্গে",80);await W(500);
+ var bd=I(h,"#nbd"),ps=["এতদ্বারা সকল শিক্ষার্থী ও অভিভাবককে জানানো যাচ্ছে যে, আগামী "+ds+" তারিখ কোচিংয়ের সকল ক্লাস বন্ধ থাকবে।","পরবর্তী ক্লাস যথারীতি রুটিন অনুযায়ী চলবে। সবাইকে এ বিষয়ে অবগত থাকার জন্য অনুরোধ করা হলো।"];
+ for(var i=0;i<ps.length;i++){var p=document.createElement("p");p.style.cssText="margin:0 0 8px;text-align:justify";bd.appendChild(p);await typeTo(p,ps[i],24);await W(300)}
+ I(h,"#nsg").classList.add("on");await W(900);var cs=$$("#chs span",h);for(var j=0;j<cs.length;j++){cs[j].classList.add("on");await W(500)}});
+
+/* ---------- ধাপ ৬: আইডি কার্ড (অ্যাডমিন > শিক্ষার্থী) ---------- */
+var S6=[["রাহিম উদ্দিন","AB260012","দশম","পদার্থবিজ্ঞান, গণিত"],["সুমাইয়া আক্তার","AB260015","দশম","পদার্থবিজ্ঞান"],["তানভীর হাসান","AB260018","নবম","পদার্থবিজ্ঞান"],["নুসরাত জাহান","AB260021","দশম","গণিত, ইংরেজি"],["ফাহিম রহমান","AB260024","নবম","পদার্থবিজ্ঞান, গণিত"]];
+scene("s6",function(){return win("শিক্ষার্থী","শিক্ষার্থী",'<div style="min-height:520px"><div class="pn"><div class="tb"><div class="fld"><span>খুঁজুন</span><div id="q6">নাম, আইডি বা মোবাইল</div></div></div><div class="rw3 h"><div>শিক্ষার্থী</div><div>শ্রেণি</div><div>বিষয়</div><div></div></div>'+
+ S6.map(function(r,i){return'<div class="rw3" id="g'+i+'"><div><b>'+r[0]+'</b><br><small>'+r[1]+'</small></div><div>'+r[2]+'</div><div><small>'+r[3]+'</small></div><div><button class="sbtn" id="idb'+i+'" style="font-size:12px">আইডি কার্ড</button></div></div>'}).join("")+'</div></div>'+
+ '<div class="ovl" id="ov6"><div class="in" style="max-width:290px">'+idcard(false)+'<div class="dlb" id="dl6">⬇ PNG ডাউনলোড</div></div></div>')},
+async function(h){
+ await W(1400);await typeTo(I(h,"#q6"),"AB260012",90);await W(500);
+ for(var i=1;i<5;i++)I(h,"#g"+i).style.display="none";await W(1000);
+ await press(I(h,"#idb0"));await W(300);I(h,"#ov6").classList.add("on");await W(900);
+ var rs=$$(".rv2",I(h,"#ov6"));for(var k=0;k<rs.length;k++){rs[k].classList.add("on");await W(550)}I(h,".idbc").classList.add("on");await W(1500);
+ var d=I(h,"#dl6");await press(d);d.textContent="⬇ নামানো হচ্ছে…";await W(1100);d.textContent="✓ ডাউনলোড হয়েছে";d.classList.add("ok3");await W(1800)});
+
+/* ---------- ধাপ ৭: পরীক্ষা (শিক্ষকের ফোন, তারপর ছাত্রের ফোন) ---------- */
+scene("s7",function(){return'<div class="role" id="xr">👨‍🏫 শিক্ষকের ফোন</div>'+
+ '<div class="lay th on" id="tl"><div class="sbar" style="background:var(--pr)"></div><div class="thd"><b class="cn">আপনার কোচিং</b><small>শিক্ষক পোর্টাল</small></div><div class="cbody"><div class="pgh"><h4>পরীক্ষা</h4><button class="sbtn" id="xnew">+ নতুন পরীক্ষা</button></div>'+
+ '<div class="lrow"><div><b>মাসিক পরীক্ষা</b><small>গণিত · ১০টি প্রশ্ন</small></div><span class="badge" style="background:#e5e7eb">শেষ</span></div>'+
+ '<div class="lrow nr" id="xrow" style="display:none"><div><b>ক্লাস টেস্ট ১</b><small>পদার্থবিজ্ঞান · অনলাইন</small></div><div class="xr"><span class="stat" id="xst" style="background:#e5e7eb">খসড়া</span><button class="sbtn" id="xact">নির্ধারিত করুন</button></div></div></div>'+
+ '<div class="bn"><div><i>📊</i>ড্যাশবোর্ড</div><div><i>✅</i>হাজিরা</div><div><i>📁</i>ম্যাটেরিয়াল</div><div><i>📢</i>নোটিশ</div><div class="on"><i>📝</i>পরীক্ষা</div></div>'+
+ '<div class="sheetbk" id="xbk"></div><div class="sheet" id="xsh"><h5>নতুন পরীক্ষা</h5><div class="l2">পরীক্ষার নাম</div><div class="ip" id="xn"><i>যেমন: ক্লাস টেস্ট ১</i></div><div class="pl2"><span class="a" id="xt1">অনলাইন ক্লাস টেস্ট</span><span id="xt2">অফলাইন প্রশ্নপত্র</span></div>'+
+ '<div class="l2">প্রশ্ন ১</div><div class="ip" id="xq"><i>প্রশ্ন লিখুন</i></div>'+["ক","খ","গ","ঘ"].map(function(l,i){return'<div class="opt" id="xo'+i+'"><span class="ob">'+l+'</span><u></u></div>'}).join("")+
+ '<div class="l2">ভুল উত্তরে নম্বর কাটা</div><div class="pl2" id="xm"><span class="a">কাটা হবে না</span><span>¼</span><span>⅓</span><span>½</span><span>পুরো</span></div><button class="pbn" id="xsv" style="margin-top:4px">পরীক্ষা সংরক্ষণ করুন</button></div></div>'+
+ '<div class="lay on" id="sl" style="opacity:0;pointer-events:none"><div class="sbar" style="background:var(--pr)"></div><div class="thd"><b class="cn">আপনার কোচিং</b><small>শিক্ষার্থী পোর্টাল · রাহিম উদ্দিন</small></div><div class="pgs" style="top:86px"><div class="pg on"><h4>পরীক্ষা</h4><div class="c on" id="sx1"><div style="display:flex;justify-content:space-between;align-items:center"><b>ক্লাস টেস্ট ১</b><span class="badge b-ok">চলছে</span></div><small style="color:var(--mu)">পদার্থবিজ্ঞান · ১টি প্রশ্ন · ভুল উত্তরে ¼ কাটা</small><button class="pbn" id="sgo" style="margin-top:8px">পরীক্ষা দিন</button></div><div class="c on"><div style="display:flex;justify-content:space-between;align-items:center"><b>মাসিক পরীক্ষা</b><span class="badge" style="background:#e5e7eb">শেষ</span></div><small style="color:var(--mu)">গণিত · প্রাপ্ত নম্বর ১৮/২০</small></div></div></div>'+nvBar(4)+
+ '<div class="lay" id="sq" style="top:34px;background:#fff;padding:60px 14px 14px"><small style="color:var(--mu)">ক্লাস টেস্ট ১ · প্রশ্ন ১/১</small><h4 style="margin:4px 0 12px;font-size:17px">বেগের একক কোনটি?</h4>'+["মি/সে","কেজি","নিউটন","ওয়াট"].map(function(t,i){return'<div class="big-o" id="so'+i+'"><span class="ob" style="width:22px;height:22px;border-radius:50%;border:1.5px solid #b8c6c8;display:grid;place-items:center;font-size:11px">'+["ক","খ","গ","ঘ"][i]+'</span>'+t+'</div>'}).join("")+'<button class="pbn" id="ssb" style="margin-top:6px">উত্তর জমা দিন</button></div>'+
+ '<div class="lay" id="sdn" style="top:34px;background:#fff;text-align:center;padding-top:150px"><div class="okc">✓</div><b style="font-size:17px">উত্তর জমা হয়েছে</b><br><small style="color:var(--mu)">ফল প্রকাশ হলে এখানে দেখাবে</small></div></div>'},
+async function(h){
+ var on=function(s){I(h,s).classList.add("on")},off=function(s){I(h,s).classList.remove("on")};
+ await W(1300);await press(I(h,"#xnew"));on("#xbk");on("#xsh");await W(900);
+ await typeTo(I(h,"#xn"),"ক্লাস টেস্ট ১",70);await W(300);tap(I(h,"#xt1"));await W(500);
+ await typeTo(I(h,"#xq"),"বেগের একক কোনটি?",45);
+ var os=["মি/সে","কেজি","নিউটন","ওয়াট"];for(var i=0;i<4;i++)await typeTo(I(h,"#xo"+i+" u"),os[i],40);
+ await W(300);tap(I(h,"#xo0"));on("#xo0");await W(1000);
+ var mm=$$("#xm span",h);tap(mm[1]);mm.forEach(function(x,j){x.classList.toggle("a",j==1)});await W(1000);
+ await press(I(h,"#xsv"));off("#xsh");off("#xbk");await W(500);var xr=I(h,"#xrow");xr.style.display="flex";await W(30);xr.classList.add("on");await W(1400);
+ await press(I(h,"#xact"));var st=I(h,"#xst");st.textContent="নির্ধারিত";st.style.background="#dbeafe";st.style.color="#1d4ed8";I(h,"#xact").textContent="শুরু করুন";await W(1400);
+ await press(I(h,"#xact"));st.textContent="চলছে";st.style.background="#dcfce7";st.style.color="#15803d";I(h,"#xact").style.display="none";await W(1600);
+ I(h,"#xr").textContent="🎓 ছাত্রের ফোন";off("#tl");var sl=I(h,"#sl");sl.style.opacity=1;sl.style.pointerEvents="auto";await W(1500);
+ await press(I(h,"#sgo"));on("#sq");await W(1200);tap(I(h,"#so0"));on("#so0");await W(1000);await press(I(h,"#ssb"));await W(400);on("#sdn");await W(1600)});
+
+/* ---------- ধাপ ৮: শিক্ষকের বেতন ---------- */
+var TR=[["করিম স্যার","পদার্থবিজ্ঞান",12000],["রেখা ম্যাডাম","গণিত",7000],["সালমা ম্যাডাম","ইংরেজি",5000]];
+scene("s8",function(){return win("শিক্ষক বেতন","শিক্ষক বেতন",'<div class="pn"><div class="tb"><div class="fld"><span>মাস</span><div>'+MON+' '+bn(NOW.getFullYear())+'</div></div></div><div class="sm2"><div><small>শিক্ষকদের মাসিক বেতন</small><b>২৪,০০০৳</b></div><div><small>পরিশোধ করা হয়েছে</small><b style="color:var(--ok)" id="tpd">০৳</b></div><div><small>বাকি</small><b style="color:#b45309" id="tdu">২৪,০০০৳</b></div></div><div class="rw3 h"><div>শিক্ষক</div><div>বিষয়</div><div>বেতন</div><div></div></div>'+
+ TR.map(function(r,i){return'<div class="rw3" id="t'+i+'"><div><b>'+r[0]+'</b><br><small>'+r[1]+'</small></div><div>'+r[1]+'</div><div>'+tk(r[2])+'</div><div class="ac"><button class="sbtn" id="tb'+i+'">বেতন দিন</button></div></div>'}).join("")+'</div>'+
+ '<div class="kp" style="margin-top:10px"><div class="sx"><span>আদায় (বেতন + ভর্তি ফি)</span><b style="color:var(--ok)">৬২,০০০৳</b></div><div class="sx"><span>শিক্ষকের বেতন</span><b>২৪,০০০৳</b></div><div class="sx" style="border-color:#86efac;background:#f0fdf4"><span>বাদ দিয়ে থাকে</span><b style="color:var(--ok)">৩৮,০০০৳</b></div></div>'+
+ '<div class="pn" style="margin-top:10px">'+SUBS.map(function(s){return'<div class="lnr"><div style="flex:1"><b style="color:'+s.c+'">'+s.n+'</b> <small style="display:inline">· '+bn(s.tot)+' জন শিক্ষার্থী</small><div class="bar2" style="--c:'+s.c+';margin:4px 0 2px"><i data-w="'+Math.round(s.pd/s.tot*100)+'"></i></div><small>এই মাসে '+bn(s.tot)+' জনের মধ্যে '+bn(s.pd)+' জন বেতন দিয়েছে</small></div></div>'}).join("")+'</div>')},
+async function(h){
+ await W(600);$$(".bar2 i",h).forEach(function(e){e.style.width=e.dataset.w+"%"});await W(1400);var paid=0;
+ for(var i=0;i<3;i++){await press(I(h,"#tb"+i));var a=paid;paid+=TR[i][2];I(h,"#t"+i+" .ac").innerHTML='<span class="badge b-ok">পরিশোধিত</span>';count(I(h,"#tpd"),a,paid,800,tk);count(I(h,"#tdu"),24000-a,24000-paid,800,tk);await W(1300)}
+ await W(1500)});
+
+/* ---------- ধাপ ৯: আয় ও খরচ ---------- */
+scene("s9",function(){return win("আয় ও খরচ","আয় ও খরচ",'<div style="min-height:430px"><div class="kp"><div class="sx"><span>মোট আয়</span><b style="color:var(--ok)">৬২,০০০৳</b></div><div class="sx"><span>মোট খরচ</span><b id="ex">২৪,০০০৳</b></div><div class="sx" style="background:#f0fdf4;border-color:#86efac"><span>নিট লাভ</span><b id="nt" style="color:var(--ok)">৩৮,০০০৳</b></div></div>'+
+ '<div class="pn"><div class="lnr"><b>আয়</b></div><div class="lnr"><span>শিক্ষার্থীর বেতন</span><b>৫৯,০০০৳</b></div><div class="lnr"><span>ভর্তি ফি</span><b>৩,০০০৳</b></div></div>'+
+ '<div class="pn" style="margin-top:10px"><div class="lnr"><b>খরচের তালিকা</b><button class="sbtn" id="ae">+ খরচ যোগ করুন</button></div><div class="lnr"><div><span>শিক্ষকদের বেতন</span><small>শিক্ষকের বেতন</small></div><b>২৪,০০০৳</b></div>'+
+ '<div class="lnr nr" id="xr9"><div><span>বিদ্যুৎ বিল</span><small>অন্যান্য · '+dd(0)+' · '+PM+' মাসের বিল</small></div><div style="display:flex;gap:8px;align-items:center"><b>২,৫০০৳</b><button class="mbtn2 red" id="xdel">মুছুন</button></div></div></div></div>'+
+ '<div class="md" id="md"><div class="bx2"><h5>নতুন খরচ যোগ করুন</h5><div class="l2" style="margin-top:0">ধরন</div><div class="ip sel" id="mty"><i>ধরন বাছুন</i></div><div class="l2">খরচের নাম</div><div class="ip" id="mnm"><i>যেমন: বিদ্যুৎ বিল</i></div><div class="gr2"><div><div class="l2">টাকা (৳)</div><div class="ip" id="mam"><i>০</i></div></div><div><div class="l2">তারিখ</div><div class="ip" id="mdt"><i>তারিখ</i></div></div></div><div class="l2">নোট</div><div class="ip" id="mnt"><i>ঐচ্ছিক</i></div><button class="pbn" id="mok" style="margin-top:4px">খরচ যোগ করুন</button></div></div>')},
+async function(h){
+ await W(1500);await press(I(h,"#ae"));I(h,"#md").classList.add("on");await W(900);
+ tap(I(h,"#mty"));await W(500);I(h,"#mty").textContent="অন্যান্য";await W(400);
+ await typeTo(I(h,"#mnm"),"বিদ্যুৎ বিল",70);await typeTo(I(h,"#mam"),"২৫০০",100);I(h,"#mdt").textContent=dd(0);await W(300);await typeTo(I(h,"#mnt"),PM+" মাসের বিল",55);await W(600);
+ await press(I(h,"#mok"));I(h,"#md").classList.remove("on");await W(600);I(h,"#xr9").classList.add("on");count(I(h,"#ex"),24000,26500,900,tk);count(I(h,"#nt"),38000,35500,900,tk);await W(2400);
+ await press(I(h,"#xdel"));I(h,"#xr9").classList.remove("on");count(I(h,"#ex"),26500,24000,900,tk);count(I(h,"#nt"),35500,38000,900,tk);await W(1500)});
+
+/* ---------- ধাপ ১০: পারফরম্যান্স ---------- */
+var PF={"সব বিষয়":{r:[["নুসরাত জাহান","AB260021",96,92],["ফাহিম রহমান","AB260024",93,88],["জারিন তাসনিম","AB260030",90,85],["রাহিম উদ্দিন","AB260012",92,81],["সুমাইয়া আক্তার","AB260015",88,76]],ah:"৮৯%",as:"৭৪",risk:["তানভীর হাসান","AB260018","৫৮%","৩৪"]},
+ "গণিত":{r:[["ফাহিম রহমান","AB260024",95,94],["জারিন তাসনিম","AB260030",91,89],["নুসরাত জাহান","AB260021",94,83],["রাহিম উদ্দিন","AB260012",90,79],["আরিফ হোসেন","AB260033",85,72]],ah:"৯১%",as:"৭৯",risk:["মিম আক্তার","AB260036","৫২%","৩১"]}};
+function renderPf(h,k){var d=PF[k],o=[1,0,2],hh=[100,74,52],cc=["#f59e0b","#94a3b8","#b45309"];
+ I(h,"#pod").innerHTML=o.map(function(i){var r=d.r[i];return'<div><small>'+r[0].split(" ")[0]+'</small><i style="--h:'+hh[i]+'px;background:'+cc[i]+'">'+bn(i+1)+'</i></div>'}).join("");
+ I(h,"#rkl").innerHTML=d.r.map(function(r,i){return'<div class="rk2" data-id="'+r[1]+'"><div><b>'+bn(i+1)+'</b></div><div><b>'+r[0]+'</b><small> '+r[1]+'</small></div><div><div class="bar2" style="--c:#0f766e"><i data-w="'+r[3]+'"></i></div></div><div><b>'+bn(r[3])+'</b></div></div>'}).join("");
+ I(h,"#pah").textContent=d.ah;I(h,"#pas").textContent=d.as;I(h,"#rkn").textContent=d.risk[0];I(h,"#rks").textContent=d.risk[1]+" · হাজিরা "+d.risk[2]+" · স্কোর "+d.risk[3];
+ setTimeout(function(){$$("#pod i",h).forEach(function(e){e.classList.add("on")});$$("#rkl .bar2 i",h).forEach(function(e){e.style.width=e.dataset.w+"%"})},60)}
+scene("s10",function(){return win("পারফরম্যান্স","পারফরম্যান্স",'<div style="min-height:520px;position:relative"><div class="pn"><div class="tb"><div class="fld" style="flex:none"><span>বিষয়</span><div class="sel2" id="psel">সব বিষয়</div></div><div class="fld"><span>খুঁজুন</span><div id="psr">নাম বা আইডি দিয়ে খুঁজুন</div></div></div></div><div class="dd2" id="pdd" style="left:0;right:auto;width:150px;top:62px"><div class="on">সব বিষয়</div><div>পদার্থবিজ্ঞান</div><div>গণিত</div><div>ইংরেজি</div></div>'+
+ '<div class="kp" style="margin:10px 0"><div class="sx"><span>গড় হাজিরা</span><b id="pah"></b></div><div class="sx"><span>গড় পারফরম্যান্স স্কোর</span><b id="pas"></b></div><div class="sx"><span>মোট শিক্ষার্থী</span><b>৮২</b></div></div><b style="font-size:14px">সেরা শিক্ষার্থী</b><div class="pod" id="pod"></div><div class="pn" id="rkl"></div>'+
+ '<div class="riskr"><div><b>⚠ ঝুঁকিতে / নজর দরকার</b><small><span id="rkn"></span> · <span id="rks"></span></small></div><button class="pl" id="rkb">কারণ দর্শানো</button></div></div>'+
+ '<div class="md" id="md10"><div class="bx2"><h5>কারণ দর্শানোর নোটিশ</h5><small style="color:var(--mu)">এই নোটিশ শুধু ওই ছাত্রের পোর্টালেই দেখা যাবে</small><div class="l2">কারণ</div><div class="ip" id="mrs" style="min-height:48px"><i>কারণ লিখুন</i></div><button class="pbn" id="mrb" style="margin-top:4px">নোটিশ পাঠান</button></div></div>')},
+async function(h){
+ renderPf(h,"সব বিষয়");await W(2200);
+ tap(I(h,"#psel"));I(h,"#pdd").classList.add("on");await W(900);var o=I(h,"#pdd div:nth-child(3)");o.classList.add("on");I(h,"#pdd div:nth-child(1)").classList.remove("on");tap(o);await W(400);
+ I(h,"#pdd").classList.remove("on");I(h,"#psel").textContent="গণিত";renderPf(h,"গণিত");await W(2300);
+ await typeTo(I(h,"#psr"),"AB260024",80);$$("#rkl .rk2",h).forEach(function(r){if(r.dataset.id!="AB260024")r.style.display="none"});await W(1600);
+ I(h,"#psr").textContent="নাম বা আইডি দিয়ে খুঁজুন";$$("#rkl .rk2",h).forEach(function(r){r.style.display=""});await W(900);
+ await press(I(h,"#rkb"));I(h,"#md10").classList.add("on");await W(800);await typeTo(I(h,"#mrs"),"হাজিরা ও পরীক্ষার ফল কম, কারণ জানাতে বলা হলো।",45);await W(500);
+ var b=I(h,"#mrb");await press(b);b.textContent="✓ নোটিশ পাঠানো হয়েছে";b.style.background="var(--ok)";await W(1800);I(h,"#md10").classList.remove("on");await W(600)});
+
+/* ---------- ধাপ ১১: ম্যাটেরিয়াল (শিক্ষকের ফোন) ---------- */
+scene("s11",function(){return'<div class="sbar" style="background:#4338ca"></div><div class="thd"><b class="cn">আপনার কোচিং</b><small>শিক্ষক পোর্টাল</small></div><div class="cbody"><div class="pgh"><h4>ম্যাটেরিয়াল</h4><button class="sbtn" id="mu">+ আপলোড</button></div><b style="font-size:14px">সাম্প্রতিক ম্যাটেরিয়াল</b><div class="emp" id="mem">এখনো কিছু আপলোড করা হয়নি</div>'+
+ '<div class="mat" id="m1"><div class="fi2">PDF</div><div><b>অধ্যায় ৩ · নোট</b><small>পদার্থবিজ্ঞান · '+dd(0)+' · ১.২ MB</small></div></div></div>'+
+ '<div class="bn"><div><i>📊</i>ড্যাশবোর্ড</div><div><i>✅</i>হাজিরা</div><div class="on"><i>📁</i>ম্যাটেরিয়াল</div><div><i>📢</i>নোটিশ</div><div><i>📝</i>পরীক্ষা</div></div>'+
+ '<div class="sheetbk" id="mbk"></div><div class="sheet sm" id="msh"><h5>নতুন ম্যাটেরিয়াল</h5><p>পদার্থবিজ্ঞান · '+SUBS[0].d+'</p><div class="l2">শিরোনাম</div><div class="ip" id="mt"><i>যেমন: অধ্যায় ৩ · নোট</i></div><div class="upc" id="upc">📎 ফাইল বাছুন</div><div class="bar2" id="mpg" style="opacity:0;margin-bottom:8px"><i></i></div><button class="pbn" id="mup">আপলোড করুন</button></div>'},
+async function(h){
+ await W(1300);await press(I(h,"#mu"));I(h,"#mbk").classList.add("on");I(h,"#msh").classList.add("on");await W(900);
+ await typeTo(I(h,"#mt"),"অধ্যায় ৩ · নোট",70);await W(500);tap(I(h,"#upc"));I(h,"#upc").classList.add("f");I(h,"#upc").textContent="📄 অধ্যায় ৩ · নোট.pdf · ১.২ MB";await W(1000);
+ var b=I(h,"#mup");await press(b);b.textContent="আপলোড হচ্ছে…";I(h,"#mpg").style.opacity=1;await W(100);I(h,"#mpg i").style.width="100%";await W(1500);b.textContent="✓ আপলোড হয়েছে";await W(700);
+ I(h,"#msh").classList.remove("on");I(h,"#mbk").classList.remove("on");await W(500);I(h,"#mem").classList.add("out");await W(300);I(h,"#m1").classList.add("on");await W(1500)});
+
+/* উচ্চতা একবার বড় হলে আর ছোট হয় না, তাই পাশের লেখা নড়ে না */
+(function(){var L=[];$$(".dev,.stage").forEach(function(d){var o={d:d,m:0};L.push(o);new ResizeObserver(function(){var h=d.offsetHeight;if(h>o.m+1){o.m=h;d.style.minHeight=h+"px"}}).observe(d)});
+ var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(function(){L.forEach(function(o){o.m=0;o.d.style.minHeight=""})},300)})})();
+
+/* ---------- পয়েন্ট নেভ ---------- */
+(function(){var ids=["c0","c1","c2","c3","c4","c4b","c5","c6","c7","c8","c9","c10","c11"],ds=$$("#dots a");var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ds.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id)})}})},{rootMargin:"-40% 0px -40% 0px"});ids.forEach(function(i){io.observe(document.getElementById(i))})})();
+
+/* আসল স্ক্রিনশট: shots/1.jpg ... shots/6.jpg ফাইল থাকলে নিজে দেখাবে */
+(function(){var box=$("#shots"),n=6,d=0,L=[];for(var i=1;i<=n;i++)(function(i){var im=new Image();im.alt="আসল স্ক্রিন "+i;im.loading="lazy";
+ im.onload=function(){L.push([i,im]);if(++d==n)fin()};im.onerror=function(){if(++d==n)fin()};im.src="shots/"+i+".jpg"})(i);
+ function fin(){if(!L.length)return;L.sort(function(a,b){return a[0]-b[0]}).forEach(function(x){box.appendChild(x[1])});$("#shotsec").style.display=""}})();
+</script></body></html>

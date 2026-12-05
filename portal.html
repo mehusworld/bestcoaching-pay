@@ -60,6 +60,9 @@ button,input,select{font:inherit;color:inherit}
 .sb button{background:transparent;border:0;color:#fff;text-align:left;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:16px;opacity:.9}
 .sb button:hover{background:rgba(255,255,255,.12)}.sb button.on{background:#fff;color:var(--prd);font-weight:700;opacity:1}
 .sb .out{margin-top:auto;font-size:14px;opacity:.75}
+.sb{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}.sb>*{flex-shrink:0}
+@media(min-width:821px) and (max-height:860px){.sb{padding:14px 12px;gap:2px}.sb .lg{font-size:21px}.sb .lg small{margin-bottom:10px}.sb .lg small#smsbal{margin:-6px 0 10px!important;font-size:13px}.sb button{padding:8px 12px;font-size:15px}}
+.mchip{display:none}
 .mn{padding:26px clamp(14px,3vw,36px) 60px;min-width:0}
 .mh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:20px}.mh h1{margin:0;font-size:28px}.mh span{color:var(--mu)}
 .sts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px}
@@ -248,6 +251,8 @@ html[data-role=teacher] .btn:hover{box-shadow:0 8px 18px rgba(67,56,202,.3)}
 .mbm.open{opacity:1;pointer-events:auto}
 .mbs{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .mbm.open .mbs{transform:none}
+.mchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--prl);color:var(--prd);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+.mbb{background:var(--prl);color:var(--prd);border-radius:16px;padding:12px 14px;margin:0 0 12px;font-size:14px;line-height:1.6;font-weight:600}
 .mbr{display:block;width:40px;height:4px;border-radius:4px;background:#cfdcdc;margin:0 auto 14px}
 .mbg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mbc{background:#f6f9f9;border:1px solid var(--bd);border-radius:16px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:600;line-height:1.3;color:var(--tx);cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
@@ -366,7 +371,7 @@ let LE="",tab="dash",ST=[],TL=[],PAY={},fm=today().slice(0,7),ft="phy",sq="",sf=
 const cm=today().slice(0,7),ym=v=>String(v==null?"":v).trim().slice(0,7),isCur=s=>!ym(s.leave),active=(s,m)=>!(ym(s.date)>m)&&!(ym(s.leave)&&ym(s.leave)<m),gs=id=>ST.find(x=>x._id==id);
 const pkey=(s,k,m)=>s._id+"_"+k+"_"+m,paidN=(k,m)=>ST.filter(s=>s.sub.includes(k)&&active(s,m)&&PAY[pkey(s,k,m)]).length,expN=(k,m)=>ST.filter(s=>s.sub.includes(k)&&active(s,m)).length;
 function shell(){const t=[["dash","ড্যাশবোর্ড","📊"],["stu","শিক্ষার্থী","🎓"],["teach","শিক্ষক","👨‍🏫"],["fee","শিক্ষার্থী বেতন","💳"],["tsal","শিক্ষক বেতন","💰"],["inx","আয় ও খরচ","📈"],["notice","নোটিশ","📢"],["gi","অভিভাবক ইনফর্ম","📲"],["perf","পারফরম্যান্স","🏆"]];
-$("app").innerHTML=`<div class="app"><aside class="sb"><div class="lg">${esc(BR.name)}<small>অ্যাডমিন প্যানেল</small>${BR.unl?"":`<small id="smsbal" style="margin:-18px 0 22px">${balHtml()}</small>`}</div>${t.map(a=>`<button id="n_${a[0]}" onclick="go('${a[0]}')"><i class="ic">${a[2]}</i><span>${a[1]}</span></button>`).join("")}<button onclick="openRecharge()"><i class="ic">🔋</i><span>SMS রিচার্জ / নবায়ন</span></button><button class="out" onclick="doLogout()"><i class="ic">🚪</i><span>লগআউট</span></button></aside><main class="mn"><div class="mh"><h1 id="ttl"></h1><span>${bn(today())}</span></div><div id="pg"></div></main>${bnHtml(t,["dash","stu","fee","notice"])}</div>`}
+$("app").innerHTML=`<div class="app"><aside class="sb"><div class="lg">${esc(BR.name)}<small>অ্যাডমিন প্যানেল</small>${BR.unl?"":`<small id="smsbal" style="margin:-18px 0 22px">${balHtml()}</small>`}</div>${t.map(a=>`<button id="n_${a[0]}" onclick="go('${a[0]}')"><i class="ic">${a[2]}</i><span>${a[1]}</span></button>`).join("")}<button onclick="openRecharge()"><i class="ic">🔋</i><span>SMS রিচার্জ / নবায়ন</span></button><button class="out" onclick="doLogout()"><i class="ic">🚪</i><span>লগআউট</span></button></aside><main class="mn"><div class="mh"><h1 id="ttl"></h1>${BR.unl?"":`<button class="mchip" id="smsbal3" onclick="openRecharge()">${chipHtml()}</button>`}<span>${bn(today())}</span></div><div id="pg"></div></main>${bnHtml(t,["dash","stu","fee","notice"])}</div>`}
 function go(t){tab=t;render()}
 function render(){if(!$("pg"))shell();["dash","stu","teach","fee","tsal","inx","notice","gi","perf"].forEach(k=>$("n_"+k).classList.toggle("on",k==tab||(k=="gi"&&tab=="gh")));bnSync();
 {const a=$("n_"+tab);if(a&&a.scrollIntoView)try{a.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}
@@ -1320,8 +1325,9 @@ return`<div class="pn" style="padding:16px;margin-bottom:18px;border-left:6px so
 <script>
 /* ব্রাউজার স্টোরেজের কী ইউজার অনুযায়ী আলাদা: এক কোচিংয়ের ডাটা অন্য কোচিংয়ে দেখাবে না */
 const lsk=k=>k+"_"+(window.UID||"anon")
+const chipHtml=()=>"🔋 SMS: "+bn(BR.bal)+"টি"
 const balHtml=()=>"SMS ব্যালেন্স: "+bn(BR.bal)+"টি"+(BR.alloc?"<br>মোট পেয়েছেন: "+bn(BR.alloc)+" | খরচ: "+bn(Math.max(0,BR.alloc-BR.bal))+"<br>SMS বিল: "+bn(+BR.bill.toFixed(2))+"৳":"");
-async function refreshBal(){try{if(!window.UID)return;const r=await SB.rpc("my_coaching"),o=r.data;if(!o)return;BR.bal=o.sms_balance;BR.unl=o.sms_unlimited===true;BR.alloc=+o.sms_alloc||0;BR.bill=+o.sms_bill||0;const e=document.getElementById("smsbal");if(e&&!BR.unl)e.innerHTML=balHtml()}catch(e){}}
+async function refreshBal(){try{if(!window.UID)return;const r=await SB.rpc("my_coaching"),o=r.data;if(!o)return;BR.bal=o.sms_balance;BR.unl=o.sms_unlimited===true;BR.alloc=+o.sms_alloc||0;BR.bill=+o.sms_bill||0;if(!BR.unl){const e=document.getElementById("smsbal");if(e)e.innerHTML=balHtml();const e2=document.getElementById("smsbal2");if(e2)e2.innerHTML=balHtml();const e3=document.getElementById("smsbal3");if(e3)e3.textContent=chipHtml()}}catch(e){}}
 setInterval(()=>{if(!document.hidden)refreshBal()},30000);
 let _cid=null;async function myCid(){if(!_cid){const r=await SB.rpc("my_coaching_id");_cid=r.data}return _cid};
 let ADM=1000;const BG=["A+","A-","B+","B-","O+","O-","AB+","AB-"];
@@ -1394,7 +1400,7 @@ const BNI={exm:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2
 const BNS={dash:"ড্যাশবোর্ড",stu:"শিক্ষার্থী",fee:"বেতন",notice:"নোটিশ",not:"নোটিশ",att:"হাজিরা"};
 const bnIc=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BNI[k]||""}</svg>`;
 function bnHtml(t,pri){const P=pri.map(k=>t.find(a=>a[0]==k)).filter(Boolean),M=t.filter(a=>!pri.includes(a[0]));
-return`<nav class="mbn" id="mbn">${P.map(a=>`<button class="mbi" data-k="${a[0]}" onclick="bnGo('${a[0]}')"><span class="mbp">${bnIc(a[0])}</span><span class="mbt">${BNS[a[0]]||a[1]}</span></button>`).join("")}<button class="mbi" data-k="more" onclick="bnMore(1)"><span class="mbp">${bnIc("more")}</span><span class="mbt">আরও</span></button></nav><div class="mbm" id="mbm" onclick="if(event.target===this)bnMore(0)"><div class="mbs"><i class="mbr"></i><div class="mbg">${M.map(a=>`<button class="mbc" data-k="${a[0]}" onclick="bnGo('${a[0]}')"><span class="mbp">${bnIc(a[0])}</span><span>${a[1]}</span></button>`).join("")}${document.documentElement.dataset.role==="admin"?`<button class="mbc" onclick="bnMore(0);openRecharge()"><span class="mbp" style="font-size:20px">🔋</span><span>SMS রিচার্জ / নবায়ন</span></button>`:""}<button class="mbc mbo" onclick="bnMore(0);doLogout()"><span class="mbp">${bnIc("out")}</span><span>লগআউট</span></button></div></div></div>`}
+return`<nav class="mbn" id="mbn">${P.map(a=>`<button class="mbi" data-k="${a[0]}" onclick="bnGo('${a[0]}')"><span class="mbp">${bnIc(a[0])}</span><span class="mbt">${BNS[a[0]]||a[1]}</span></button>`).join("")}<button class="mbi" data-k="more" onclick="bnMore(1)"><span class="mbp">${bnIc("more")}</span><span class="mbt">আরও</span></button></nav><div class="mbm" id="mbm" onclick="if(event.target===this)bnMore(0)"><div class="mbs"><i class="mbr"></i>${document.documentElement.dataset.role==="admin"&&!BR.unl?`<div class="mbb" id="smsbal2">${balHtml()}</div>`:""}<div class="mbg">${M.map(a=>`<button class="mbc" data-k="${a[0]}" onclick="bnGo('${a[0]}')"><span class="mbp">${bnIc(a[0])}</span><span>${a[1]}</span></button>`).join("")}${document.documentElement.dataset.role==="admin"?`<button class="mbc" onclick="bnMore(0);openRecharge()"><span class="mbp" style="font-size:20px">🔋</span><span>SMS রিচার্জ / নবায়ন</span></button>`:""}<button class="mbc mbo" onclick="bnMore(0);doLogout()"><span class="mbp">${bnIc("out")}</span><span>লগআউট</span></button></div></div></div>`}
 function bnMore(o){const m=document.getElementById("mbm");if(m)m.classList.toggle("open",!!o)}
 function bnGo(k){bnMore(0);window.scrollTo(0,0);go(k)}
 function bnSync(){const on=document.querySelector(".sb button.on"),k=on?on.id.slice(2):"";let hit=false;document.querySelectorAll("#mbn .mbi").forEach(b=>{const m=b.dataset.k==k;if(m)hit=true;b.classList.toggle("on",m)});const mb=document.querySelector('#mbn .mbi[data-k="more"]');if(mb)mb.classList.toggle("on",!hit&&!!k);document.querySelectorAll("#mbm .mbc[data-k]").forEach(b=>b.classList.toggle("on",b.dataset.k==k))}

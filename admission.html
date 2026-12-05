@@ -169,11 +169,32 @@ function idc(s){return`<div class="idc"><div class="idh"><i></i><i></i>${brLogo(
 <div class="idsb">${s.sub.filter(k=>SUB[k]).map(k=>`<em style="background:${SUB[k].c}1f;color:${SUB[k].c}">${SUB[k].n}</em>`).join("")}</div>
 <div class="idbc">${idBars(s.uid)}</div><div class="idf">বেতন দিতে শুধু এই আইডি নম্বর ব্যবহার করুন</div></div>`}
 function showId(s){$("mdin").innerHTML=`<div id="idw" style="display:flex;justify-content:center;padding:6px 0">${idc(s)}</div><p style="margin:10px 0 0;text-align:center;color:var(--mu);font-size:14px">আইডি কার্ডটি ছবি হিসেবে সেভ করে রাখুন। এই আইডি দিয়েই মাসিক বেতন দেওয়া যাবে।</p><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" onclick="dlId('${s.uid}')">আইডি কার্ড ডাউনলোড</button><button class="btn sec" id="slipb">ভর্তি স্লিপ দেখুন</button><button class="btn sec" onclick="cl()">বন্ধ করুন</button></div>`;$("slipb").onclick=()=>show(adm(s),s.uid);$("md").style.display="flex"}
-async function dlId(n){try{const c=await html2canvas(document.querySelector("#idw .idc"),{scale:3,backgroundColor:null,useCORS:true});c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="আইডি_কার্ড_"+n+".png";document.body.appendChild(a);a.click();a.remove()},"image/png")}catch(e){alert("ডাউনলোড হয়নি: "+e.message)}}
+async function snapEl(el,sc,bg){
+ const w=document.createElement("div");w.style.cssText="position:absolute;left:-10000px;top:0;width:"+el.offsetWidth+"px;background:"+(bg||"transparent");
+ const cl=el.cloneNode(true);w.appendChild(cl);document.body.appendChild(w);
+ try{
+  if(document.fonts&&document.fonts.ready)try{await document.fonts.ready}catch(e){}
+  const run=skip=>html2canvas(cl,{scale:sc,backgroundColor:bg,useCORS:true,logging:false,scrollX:0,scrollY:0,windowWidth:Math.max(el.offsetWidth,360),ignoreElements:skip?(n=>n.tagName==="IMG"&&n.hasAttribute("crossorigin")):undefined});
+  let c=await run(false);
+  try{c.getContext("2d").getImageData(0,0,1,1)}catch(e){c=await run(true)}
+  return c
+ }finally{w.remove()}
+}
+function saveCv(c,name){return new Promise((res,rej)=>{
+ try{if(window.AndroidBridge&&AndroidBridge.saveImage){AndroidBridge.saveImage(c.toDataURL("image/png"),name);return res("app")}}catch(e){}
+ c.toBlob(async b=>{
+  if(!b)return rej(new Error("ছবি তৈরি হয়নি"));
+  const f=new File([b],name+".png",{type:"image/png"}),mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  try{if(mob&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return res("share")}}catch(e){if(e&&e.name==="AbortError")return res("cancel")}
+  try{const u=URL.createObjectURL(b),k=document.createElement("a");k.href=u;k.download=name+".png";k.style.display="none";document.body.appendChild(k);k.click();setTimeout(()=>{k.remove();URL.revokeObjectURL(u)},4000);
+   if(mob){const m=document.createElement("div");m.style.cssText="position:fixed;inset:0;z-index:99;background:rgba(16,42,45,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;overflow:auto";
+    m.innerHTML='<p style="color:#fff;margin:0;text-align:center;font-size:15px">ডাউনলোড শুরু না হলে ছবিটি চেপে ধরে "ছবি সেভ করুন" বেছে নিন</p><img src="'+c.toDataURL("image/png")+'" style="max-width:100%;max-height:70vh;border-radius:12px;background:#fff"><button class="btn" onclick="this.parentNode.remove()">ঠিক আছে</button>';document.body.appendChild(m)}
+   res("dl")}catch(e){rej(e)}
+ },"image/png")})}
+async function dlId(n){const bt=event&&event.target&&event.target.tagName==="BUTTON"?event.target:null,tx=bt&&bt.textContent;try{if(bt){bt.disabled=true;bt.textContent="তৈরি হচ্ছে..."}const c=await snapEl(document.querySelector("#idw .idc"),3,null);await saveCv(c,"আইডি_কার্ড_"+n)}catch(e){alert("ডাউনলোড হয়নি: "+(e&&e.message||e))}finally{if(bt){bt.disabled=false;bt.textContent=tx}}}
 function show(html,name,noDl){$("mdin").innerHTML=html+`<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">${noDl?"":`<button class="btn" onclick="dl('${name}')">PNG ডাউনলোড</button>`}<button class="btn sec" onclick="cl()">বন্ধ করুন</button></div>`;$("md").style.display="flex"}
 function cl(){$("md").style.display="none"}
-async function dl(n){try{const c=await html2canvas(document.querySelector("#mdin .doc"),{scale:2,backgroundColor:"#fff"});
-c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n+".png";document.body.appendChild(a);a.click();a.remove()},"image/png")}catch(e){alert("ডাউনলোড হয়নি: "+e.message)}}
+async function dl(n){const bt=event&&event.target&&event.target.tagName==="BUTTON"?event.target:null,tx=bt&&bt.textContent;try{if(bt){bt.disabled=true;bt.textContent="তৈরি হচ্ছে..."}const c=await snapEl(document.querySelector("#mdin .doc"),2,"#fff");await saveCv(c,n)}catch(e){alert("ডাউনলোড হয়নি: "+(e&&e.message||e))}finally{if(bt){bt.disabled=false;bt.textContent=tx}}}
 
 const fixPh=v=>v.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/\D/g,"").slice(0,11),okPh=v=>/^01\d{9}$/.test(v);
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.ph!=null){const v=fixPh(t.value);if(v!==t.value)t.value=v}});

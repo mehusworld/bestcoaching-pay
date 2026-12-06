@@ -91,6 +91,7 @@ main{max-width:980px}
       <button class="btn" id="nb">+ নতুন কোচিং</button>
       <button class="btn sec" id="sb2" onclick="setSite()">সাইটের ঠিকানা</button>
       <button class="btn sec" id="rb">রিফ্রেশ</button>
+      <button class="btn sec" id="bkb" onclick="doBackup()">ব্যাকআপ ডাউনলোড</button>
       <button class="btn sec" id="ob">লগআউট</button></div>
   </header>
   <main>
@@ -126,6 +127,22 @@ function setSite(){
 }
 const DEF_ID="00000000-0000-0000-0000-000000000001";
 const toast=t=>{const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)};
+
+async function doBackup(){
+  const b=$("bkb");b.disabled=true;const old=b.textContent;b.textContent="তৈরি হচ্ছে...";
+  try{
+    const {data,error}=await SB.rpc("super_backup");
+    if(error)throw error;
+    const d=new Date(),p=n=>String(n).padStart(2,"0");
+    const name="coachmate-backup-"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"_"+p(d.getHours())+p(d.getMinutes())+".json";
+    const blob=new Blob([JSON.stringify(data)],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    const n=Object.values(data.tables||{}).reduce((s,x)=>s+x.length,0);
+    toast("ব্যাকআপ নেমেছে ("+n+"টি সারি)");
+  }catch(e){toast("ব্যাকআপ হয়নি: "+(e.message||e))}
+  b.disabled=false;b.textContent=old;
+}
 const fd=d=>{if(!d)return"কখনো না";const x=new Date(d);return isNaN(x)?"কখনো না":bn(x.toLocaleDateString("en-GB"))};
 const expC=c=>{if(!c.valid_until)return 9999;const d=new Date(String(c.valid_until).slice(0,10)+"T23:59:59+06:00");return Math.floor((d-Date.now())/864e5)};
 const lastAct=c=>{const a=[c.last_student,c.last_order,c.last_att].filter(Boolean).map(x=>new Date(x).getTime()).filter(x=>!isNaN(x));return a.length?Math.max(...a):0};
